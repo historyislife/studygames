@@ -46,12 +46,13 @@ header .header-buttons{display:flex;gap:5px;flex-shrink:0}header .header-buttons
 #audioSettings button{width:100%}
 header .header-buttons button{white-space:nowrap;font-size:clamp(11px,3vw,14px)}
 #nyLobby{max-width:min(420px,94vw);color:#ead8ac;background:#203b2c;border:2px solid #a98b50;border-radius:12px;padding:18px}#nyLobby input,#nyLobby select{max-width:100%;font-size:1rem}#nyLobby button{margin:5px 2px}#nyLobby ol{padding-left:2em;margin:8px 0}#nyRoomCode{font-size:2rem;letter-spacing:.15em;color:#f4d68e}#nyStatus{font-size:.78rem;text-align:center;padding:3px;color:#f4d68e;background:#263c2a}#nyStatus[hidden],#nyLobby [hidden],#nyExitCard[hidden]{display:none!important}#nyLobby p{margin:8px 0}
-</style><div id="app"><header><b>入蜀すごろく（仮） <small>v0.6.1</small></b><div class="header-buttons"><button onclick="openAudio()" aria-label="音声設定">音量</button><button id="topButton" onclick="requestReset()">トップに戻る</button></div></header><div id="nyStatus" hidden></div><div id="players"></div><div id="map"><svg id="svg" viewBox="232 -48 1100 770"><defs id="boardDefs"></defs><g id="boardBase"></g><g id="world"></g></svg><div id="tools"><button onclick="zoom(1.3)">＋</button><button onclick="zoom(1/1.3)">−</button><button onclick="fit()">全体</button><button onclick="focusPawn()">自駒</button></div></div><footer><div id="message"></div><div id="actions"></div><div><span id="dice">⚀</span> <span id="rolltext"></span></div><div id="log"></div></footer></div><dialog id="resetConfirm"><h2>トップに戻る</h2><p id="resetConfirmText">現在の対戦を終了しますか？</p><button onclick="resetGame()">トップに戻る</button> <button onclick="$('resetConfirm').close()">キャンセル</button></dialog><dialog id="start"><h1>入蜀すごろく（仮）</h1><p>劉備の入蜀　端末共有・CPU対戦</p><p>成都陥落時に金銭が最多の生存者が勝利。</p><label>総人数 <select id="count" onchange="cpuOptions()"><option>2</option><option>3</option><option>4</option></select></label> <label>CPU人数 <select id="cpuCount"></select></label><p class="start-buttons"><button onclick="begin()">ニューゲーム</button><button onclick="nyOpen()">オンライン対戦</button><button onclick="openAudio()">音声設定</button></p><small>盤面はドラッグ・ピンチで操作できます。公開済みの攻略カードはタップで確認できます。
-通常カードの武将と条件の対応は暫定です（8種の条件から7枚を抽選）。</small></dialog><dialog id="condition"><h2 id="conditionTitle"></h2><div id="conditionCard"><div id="cardInner"><div class="cardFace cardBack"><img id="cardBackImage" alt="蜀・共通カード裏面" draggable="false"></div><div class="cardFace cardFront"><img id="conditionPortrait" alt="" draggable="false"><div class="cardCaption"><div id="conditionHero"></div><div id="conditionCount"></div><div id="conditionRule"></div></div></div></div></div><p id="conditionInfo"></p><div id="conditionDice"></div><p id="conditionResult"></p><button id="conditionButton"></button><button id="nyExitCard" hidden onclick="nyAbort()">通信対戦を退出</button></dialog><dialog id="diceStage" aria-label="サイコロ演出"><div id="diceTrack"><div id="diceThrow"><div id="diceView"><div id="diceCube"></div></div></div><div id="diceOutcome" aria-live="polite"></div></div></dialog><dialog id="audioSettings"><h2>音声設定</h2>
+#nyTimer,#nyCardTimer{font-weight:bold;text-align:center;font-size:16px;color:#f3d88d;padding:2px;background:#373d2e}#nyTimer[hidden],#nyCardTimer[hidden]{display:none!important}.nyUrgent{color:#ff5c5c!important;animation:nyBlink .75s steps(1) infinite}@keyframes nyBlink{50%{opacity:.45}}
+</style><div id="app"><header><b>入蜀すごろく（仮） <small>v0.6.1</small></b><div class="header-buttons"><button onclick="openAudio()" aria-label="音声設定">音量</button><button id="topButton" onclick="requestReset()">トップに戻る</button></div></header><div id="nyStatus" hidden></div><div id="nyTimer" hidden></div><div id="players"></div><div id="map"><svg id="svg" viewBox="232 -48 1100 770"><defs id="boardDefs"></defs><g id="boardBase"></g><g id="world"></g></svg><div id="tools"><button onclick="zoom(1.3)">＋</button><button onclick="zoom(1/1.3)">−</button><button onclick="fit()">全体</button><button onclick="focusPawn()">自駒</button></div></div><footer><div id="message"></div><div id="actions"></div><div><span id="dice">⚀</span> <span id="rolltext"></span></div><div id="log"></div></footer></div><dialog id="resetConfirm"><h2>トップに戻る</h2><p id="resetConfirmText">現在の対戦を終了しますか？</p><button onclick="resetGame()">トップに戻る</button> <button onclick="$('resetConfirm').close()">キャンセル</button></dialog><dialog id="start"><h1>入蜀すごろく（仮）</h1><p>劉備の入蜀　端末共有・CPU対戦</p><p>成都陥落時に金銭が最多の生存者が勝利。</p><label>総人数 <select id="count" onchange="cpuOptions()"><option>2</option><option>3</option><option>4</option></select></label> <label>CPU人数 <select id="cpuCount"></select></label><p class="start-buttons"><button onclick="begin()">ニューゲーム</button><button onclick="nyOpen()">オンライン対戦</button><button onclick="openAudio()">音声設定</button></p><small>盤面はドラッグ・ピンチで操作できます。公開済みの攻略カードはタップで確認できます。
+通常カードの武将と条件の対応は暫定です（8種の条件から7枚を抽選）。</small></dialog><dialog id="condition"><h2 id="conditionTitle"></h2><div id="conditionCard"><div id="cardInner"><div class="cardFace cardBack"><img id="cardBackImage" alt="蜀・共通カード裏面" draggable="false"></div><div class="cardFace cardFront"><img id="conditionPortrait" alt="" draggable="false"><div class="cardCaption"><div id="conditionHero"></div><div id="conditionCount"></div><div id="conditionRule"></div></div></div></div></div><p id="conditionInfo"></p><div id="conditionDice"></div><p id="conditionResult"></p><button id="conditionButton"></button><div id="nyCardTimer" hidden></div><button id="nyExitCard" hidden onclick="nyAbort()">通信対戦を退出</button></dialog><dialog id="diceStage" aria-label="サイコロ演出"><div id="diceTrack"><div id="diceThrow"><div id="diceView"><div id="diceCube"></div></div></div><div id="diceOutcome" aria-live="polite"></div></div></dialog><dialog id="audioSettings"><h2>音声設定</h2>
 <div class="audio-row"><label for="bgmVolume">BGM</label><output id="bgmPercent"></output><input id="bgmVolume" type="range" min="0" max="100" step="1" oninput="changeAudio('bgm',this.value/100)"><label class="mute"><input id="bgmMute" type="checkbox" onchange="changeAudio('bgmMuted',this.checked)"> ミュート</label></div>
 <div class="audio-row"><label for="seVolume">効果音</label><output id="sePercent"></output><input id="seVolume" type="range" min="0" max="100" step="1" oninput="changeAudio('se',this.value/100)" onchange="playSE('click')"><label class="mute"><input id="seMute" type="checkbox" onchange="changeAudio('seMuted',this.checked)"> ミュート</label></div>
 <div class="audio-credits"><b>音楽素材</b><br>裸足の勇者（オーケストラ20）：森田交一／<a href="https://maou.audio/bgm_orchestra20/" target="_blank" rel="noopener">魔王魂</a><br>残業戦士：甘茶／<a href="https://amachamusic.chagasi.com/music_zangyousenshi.html" target="_blank" rel="noopener">甘茶の音楽工房</a><br>効果音：本ゲーム専用の合成音<br><a href="https://maou.audio/rule/" target="_blank" rel="noopener">魔王魂の利用規約</a> ／ <a href="https://amachamusic.chagasi.com/terms.html" target="_blank" rel="noopener">甘茶の音楽工房の利用規約</a></div>
-<button onclick="$('audioSettings').close()">閉じる</button></dialog><dialog id="nyLobby"><h2>オンライン対戦</h2><div id="nyEntry"><p><label>対戦人数 <select id="nyCount"><option>2</option><option>3</option><option>4</option></select></label><button id="nyCreate" onclick="nyCreateRoom()">ルーム作成</button></p><p><label>ルーム番号 <input id="nyCodeInput" type="text" inputmode="numeric" maxlength="6" pattern="[0-9]{6}" placeholder="6桁"></label><button id="nyJoin" onclick="nyJoinRoom()">入室</button></p></div><div id="nyWaiting" hidden><div id="nyRoomCode"></div><ol id="nyMembers"></ol><button id="nyStart" onclick="nyStartGame()">対戦開始</button><button id="nyLeave" onclick="nyLeaveLobby()">退出</button></div><p id="nyMessage" role="status" aria-live="polite"></p><button id="nyBack" onclick="nyBack()">戻る</button></dialog><script>
+<button onclick="$('audioSettings').close()">閉じる</button></dialog><dialog id="nyLobby"><h2>オンライン対戦</h2><div id="nyEntry"><p><label>対戦人数 <select id="nyCount" onchange="nyCpuOptions()"><option>2</option><option>3</option><option>4</option></select></label> <label>CPU <select id="nyCpuCount"><option value="0">0人</option></select></label><button id="nyCreate" onclick="nyCreateRoom()">ルーム作成</button></p><p><label>ルーム番号 <input id="nyCodeInput" type="text" inputmode="numeric" maxlength="6" pattern="[0-9]{6}" placeholder="6桁"></label><button id="nyJoin" onclick="nyJoinRoom()">入室</button></p></div><div id="nyWaiting" hidden><div id="nyRoomCode"></div><ol id="nyMembers"></ol><button id="nyStart" onclick="nyStartGame()">対戦開始</button><button id="nyLeave" onclick="nyLeaveLobby()">退出</button></div><p id="nyMessage" role="status" aria-live="polite"></p><button id="nyBack" onclick="nyBack()">戻る</button></dialog><script>
 const $=id=>document.getElementById(id), nodes={}, edges=[], colors=['#ca3535','#246bc4','#edbf24','#259055'];
 function node(id,x,y,name='',kind='road'){nodes[id]={id,x,y,name,kind,links:[],done:kind==='start',card:null,revealed:false,owner:null};return id}function link(a,b){nodes[a].links.push(b);nodes[b].links.push(a);edges.push([a,b])}let serial=0;function path(a,b,pts){let prev=a;for(const [x,y] of pts){let id=node('r'+(++serial),x,y);link(prev,id);prev=id}link(prev,b)}
 // Coordinates transcribed from KIMG2400.JPG; shared junctions retained.
@@ -138,7 +139,7 @@ function prepareDeck(){
 }
 let deck=[],players=[],turn=0,phase='start',remaining=0,prev=null,choices=[],busy=false,ended=false,log=[];const p=()=>players[turn],shuffle=a=>{for(let i=a.length-1;i>0;i--){let j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};function cpuOptions(){let c=$("cpuCount"),old=+c.value;c.replaceChildren();for(let i=0;i<+$("count").value;i++)c.add(new Option(i+"人",i));c.value=Math.min(old||0,+$("count").value-1)}function begin(){if(phase!=='start')return;unlockAudio();setBgm('normal');deck=prepareDeck();players=shuffle(Array.from({length:+$('count').value},(_,i)=>({name:i>=+$("count").value-+$("cpuCount").value?"CPU"+(i-(+$("count").value-+$("cpuCount").value)+1):"P"+(i+1),cpu:i>=+$("count").value-+$("cpuCount").value,color:colors[i],pos:'start',facing:directionAngle(nodes.start,nodes[nodes.start.links[0]]),morale:5,money:0,hero:'',out:false})));for(const v of players)if(v.cpu){v.cpuType=CPU_TYPES[Math.floor(Math.random()*CPU_TYPES.length)];v.cpuPath=[];v.cpuVisits={start:1}}$('start').close();turnStart()}
 let session=0;
-function requestReset(){if(nyPlaying())$('resetConfirmText').textContent=ended?'対戦を終了してトップへ戻りますか？':'退出すると対戦が止まる場合があります。トップへ戻りますか？';if(phase==='start'||busy||$('condition').open||$('diceStage').open)return;if(!$('resetConfirm').open)$('resetConfirm').showModal()}
+function requestReset(){if(nyPlaying())$('resetConfirmText').textContent=ended?'対戦を終了してトップへ戻りますか？':'退出後60秒でCPUに交代します。トップへ戻りますか？';if(phase==='start'||busy||$('condition').open||$('diceStage').open)return;if(!$('resetConfirm').open)$('resetConfirm').showModal()}
 function resetGame(){
  if(busy||$('condition').open||$('diceStage').open){if($('resetConfirm').open)$('resetConfirm').close();return}
  nyReset();session++;for(const id of ['resetConfirm','audioSettings','condition','diceStage'])if($(id).open)$(id).close();
@@ -176,7 +177,7 @@ function miniCard(n){let [x,y]=miniPos[n.id],open=n.revealed,hero=open?heroName(
 function directionAngle(a,b){return Math.atan2(b.y-a.y,b.x-a.x)*180/Math.PI+90}
 function pawnPosition(n,i,total){return {x:n.x+(i-(total-1)/2)*19,y:n.y+(n.kind==='road'?0:5)}}
 function pawn(v,n,i,total){let {x,y}=pawnPosition(n,i,total);let dark=['#8b2424','#20467e','#9c7815','#1b633a'][colors.indexOf(v.color)]||'#333';return `<g data-pawn="${v.name}" transform="translate(${x},${y})" pointer-events="none"><ellipse cx="0" cy="9" rx="13" ry="5" fill="#2a231d" opacity=".4"/><g class="pawnFacing" transform="rotate(${v.facing||0})"><path d="M-6 -20 H6 V-7 H13 V8 Q0 14 -13 8 V-7 H-6 Z" fill="${dark}" stroke="#fff5d8" stroke-width="1.4" stroke-linejoin="round"/><path d="M-6 -20 H6 V-8 H13 V4 Q0 9 -13 4 V-8 H-6 Z" fill="${v.color}" stroke="#fff" stroke-opacity=".6" stroke-width=".8" stroke-linejoin="round"/><path d="M-4 -17 V-5 H-10 V2" fill="none" stroke="#fff" opacity=".45" stroke-width="1.2" stroke-linecap="round"/></g></g>`}
-function render(){ $('topButton').disabled=busy||phase==='start'; $('players').innerHTML=players.map((v,i)=>`<div class="player ${i===turn?'active':''}" style="border-left-color:${v.color};opacity:${v.out?.4:1}"><b>${v.name} ${v.out?'失格':v.hero}</b><br>士気 ${v.morale}　金 ${v.money}</div>`).join('');let h='';
+function render(){ $('topButton').disabled=busy||phase==='start'; $('players').innerHTML=players.map((v,i)=>`<div class="player ${i===turn?'active':''}" style="border-left-color:${v.color};opacity:${v.out?.4:1}"><b>${v.name}${v.onlineCpu?'（CPU）':''} ${v.out?'失格':v.hero}</b><br>士気 ${v.morale}　金 ${v.money}</div>`).join('');let h='';
  for(const n of Object.values(nodes))if(n.kind!=='road'&&n.kind!=='start')h+=flag(n)+miniCard(n);
  for(const n of Object.values(nodes)){let here=players.filter(v=>!v.out&&v.pos===n.id);here.forEach((v,i)=>h+=pawn(v,n,i,here.length))}
  if(phase==='move'&&choices.length>1){for(const id of choices){let a=nodes[p().pos],b=nodes[id],angle=Math.atan2(b.y-a.y,b.x-a.x)*180/Math.PI;let d=Math.hypot(b.x-a.x,b.y-a.y),r=Math.min(d*.76,a.kind==='road'?30:52);let x=a.x+(b.x-a.x)*r/d,y=a.y+(b.y-a.y)*r/d;h+=`<g class="arrow" data-arrow="${id}" transform="translate(${x} ${y}) rotate(${angle})"><circle r="17" fill="#493b23" opacity=".95"/><path d="M-12 -6 H0 V-12 L15 0 L0 12 V6 H-12 Z" fill="#f7c34c"/></g>`}}
@@ -185,7 +186,20 @@ function render(){ $('topButton').disabled=busy||phase==='start'; $('players').i
 
 // v0.7 online: host orders accepted commands; every device replays the same engine.
 const NY_CONFIG={apiKey:"AIzaSyDgRwCHJ-akaPJwb8dCl9dXfeBnSFjM9wU",authDomain:"kanto-game.firebaseapp.com",databaseURL:"https://kanto-game-default-rtdb.asia-southeast1.firebasedatabase.app",projectId:"kanto-game",storageBucket:"kanto-game.firebasestorage.app",messagingSenderId:"785982890908",appId:"1:785982890908:web:471b6c14734bbf192ade59"};
-const NY_ROOT='nyushokuRoomsV7';
+const NY_ROOT='nyushokuRoomsV8';
+const NY_DISCONNECT=60000,NY_LOBBY=1200000,NY_HEARTBEAT=5000,NY_STALE=15000;
+let nyOffset=0;
+const nyNow=()=>Date.now()+nyOffset,nyStamp=()=>nyF.serverTimestamp();
+const nyCpuId=i=>'cpu_'+i;
+const nyIsCpuId=uid=>/^cpu_[0-3]$/.test(uid);
+const nyHumans=r=>nySlots(r).filter(Boolean);
+const nySeen=(r,uid)=>Number(r.presence?.[uid]?.seen||r.createdAt||0);
+const nyFresh=(r,uid,t=nyNow())=>r.presence?.[uid]?.online===true&&t-nySeen(r,uid)<NY_STALE;
+const nyGone=(r,uid,t=nyNow())=>t-nySeen(r,uid)>=NY_DISCONNECT;
+const nyExpired=(r,t=nyNow())=>!!r&&(!r.game?t-r.createdAt>=NY_LOBBY:nyHumans(r).every(u=>nyGone(r,u,t)));
+const nyDuration=k=>k==='choose'?20000:(k==='roll'||k==='attackRoll'||k==='confirm')?15000:30000;
+const nyClock=(g,seq)=>g?.clock?.seq===seq?g.clock:null;
+const nyTypes=['shortest','ma','meng','alone'];
 let nyF=null,nyDb=null,nyAuth=null,nyInit=null,ny=null,nyLobbyBusy=false;
 const nySlots=r=>[0,1,2,3].map(i=>r?.seats?.['s'+i]||null);
 const nyKey=n=>'e'+String(n).padStart(7,'0');
@@ -196,7 +210,8 @@ const nyShuffle=a=>{for(let i=a.length-1;i>0;i--){let j=nyRand(i+1);[a[i],a[j]]=
 function nyMessage(text){$('nyMessage').textContent=text}
 function nyStatus(text){$('nyStatus').textContent=text}
 function nySetLobbyBusy(v){nyLobbyBusy=v;for(const id of ['nyCreate','nyJoin','nyLeave','nyStart','nyBack'])$(id).disabled=v}
-function nyOpen(){if(phase!=='start'||ny)return;unlockAudio();$('start').close();$('nyLobby').showModal();nyMessage('6桁の番号で集合してください。');nyLobbyView(null)}
+function nyCpuOptions(){let c=$('nyCpuCount'),old=Number(c.value),n=Number($('nyCount').value);c.replaceChildren();for(let i=0;i<=n-2;i++)c.add(new Option(i+'人',i));c.value=Math.min(old,n-2)}
+function nyOpen(){if(phase!=='start'||ny)return;unlockAudio();$('start').close();$('nyLobby').showModal();nyMessage('6桁の番号で集合してください。');nyCpuOptions();nyLobbyView(null)}
 function nyBack(){if(nyLobbyBusy)return;if(ny){nyLeaveLobby();return}$('nyLobby').close();$('start').showModal()}
 async function nyConnect(){
  if(nyF&&nyAuth?.currentUser)return nyAuth.currentUser.uid;
@@ -206,7 +221,7 @@ async function nyConnect(){
   const a=app.getApps().find(x=>x.name==='nyushoku-v7')||app.initializeApp(NY_CONFIG,'nyushoku-v7');
   nyAuth=auth.getAuth(a);await auth.setPersistence(nyAuth,auth.browserSessionPersistence);await nyAuth.authStateReady();
   if(!nyAuth.currentUser)await auth.signInAnonymously(nyAuth);
-  nyF=db;nyDb=db.getDatabase(a);return nyAuth.currentUser.uid;
+  nyF=db;nyDb=db.getDatabase(a);db.onValue(db.ref(nyDb,'.info/serverTimeOffset'),snap=>{if(Number.isFinite(snap.val()))nyOffset=snap.val()});return nyAuth.currentUser.uid;
  })().catch(e=>{nyInit=null;throw e});
  return nyInit;
 }
@@ -216,20 +231,20 @@ function nyLobbyView(r){
  $('nyRoomCode').textContent=ny.code;
  let slots=nySlots(r),count=slots.filter(Boolean).length;
  $('nyMembers').replaceChildren();
- for(let i=0;i<(r?.limit||ny.limit);i++){let li=document.createElement('li');li.textContent='P'+(i+1)+'：'+(slots[i]?(slots[i]===ny.uid?'あなた':'参加済み'):'空席')+(i===0?'（ホスト）':'');$('nyMembers').append(li)}
- $('nyStart').hidden=!ny.host;$('nyStart').disabled=nyLobbyBusy||count!==ny.limit||!!r?.game;
- nyMessage(count+' / '+ny.limit+' 人　'+(ny.host?'全員そろったら開始してください。':'ホストの開始を待っています。'));
+ for(let i=0;i<(r?.limit||ny.limit);i++){let li=document.createElement('li');li.textContent='P'+(i+1)+'：'+(i>=r.humans?'CPU':slots[i]?(slots[i]===ny.uid?'あなた':nyFresh(r,slots[i])?'参加済み':'接続待ち'):'空席')+(slots[i]&&slots[i]===r.host?'（ホスト）':'');$('nyMembers').append(li)}
+ $('nyStart').hidden=!ny.host;$('nyStart').disabled=nyLobbyBusy||count!==r.humans||!!r?.game||nyExpired(r)||!slots.slice(0,r.humans).every(u=>u&&nyFresh(r,u));
+ nyMessage(count+' / '+r.humans+' 人　CPU '+(r.limit-r.humans)+'人　残り '+Math.max(0,Math.ceil((r.createdAt+NY_LOBBY-nyNow())/60000))+'分　'+(ny.host?'全員そろったら開始してください。':'ホストの開始を待っています。'));
 }
 async function nyCreateRoom(){
  if(nyLobbyBusy||ny)return;nySetLobbyBusy(true);nyMessage('接続中…');
  try{
-  const uid=await nyConnect(),limit=Number($('nyCount').value);
-  if(![2,3,4].includes(limit))throw Error('人数を確認してください。');
+  const uid=await nyConnect(),limit=Number($('nyCount').value),humans=limit-Number($('nyCpuCount').value);
+  if(![2,3,4].includes(limit)||humans<2||humans>limit)throw Error('人数を確認してください。');
   for(let i=0;i<12;i++){
    const code=String(100000+nyRand(900000)),ref=nyRef(nyRoomPath(code));
-   const payload={version:7,host:uid,limit,seats:{s0:uid}};
-   let tx;try{tx=await nyF.runTransaction(ref,old=>old===null?payload:undefined,{applyLocally:false})}catch(e){if(i===11)throw e;continue}
-   if(tx.committed){nyAttach(code,uid,payload);return}
+   const payload={version:8,host:uid,limit,humans,instance:crypto.randomUUID?crypto.randomUUID():String(nyNow())+'-'+nyRand(1000000),createdAt:nyStamp(),seats:{s0:uid}};
+   let tx;try{tx=await nyF.runTransaction(ref,old=>old===null||nyExpired(old)?payload:undefined,{applyLocally:false})}catch(e){if(i===11)throw e;continue}
+   if(tx.committed){nyAttach(code,uid,tx.snapshot.val());return}
   }
   throw Error('ルームを確保できませんでした。');
  }catch(e){nyMessage('作成できません：'+(e.message||e))}
@@ -241,10 +256,10 @@ async function nyJoinRoom(){
  nySetLobbyBusy(true);nyMessage('接続中…');
  try{
   const uid=await nyConnect(),base=nyRoomPath(code),ref=nyRef(base);
-  let r=(await nyF.get(ref)).val();if(!r||r.version!==7)throw Error('ルームが見つかりません。');
+  let r=(await nyF.get(ref)).val();if(!r||r.version!==8||nyExpired(r))throw Error('ルームが見つかりません。');
   if(nySlots(r).includes(uid)){nyAttach(code,uid,r);return}
   if(r.game)throw Error('対戦は開始済みです。');
-  for(let i=1;i<r.limit;i++){
+  for(let i=0;i<r.humans;i++){
    if(nySlots(r)[i])continue;
    let tx;try{tx=await nyF.runTransaction(nyRef(base+'/seats/s'+i),old=>old===null?uid:undefined,{applyLocally:false})}catch(e){r=(await nyF.get(ref)).val();if(r&&nySlots(r).includes(uid)){nyAttach(code,uid,r);return}continue}
    if(tx.committed){r=(await nyF.get(ref)).val();nyAttach(code,uid,r);return}
@@ -256,50 +271,104 @@ async function nyJoinRoom(){
  finally{nySetLobbyBusy(false);if(ny&&!ny.started)nyLobbyView(ny.room)}
 }
 function nyAttach(code,uid,r){
- if(!r||!nySlots(r).includes(uid))throw Error('入室情報が確認できません。');
- const x={code,uid,host:r.host===uid,limit:r.limit,room:r,base:nyRoomPath(code),started:false,seq:0,ready:null,pending:false,committing:false,dice:[],broken:false,connected:false};
+ if(!r||!nySlots(r).includes(uid)||nyExpired(r))throw Error('入室情報を確認できません。');
+ const x={code,uid,host:r.host===uid,limit:r.limit,room:r,instance:r.instance,base:nyRoomPath(code),started:false,seq:0,ready:null,pending:false,committing:false,dice:[],broken:false,connected:false,token:String(nyNow())+'-'+nyRand(1000000000),lastBeat:0};
  ny=x;nyLobbyView(r);
- x.off=nyF.onValue(nyRef(x.base),snap=>{if(ny!==x)return;const val=snap.val();if(!val||!nySlots(val).includes(x.uid)){nyFault('ルームが終了しました。');return}x.room=val;if(!x.started&&val.game)nyBeginGame(val.game);else if(!x.started)nyLobbyView(val);if(x.started)nyPump()},e=>{if(ny===x)nyFault('通信エラー：'+e.message)});
- x.offConn=nyF.onValue(nyRef('.info/connected'),snap=>{if(ny!==x)return;x.connected=snap.val()===true;if(x.started){nyRefresh();nyPump()}});
+ x.off=nyF.onValue(nyRef(x.base),snap=>{if(ny!==x)return;const val=snap.val();if(!val||val.instance!==x.instance||!nySlots(val).includes(x.uid)){nyFault('ルームが終了しました。');return}x.room=val;if(val.presence?.[uid]?.token===x.token)x.seenOwnToken=true;x.host=(val.game?.host||val.host)===uid;if(!x.started&&val.game)nyBeginGame(val.game);else if(!x.started)nyLobbyView(val);if(x.started){nyApplyCpu();nyRefresh();nyPump()}},e=>{if(ny===x)nyFault('通信エラー：'+e.message)});
+ x.offConn=nyF.onValue(nyRef('.info/connected'),snap=>{if(ny!==x)return;x.connected=snap.val()===true;x.presenceReady=false;if(x.connected){x.presenceBusy=true;nyPresence(x).finally(()=>x.presenceBusy=false)}if(x.started){nyRefresh();nyPump()}});
+ x.tick=setInterval(()=>nyTick(x),250);
+}
+function nyPresenceRef(x){return nyRef(x.base+'/presence/'+x.uid)}
+async function nyPresence(x){
+ if(ny!==x||!x.connected||x.broken)return;
+ const ref=nyPresenceRef(x),value={token:x.token,online:false,seen:nyStamp(),instance:x.instance};
+ try{
+  await nyF.set(ref,{...value,online:true,seen:nyStamp()});
+  if(ny!==x||!x.connected)return;
+  x.disconnect=nyF.onDisconnect(ref);await x.disconnect.set(value);
+  if(ny===x&&x.connected){x.lastBeat=nyNow();x.presenceReady=true;nyTick(x)}
+ }catch(e){if(ny===x){x.presenceReady=false;nyStatus('接続確認中…')}}
+}
+function nyTick(x){
+ if(ny!==x||x.broken)return;
+ const t=nyNow();
+ if(x.connected&&x.presenceReady&&x.seenOwnToken&&x.room.presence?.[x.uid]&&x.room.presence[x.uid].token!==x.token){nyFault('別の端末で同じ席に接続されました。');return}
+ if(x.connected&&x.presenceReady&&!x.beating&&t-x.lastBeat>=NY_HEARTBEAT){
+  x.beating=true;x.lastBeat=t;nyF.runTransaction(nyPresenceRef(x),old=>old?.token===x.token&&old.instance===x.instance?{...old,online:true,seen:nyStamp()}:undefined,{applyLocally:false}).then(tx=>{if(ny===x&&!tx.committed)nyFault('別の端末に接続が移りました。')}).catch(()=>{x.presenceReady=false}).finally(()=>{x.beating=false});
+ }
+ if(x.connected&&!x.presenceReady&&!x.presenceBusy&&t-(x.retryAt||0)>5000){x.retryAt=t;x.presenceBusy=true;nyPresence(x).finally(()=>x.presenceBusy=false)}
+ if(nyExpired(x.room,t)){nyFault('ルームの有効期限が切れました。');return}
+ if(!x.started){nyLobbyView(x.room);nyLobbyMaintain(x);return}
+ nyRefresh();nyPump();
+}
+function nyLobbyMaintain(x){
+ if(!x.connected||!x.presenceReady||x.committing||x.room.game||nyExpired(x.room))return;
+ const r=x.room,uid=x.uid;
+ if(nyGone(r,r.host)&&nyHumans(r).find(u=>nyFresh(r,u))===uid){
+  x.committing=true;nyF.runTransaction(nyRef(x.base+'/host'),old=>old===r.host?uid:undefined,{applyLocally:false}).catch(()=>{}).finally(()=>x.committing=false);return;
+ }
+ if(!x.host)return;
+ const i=nySlots(r).findIndex(u=>u&&u!==uid&&nyGone(r,u));
+ if(i>=0){const stale=nySlots(r)[i];x.committing=true;nyF.runTransaction(nyRef(x.base+'/seats/s'+i),old=>old===stale?null:undefined,{applyLocally:false}).catch(()=>{}).finally(()=>x.committing=false)}
+}
+function nyApplyCpu(){
+ if(!nyPlaying())return;
+ for(const v of players){
+  let type=ny.room.game?.cpus?.[v.uid]||ny.room.game?.initial?.types?.[v.uid];
+  if(type&&nyTypes.includes(type)&&!v.onlineCpu){v.onlineCpu=true;v.cpuType=type;v.cpuPath=[];v.cpuVisits=v.cpuVisits||{};if(!busy)render()}
+ }
+}
+function nyElect(x){
+ const g=x.room.game;if(!g||!nyGone(x.room,g.host)||!nyFresh(x.room,x.uid)||x.committing)return;
+ // The first live human seat becomes the new referee; Firebase validates the old lease.
+ const candidate=nyHumans(x.room).find(uid=>nyFresh(x.room,uid));
+ if(candidate!==x.uid)return;
+ x.committing=true;
+ nyF.runTransaction(nyRef(x.base+'/game/host'),old=>old===g.host?x.uid:undefined,{applyLocally:false})
+ .catch(()=>{}).finally(()=>{if(ny===x){x.committing=false;nyPump()}});
 }
 function nyFault(msg){if(!ny)return;ny.broken=true;ny.ready=null;ny.pending=false;nyStatus(msg+'　トップに戻ってください。');nyMessage(msg);nyRefresh();$('topButton').disabled=false}
 async function nyStartGame(){
  const x=ny;if(!x||!x.host||x.started||nyLobbyBusy)return;
  nySetLobbyBusy(true);let failure='';
  try{
-  const current=(await nyF.get(nyRef(x.base))).val(),slots=nySlots(current).slice(0,x.limit);
-  if(current?.game||slots.some(v=>!v))throw Error('全員の入室を待ってください。');
+  const current=(await nyF.get(nyRef(x.base))).val(),slots=nySlots(current).slice(0,current.humans);
+  if(current?.game||nyExpired(current)||slots.some(v=>!v||!nyFresh(current,v)))throw Error('全員の入室を待ってください。');
   // Player order and the seven card-condition indices are generated once.
-  const initial={order:nyShuffle([...slots]),deck:nyShuffle(cards.map((_,i)=>i))};
-  const tx=await nyF.runTransaction(nyRef(x.base+'/game'),old=>old===null?{initial,seq:0}:undefined,{applyLocally:false});
+  const types={};for(let i=current.humans;i<current.limit;i++){let uid=nyCpuId(i);slots.push(uid);types[uid]=nyTypes[nyRand(4)]}const initial={order:nyShuffle([...slots]),deck:nyShuffle(cards.map((_,i)=>i)),...(Object.keys(types).length?{types}:{})};
+  const tx=await nyF.runTransaction(nyRef(x.base+'/game'),old=>old===null?{initial,seq:0,host:x.uid,instance:x.instance}:undefined,{applyLocally:false});
   if(!tx.committed)throw Error('すでに開始されています。');
  }catch(e){failure='開始できません：'+(e.message||e)}
  finally{nySetLobbyBusy(false);if(ny===x&&!x.started){nyLobbyView(x.room);if(failure)nyMessage(failure)}}
 }
 function nyBeginGame(g){
- const x=ny,slots=nySlots(x.room).slice(0,x.limit),order=Object.values(g.initial?.order||{}),ids=Object.values(g.initial?.deck||{});
+ const x=ny,slots=nySlots(x.room).slice(0,x.room.humans),order=Object.values(g.initial?.order||{}),ids=Object.values(g.initial?.deck||{});for(let i=x.room.humans;i<x.limit;i++)slots.push(nyCpuId(i));
  if(order.length!==x.limit||new Set(order).size!==x.limit||order.some(u=>!slots.includes(u))||ids.length!==7||new Set(ids).size!==7||ids.some(i=>!Number.isInteger(i)||!cards[i])){nyFault('開始データが不正です。');return}
  x.started=true;x.seq=0;x.ready=null;x.pending=false;
  deck=ids.map(i=>Object.assign([...cards[i]],{hero:cardNames[i]}));
- players=order.map(uid=>{let i=slots.indexOf(uid);return {uid,name:'P'+(i+1),cpu:false,color:colors[i],pos:'start',facing:directionAngle(nodes.start,nodes[nodes.start.links[0]]),morale:5,money:0,hero:'',out:false}});
+ players=order.map(uid=>{let i=slots.indexOf(uid);return {uid,name:'P'+(i+1),cpu:false,cpuVisits:{start:1},color:colors[i],pos:'start',facing:directionAngle(nodes.start,nodes[nodes.start.links[0]]),morale:5,money:0,hero:'',out:false}});
  if($('nyLobby').open)$('nyLobby').close();if($('start').open)$('start').close();
- $('nyStatus').hidden=false;setBgm('normal');turnStart();
+ $('nyStatus').hidden=false;nyApplyCpu();setBgm('normal');turnStart();
 }
-function nyAbort(){if(nyPlaying()&&confirm('通信対戦を退出しますか？ 他の端末の対戦が止まる場合があります。')){nyDetach();location.reload()}}
+function nyAbort(){if(nyPlaying()&&confirm('通信対戦を退出しますか？ 60秒後にCPUへ交代します。')){nyDetach();location.reload()}}
 function nyPlaying(){return !!ny?.started}
-function nyMine(){return !nyPlaying()||p()?.uid===ny.uid}
-function nyCanInput(){return !nyPlaying()||(!ny.broken&&ny.connected&&nyMine()&&!!ny.ready&&!ny.pending&&!ny.committing&&ny.seq===ny.room.game?.seq)}
+function nyMine(){return !nyPlaying()||(p()?.uid===ny.uid&&!p().onlineCpu)}
+function nyCanInput(){if(!nyPlaying())return true;let c=nyClock(ny.room.game,ny.seq);return !ny.broken&&ny.connected&&ny.presenceReady&&nyMine()&&!!ny.ready&&!ny.pending&&ny.seq===ny.room.game?.seq&&c?.mode==='active'&&c.referee===ny.room.game.host&&c.uid===ny.uid&&nyNow()<c.at+c.ms}
 function nyRefresh(){
  if(!nyPlaying())return;
  const x=ny,own=players.find(v=>v.uid===x.uid);
- if(!x.broken)nyStatus('通信 '+x.code+' ｜ あなた：'+(own?.name||'')+' ｜ '+(!x.connected?'接続待ち':ended?'対戦終了':nyMine()?'あなたの手番':p()?.name+'の手番'));
+ const c=nyClock(x.room.game,x.seq),t=nyNow(),actor=p(),g=x.room.game;
+ let wait=!x.connected?'接続待ち':ended?'対戦終了':nyGone(x.room,g.host)?'ホスト移譲中':actor?.onlineCpu?'CPUの手番':!nyFresh(x.room,actor?.uid)?'切断復帰待ち '+Math.max(0,Math.ceil((nySeen(x.room,actor?.uid)+NY_DISCONNECT-t)/1000))+'秒':nyMine()?'あなたの手番':actor?.name+'の手番';
+ if(!x.broken)nyStatus('通信 '+x.code+' ｜ あなた：'+(own?.name||'')+(own?.onlineCpu?'（CPU交代済）':'')+' ｜ '+wait);
+ const seconds=c?.mode==='active'&&x.ready&&!ended&&!actor?.onlineCpu?Math.max(0,Math.ceil((c.at+c.ms-t)/1000)):null;
+ for(const id of ['nyTimer','nyCardTimer']){let el=$(id);el.hidden=seconds===null;el.textContent=seconds===null?'':'残り '+seconds+'秒';el.classList.toggle('nyUrgent',seconds!==null&&seconds<=10)}
  $('nyExitCard').hidden=!x.broken&&x.connected;let enable=nyCanInput();
  for(const b of $('actions').children)b.disabled=!ended&&!enable;
  if($('condition').open&&modalMode!=='inspect')$('conditionButton').disabled=!enable;
 }
 function nyReady(kinds){
  if(!nyPlaying())return;
- ny.ready=kinds;nyRefresh();queueMicrotask(nyPump);
+ ny.ready=kinds;nyAck();nyRefresh();queueMicrotask(nyPump);
 }
 function nyClearReady(){
  if(!nyPlaying())return;
@@ -311,11 +380,13 @@ function nyAction(kind,arg,local){
  const x=ny;
  if(!nyCanInput()||!nyLegal(kind,arg))return;
  x.pending=true;nyRefresh();
- nyF.set(nyRef(x.base+'/requests/'+x.uid),{seq:x.seq,kind,arg:arg||'-'}).catch(e=>{if(ny===x){x.pending=false;nyRefresh();nyMessage('送信できません：'+e.message);nyStatus('送信エラー。再操作してください。')}});
+ nyF.set(nyRef(x.base+'/game/requests/'+x.uid),{seq:x.seq,kind,arg:arg||'-',instance:x.instance,at:nyStamp()}).catch(e=>{if(ny===x){x.pending=false;nyRefresh();nyMessage('送信できません：'+e.message);nyStatus('送信エラー。再操作してください。')}});
 }
 function nyLegal(kind,arg){
  if(!nyPlaying()||!ny.ready?.includes(kind)||busy||ended)return false;
  if(kind==='move')return phase==='declare'&&arg==='-';
+ if(kind==='roll')return phase==='roll'&&arg==='-';
+ if(kind==='attackRoll')return phase==='attackRoll'&&arg==='-'&&modalMode==='attack'&&canAttack(nodes[modalNode],p());
  if(kind==='retry')return phase==='declare'&&arg==='-'&&canAttack(nodes[p().pos],p());
  if(kind==='choose')return phase==='move'&&choices.length>1&&choices.includes(arg);
  if(kind==='attack')return phase==='arrived'&&modalMode==='attack'&&arg==='-'&&canAttack(nodes[modalNode],p());
@@ -324,48 +395,108 @@ function nyLegal(kind,arg){
 }
 function nyEventValid(e){
  if(!e||e.uid!==p().uid||!nyLegal(e.kind,e.arg)||!Number.isInteger(e.seq)||e.seq!==ny.seq+1)return false;
- const dice=Object.values(e.dice||{}),count=e.kind==='move'?1:e.kind==='attack'?cardFor(nodes[modalNode])[1]:0;
+ const dice=Object.values(e.dice||{}),count=e.kind==='roll'?1:e.kind==='attackRoll'?cardFor(nodes[modalNode])[1]:0;
  return dice.length===count&&dice.every(v=>Number.isInteger(v)&&v>=1&&v<=6);
 }
+function nyAck(){
+ const x=ny;if(!x?.started||!x.connected||!x.ready||!nyMine()||x.seq!==x.room.game?.seq||x.ackSeq===x.seq)return;
+ x.ackSeq=x.seq;nyF.set(nyRef(x.base+'/game/acks/'+x.uid),{seq:x.seq,instance:x.instance}).catch(()=>{if(ny===x)x.ackSeq=null});
+}
+function nyMoveDeclare(){
+ phase='roll';say(p().name+'：ダイスを振ってください');buttons([['ダイスを振る',()=>nyAction('roll','-',()=>{})]]);nyReady(['roll']);
+}
+function nyAttackDeclare(){
+ phase='attackRoll';let n=nodes[modalNode];if(n.kind==='goal'&&bgmMode!=='capital')setBgm('capital',true);
+ $('conditionButton').textContent='ダイスを振る';$('conditionButton').onclick=()=>nyAction('attackRoll','-',()=>{});nyReady(['attackRoll']);
+}
+function nyAuto(){
+ let k=ny.ready[0],arg='-';
+ if(k==='move'&&ny.ready.includes('retry')&&cpuShouldAttack(nodes[p().pos],p()))k='retry';
+ if(k==='choose')arg=cpuDirection();
+ return {kind:k,arg};
+}
+function nyMutate(x,transform){
+ if(x.committing)return;x.committing=true;nyRefresh();
+ const expected=x.seq,instance=x.instance;
+ nyF.runTransaction(nyRef(x.base+'/game'),old=>{
+  if(!old||old.instance!==instance||old.host!==x.uid||old.seq!==expected)return;
+  return transform(old);
+ },{applyLocally:false}).catch(e=>{if(ny===x){nyStatus('通信再試行中…');x.retryPumpAt=nyNow()+1000}})
+ .finally(()=>{if(ny===x){x.committing=false;nyRefresh()}});
+}
 function nyPump(){
- const x=ny;if(!x?.started||x.broken||!x.ready||!x.connected||ended)return;
+ const x=ny;if(!x?.started||x.broken||!x.connected||ended)return;
  const g=x.room.game;if(!g)return;
- if(x.seq<g.seq){
+ nyApplyCpu();
+ if(x.seq<g.seq&&x.ready){
   const e=g.events?.[nyKey(x.seq+1)];
   if(!nyEventValid(e)){nyFault('同期データが一致しません。');return}
+  // A local card inspection must be closed before replaying an automatic action.
+  if(modalMode==='inspect'){if(!modalClosing)closeCard(()=>nyPump());return}
   x.seq++;x.pending=false;x.dice=Object.values(e.dice||{});if($('resetConfirm').open)$('resetConfirm').close();nyClearReady();
   try{
    let task;
-   if(e.kind==='move')task=moveRoll();
+   if(e.kind==='move')task=nyMoveDeclare();
+   else if(e.kind==='roll'){phase='declare';task=moveRoll()}
    else if(e.kind==='retry')task=showCard(nodes[p().pos]);
    else if(e.kind==='choose')task=take(e.arg);
-   else if(e.kind==='attack')task=attack(nodes[modalNode]);
+   else if(e.kind==='attack')task=nyAttackDeclare();
+   else if(e.kind==='attackRoll')task=attack(nodes[modalNode]);
    else if(e.kind==='confirm'){const won=nodes.goal.done;task=closeCard(won?()=>end(false):finish)}
    Promise.resolve(task).catch(()=>{if(ny===x)nyFault('同期処理に失敗しました。')});
   }catch(err){nyFault('同期処理に失敗しました。')}
   return;
  }
- if(!x.host||x.committing)return;
- const req=x.room.requests?.[p().uid];
- if(!req||req.seq!==x.seq||!nyLegal(req.kind,req.arg))return;
- const count=req.kind==='move'?1:req.kind==='attack'?cardFor(nodes[modalNode])[1]:0;
- const e={seq:x.seq+1,uid:p().uid,kind:req.kind,arg:req.arg};
- if(count)e.dice=Array.from({length:count},()=>nyRand(6)+1);
- const expected=x.seq;x.committing=true;nyRefresh();
- nyF.runTransaction(nyRef(x.base+'/game'),old=>{
-  if(!old||old.seq!==expected)return;
-  return {...old,seq:e.seq,events:{...(old.events||{}),[nyKey(e.seq)]:e}};
- },{applyLocally:false}).then(tx=>{if(ny===x&&!tx.committed)nyFault('操作の確定に失敗しました。')}).catch(err=>{if(ny===x)nyFault('操作の確定に失敗：'+err.message)}).finally(()=>{if(ny===x){x.committing=false;nyRefresh();nyPump()}});
+ nyAck();
+ if(!x.host){nyElect(x);return}
+ if(!x.presenceReady||x.committing||nyNow()<(x.retryPumpAt||0)||x.seq!==g.seq)return;
+ const t=nyNow(),gone=nyHumans(x.room).filter(u=>!g.cpus?.[u]&&nyGone(x.room,u,t));
+ if(gone.length){
+  const types=Object.fromEntries(gone.map(uid=>[uid,nyTypes[nyRand(4)]]));
+  nyMutate(x,old=>({...old,cpus:{...(old.cpus||{}),...types}}));return;
+ }
+ if(!x.ready)return;
+ const actor=p(),uid=actor.uid,c=nyClock(g,x.seq),k=x.ready[0],cpu=actor.onlineCpu;
+ if(!c){
+  nyMutate(x,old=>old.clock?.seq===x.seq?undefined:{...old,clock:{seq:x.seq,uid,referee:x.uid,mode:'waiting',at:nyStamp(),ms:nyDuration(k)}});
+  return;
+ }
+ if(c.uid!==uid){nyFault('手番の同期に失敗しました。');return}
+ if(c.referee!==x.uid){nyMutate(x,old=>old.clock?.referee===x.uid?undefined:{...old,clock:{seq:x.seq,uid,referee:x.uid,mode:'waiting',at:nyStamp(),ms:nyDuration(k)}});return}
+ if(!cpu&&!nyFresh(x.room,uid,t)){
+  if(c.mode==='active')nyMutate(x,old=>old.clock?.mode!=='active'?undefined:{...old,clock:{...old.clock,mode:'paused',ms:Math.max(0,Math.min(old.clock.ms,old.clock.at+old.clock.ms-t)),at:nyStamp()}});
+  return;
+ }
+ if(!cpu&&(c.mode==='waiting'||c.mode==='paused')){
+  if(c.mode==='paused'||g.acks?.[uid]?.seq===x.seq||t-c.at>=20000)nyMutate(x,old=>old.clock?.mode!==c.mode?undefined:{...old,clock:{...old.clock,mode:'active',at:nyStamp()}});
+  return;
+ }
+ if(cpu&&t-c.at<300)return;
+ const req=g.requests?.[uid],valid=r=>r&&r.instance===x.instance&&r.seq===x.seq&&nyLegal(r.kind,r.arg)&&Number.isFinite(r.at)&&r.at<=c.at+c.ms;
+ const expired=c.mode==='active'&&t>=c.at+c.ms;
+ if(!cpu&&!valid(req)&&!expired)return;
+ // Choose automatic direction only on the referee; a transaction checks fresh requests again.
+ const auto=nyAuto(),dice=[nyRand(6)+1,nyRand(6)+1],newType=nyTypes[nyRand(4)],seq=x.seq+1;
+ nyMutate(x,old=>{
+  if(old.clock?.seq!==c.seq||old.clock.mode!==c.mode||old.clock.at!==c.at)return;
+  const r=old.requests?.[uid],manual=!cpu&&valid(r);
+  if(!manual&&!cpu&&!expired)return;
+  const a=manual?r:auto,kind=a.kind,arg=a.arg,count=kind==='roll'?1:kind==='attackRoll'?cardFor(nodes[modalNode])[1]:0;
+  const ev={seq,uid,kind,arg,...(count?{dice:dice.slice(0,count)}:{})};
+  const strikes={...(old.strikes||{})},cpus={...(old.cpus||{})};
+  if(!cpu){strikes[uid]=manual?0:(strikes[uid]||0)+1;if(strikes[uid]>=2)cpus[uid]=newType}
+  return {...old,seq,events:{...(old.events||{}),[nyKey(seq)]:ev},clock:null,strikes,...(Object.keys(cpus).length?{cpus}:{})};
+ });
 }
 function nyDie(){if(!nyPlaying())return 1+Math.floor(Math.random()*6);const v=ny.dice.shift();if(!Number.isInteger(v)||v<1||v>6){nyFault('ダイス同期エラー');throw Error('dice sync')}return v}
-function nyDetach(){const x=ny;if(x){x.off?.();x.offConn?.()}ny=null;$('nyStatus').hidden=true}
+function nyDetach(){const x=ny;if(x){clearInterval(x.tick);x.off?.();x.offConn?.();if(x.connected)nyF.set(nyPresenceRef(x),{token:x.token,instance:x.instance,online:false,seen:nyStamp()}).then(()=>x.disconnect?.cancel()).catch(()=>{})}ny=null;$('nyStatus').hidden=true;$('nyTimer').hidden=true;$('nyCardTimer').hidden=true}
 async function nyLeaveLobby(){
  const x=ny;if(!x||nyLobbyBusy)return;nySetLobbyBusy(true);
  try{
   if(!x.started&&!x.room.game){
    const slot=nySlots(x.room).indexOf(x.uid);
    if(x.host)await nyF.runTransaction(nyRef(x.base),r=>r&&!r.game&&r.host===x.uid?null:undefined,{applyLocally:false});
-   else if(slot>0)await nyF.runTransaction(nyRef(x.base+'/seats/s'+slot),uid=>uid===x.uid?null:undefined,{applyLocally:false});
+   else if(slot>=0)await nyF.runTransaction(nyRef(x.base+'/seats/s'+slot),uid=>uid===x.uid?null:undefined,{applyLocally:false});
   }
  }catch(e){nyMessage('退出処理：'+e.message)}
  finally{if(ny===x){nyDetach();if($('nyLobby').open)$('nyLobby').close();if(!$('start').open)$('start').showModal()}nySetLobbyBusy(false)}
@@ -492,7 +623,7 @@ async function take(id){if(busy||phase!=='move'||!choices.includes(id))return;
  let v=p(),from=nodes[v.pos],n=nodes[id];
  if(!ptr.size&&performance.now()-lastManualCamera>1600)ensureVisible(n);
  await animatePawn(v,from,n);playSE('step');
- prev=v.pos;v.pos=id;if(v.cpu){v.cpuVisits[id]=(v.cpuVisits[id]||0)+1}remaining--;busy=false;render();
+ prev=v.pos;v.pos=id;if(v.cpu||nyPlaying()){v.cpuVisits[id]=(v.cpuVisits[id]||0)+1}remaining--;busy=false;render();
  if(!ptr.size&&performance.now()-lastManualCamera>1600)ensureVisible(n);
  $('rolltext').textContent='残り '+remaining;
  if(!n.done&&n.kind!=='road'&&n.kind!=='start'){if(canAttack(n,v)){remaining=0;phase='arrived';say(`${n.name}に到達！`);showCard(n);return}if(n.kind==='goal'){say('士気不足：成都攻略不可');revealIneligible(n,'士気不足：成都攻略不可');return}if(['ma','meng'].includes(n.kind)){say('武将所持済み：登用不可');revealIneligible(n,'武将所持済み：登用不可');return}}step()
