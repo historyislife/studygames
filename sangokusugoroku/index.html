@@ -1,4 +1,4 @@
-<!doctype html><html lang="ja"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no"><title>入蜀すごろく（仮） v0.9.4</title><style>
+<!doctype html><html lang="ja"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no"><title>入蜀すごろく（仮） v0.9.5</title><style>
 *{box-sizing:border-box}body{margin:0;background:#252c26;color:#f6edda;font:15px system-ui,sans-serif}#app{height:100dvh;display:flex;flex-direction:column}header,footer{padding:8px 12px;background:#30392e}header{display:flex;justify-content:space-between;align-items:center}button,select{font:inherit;border:0;border-radius:7px;padding:10px;background:#e1c58a;color:#282b22;font-weight:bold;cursor:pointer}button:disabled{opacity:.35;cursor:default}#players{display:flex;gap:5px;overflow-x:auto;padding:5px;background:#202820}.player{flex:1;min-width:85px;border:2px solid transparent;border-radius:6px;padding:5px;font-size:12px}.active{border-color:#e1c58a;background:#454c38}#map{flex:1;min-height:0;position:relative;overflow:hidden;background:#e8ddbe;touch-action:none}svg{width:100%;height:100%;display:block;touch-action:none}#tools{position:absolute;right:8px;bottom:8px;display:grid;gap:5px}#tools button{padding:8px 12px}#message{min-height:38px;font-weight:bold}#actions{display:flex;gap:6px;flex-wrap:wrap}#actions button{flex:1;min-width:90px}#dice{display:inline-block;font-size:34px;line-height:1;vertical-align:middle;color:#fff} .rolling{animation:roll .17s infinite alternate}@keyframes roll{from{transform:rotate(-25deg) translateY(-5px)}to{transform:rotate(35deg) translateY(3px)}}#log{font-size:11px;color:#d4d2bd;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;margin-top:5px}dialog{border:1px solid #a78c55;border-radius:12px;background:#30392e;color:#fff;width:min(92vw,440px);padding:22px}dialog::backdrop{background:#111b}h1{font-size:24px}small{color:#d4d2bd} .route{cursor:pointer}.route:hover{stroke:#fff}.citytext{font-size:22px;font-weight:bold;fill:#352e22;text-anchor:middle;pointer-events:none}.status{font-size:13px;fill:#554c39;text-anchor:middle;pointer-events:none}
 .arrow{cursor:pointer;filter:drop-shadow(0 2px 2px #0008)}.arrow path{stroke:#fff;stroke-width:2;stroke-linejoin:round}.arrow:hover path{fill:#ffdb65}#condition h2{margin:0 0 12px}#conditionRule{font-size:26px;font-weight:bold;color:#ffe09a;text-align:center;padding:18px 4px}#conditionResult{font-size:20px;text-align:center;min-height:30px}#conditionDice{font-size:42px;text-align:center}#condition button{width:100%}
 body{overflow:hidden}#map{background:#4b5139}#players{overflow-x:auto;min-height:48px}.player{min-width:76px;line-height:1.4}#tools button{background:#f0deb1;box-shadow:0 1px 4px #0006}#tools{z-index:1}#condition{padding:12px 16px;max-height:96dvh;overflow:auto;text-align:center;box-shadow:0 15px 45px #0008}#condition h2{font-size:17px;margin:0 0 8px}#conditionCard{width:min(65vw,210px,28dvh);aspect-ratio:3/4;margin:0 auto;perspective:800px;position:relative;z-index:2}#cardInner{width:100%;height:100%;position:relative;transform-style:preserve-3d;transform:rotateY(180deg)}.cardFace{position:absolute;inset:0;border-radius:8px;border:3px solid #b69250;backface-visibility:hidden;display:flex;flex-direction:column;align-items:center;justify-content:center;box-shadow:inset 0 0 0 4px #e8cc88,0 5px 20px #0005;padding:10px;gap:8px}.cardBack{background:#30483c;color:#e6ce8d;font:bold 46px serif}.cardFront{transform:rotateY(180deg);background:linear-gradient(135deg,#fff5df,#dcc18b);color:#3f3321}#conditionHero{font: bold clamp(20px,5.5vw,33px) "Noto Serif CJK JP",serif}#conditionCount{font-size:12px;border-top:1px solid #ae8b59;padding-top:5px;width:100%}#conditionRule{font-size:clamp(15px,4.4vw,23px);color:#3f3321;padding:0;line-height:1.3;overflow-wrap:anywhere}#conditionInfo{font-size:12px;margin:8px 0}#conditionResult{font-size:16px;min-height:19px;margin:4px 0}#conditionDice{font-size:33px;line-height:1.1;min-height:30px}.mini-card{cursor:pointer}.mini-card.hidden{pointer-events:none}.mini-card.face-down{cursor:default}#condition.animating{background:transparent;border-color:transparent;box-shadow:none;overflow:visible}#condition.animating>:not(#conditionCard){visibility:hidden}#condition.animating::backdrop{background:#1117}#condition button{min-height:40px}button:focus-visible{outline:2px solid white;outline-offset:2px}
@@ -51,7 +51,7 @@ header .header-buttons button{white-space:nowrap;font-size:clamp(11px,3vw,14px)}
 html.nyReplaying #app,html.nyReplaying dialog{visibility:hidden!important}html.nyReplaying dialog::backdrop{background:transparent!important}
 #nyRematch{padding:6px 8px;border:1px solid #aa8b55;border-radius:7px;margin:4px 0}#nyRematch[hidden]{display:none}#nyRematch select{max-width:100%}#nyRematch button{margin:3px}
 
-/* v0.9.4: outcomes and dice */
+/* v0.9.5: outcomes and dice */
 .captured-ring{fill:#f9d66c29;stroke:#ffde73;stroke-width:4;paint-order:stroke;filter:drop-shadow(0 0 3px #5f4508)}
 .captured-flash{animation:captureGlow .85s ease-out 2;transform-box:fill-box;transform-origin:center}
 @keyframes captureGlow{0%,100%{opacity:1}50%{opacity:.5;filter:drop-shadow(0 0 10px #fff3a5)}}
@@ -75,8 +75,28 @@ html.nyReplaying #app,html.nyReplaying dialog{visibility:hidden!important}html.n
 @media(max-height:540px){#conditionResult strong{font-size:22px}#conditionResult.result-win,#conditionResult.result-loss{padding:3px;gap:2px}#conditionResult .rewardRow span{padding:2px 5px}#endPanel{gap:3px;padding:5px}#endPanel h2{font-size:23px}.finalRank>div{font-size:11px;padding:2px 5px}}
 html.nyReplaying #conditionResult.result-win strong,#conditionResult.result-quiet strong{animation:none}
 @media(prefers-reduced-motion:reduce){.captured-flash,#conditionResult.result-win strong{animation:none}}
-</style><div id="nySync" hidden>通信対戦を復元しています…</div><div id="app"><header><b>入蜀すごろく（仮） <small>v0.9.4</small></b><div class="header-buttons"><button onclick="openAudio()" aria-label="音声設定">音量</button><button id="topButton" onclick="requestReset()">トップに戻る</button></div></header><div id="nyStatus" hidden></div><div id="nyTimer" hidden></div><div id="players"></div><div id="map"><svg id="svg" viewBox="232 -48 1100 770"><defs id="boardDefs"></defs><g id="boardBase"></g><g id="world"></g></svg><section id="endPanel" hidden aria-live="polite"></section><div id="tools"><button onclick="zoom(1.3)">＋</button><button onclick="zoom(1/1.3)">−</button><button onclick="fit()">全体</button><button onclick="focusPawn()">自駒</button></div></div><footer><div id="message"></div><div id="actions"></div><div id="nyRematch" hidden><div id="nyRematchText"></div><label id="nyRematchCpuLabel">次のCPU人数 <select id="nyRematchCpu" onchange="nyRematchConfig(this.value)"><option value="0">0人</option><option value="1">1人</option><option value="2">2人</option></select></label><div><button id="nyYes" onclick="nyVote('yes')">再戦する</button><button id="nyNo" onclick="nyVote('no')">辞退する</button></div></div><div><span id="dice">⚀</span> <span id="rolltext"></span></div><div id="log"></div></footer></div><dialog id="resetConfirm"><h2>トップに戻る</h2><p id="resetConfirmText">現在の対戦を終了しますか？</p><button onclick="resetGame()">トップに戻る</button> <button onclick="$('resetConfirm').close()">キャンセル</button></dialog><dialog id="start"><h1>入蜀すごろく（仮）</h1><p>劉備の入蜀　端末共有・CPU対戦</p><p>成都陥落時に金銭が最多の生存者が勝利。</p><label>総人数 <select id="count" onchange="cpuOptions()"><option>2</option><option>3</option><option>4</option></select></label> <label>CPU人数 <select id="cpuCount"></select></label><p class="start-buttons"><button onclick="begin()">ニューゲーム</button><button onclick="nyOpen()">オンライン対戦</button><button onclick="openAudio()">音声設定</button></p><small>盤面はドラッグ・ピンチで操作できます。公開済みの攻略カードはタップで確認できます。
-通常カードの武将と条件の対応は暫定です（通常7枚をランダム配置）。</small></dialog><dialog id="condition"><h2 id="conditionTitle"></h2><div id="conditionCard"><div id="cardInner"><div class="cardFace cardBack"><img id="cardBackImage" alt="蜀・共通カード裏面" draggable="false"></div><div class="cardFace cardFront"><img id="conditionPortrait" alt="" draggable="false"><div class="cardCaption"><div id="conditionHero"></div><div id="conditionCount"></div><div id="conditionRule"></div></div></div></div></div><p id="conditionInfo"></p><div id="conditionDice"></div><p id="conditionResult"></p><button id="conditionButton"></button><div id="nyCardTimer" hidden></div><button id="nyExitCard" hidden onclick="nyAbort()">通信対戦を退出</button></dialog><dialog id="diceStage" aria-label="サイコロ演出"><div id="diceTrack"><div id="diceShadow"></div><div id="diceThrow"><div id="diceView"><div id="diceCube"></div></div></div><div id="diceOutcome" aria-live="polite"></div></div></dialog><dialog id="audioSettings"><h2>音声設定</h2>
+
+/* v0.9.5: same 3D die, central input and result */
+#diceStage{pointer-events:auto;color:#f9eacc}
+#diceStage::backdrop{background:#161c1599}
+#diceContext,#diceControls{position:absolute;left:50%;transform:translateX(-50%);width:min(92vw,420px);text-align:center;z-index:2}
+#diceContext{bottom:calc(50% + clamp(62px,14dvh,115px));padding:10px 14px;background:#26362aee;border:1px solid #c8a968;border-radius:12px;box-shadow:0 4px 16px #0006}
+#diceIdentity{display:flex;align-items:center;justify-content:center;gap:10px}
+#dicePortrait{width:46px;height:57px;object-fit:cover;object-position:top;border:1px solid #d2b473;border-radius:4px}
+#dicePortrait[hidden],#diceControls [hidden]{display:none!important}
+#dicePlayer{font-size:13px;color:#dbc78f}#dicePurpose{font-size:clamp(17px,4.6vw,22px);line-height:1.25}
+#diceRule,#diceProgress{font-size:clamp(12px,3.6vw,15px);line-height:1.3;color:#ffe5a8;overflow-wrap:anywhere}
+#diceProgress:not(:empty){margin-top:5px}
+#diceControls{top:calc(50% + 58px);display:flex;flex-direction:column;align-items:center;gap:6px}
+#diceRollButton{font-size:clamp(17px,4.5vw,22px);font-weight:900;width:min(280px,84vw);min-height:52px;background:linear-gradient(#f9e4a7,#d9b664);color:#322b18;border:2px solid #fbebbd;box-shadow:0 5px 0 #806334,0 9px 18px #0007;touch-action:manipulation}
+#diceRollButton:disabled{opacity:.55;box-shadow:none}
+#diceWait,#nyDiceTimer{font-weight:bold;background:#26382bee;border-radius:6px;padding:4px 10px}
+#diceStage.rolled #diceControls{top:calc(50% + 133px)}
+#diceOutcome{top:calc(50% + 50px);white-space:nowrap;font-size:clamp(21px,5vw,32px)}
+#diceStage:not(.rolled) #diceOutcome{visibility:hidden}
+@media(max-height:480px){#diceContext{bottom:calc(50% + 48px);padding:4px 8px}#dicePortrait{width:32px;height:39px}#dicePlayer,#diceRule,#diceProgress{font-size:11px}#dicePurpose{font-size:15px}#diceControls{top:calc(50% + 49px);gap:2px}#diceRollButton{min-height:44px;font-size:16px}#diceOutcome{top:calc(50% + 42px);padding:3px 9px;font-size:20px}#diceStage.rolled #diceControls{top:calc(50% + 92px)}#nyDiceTimer,#diceWait{padding:1px 5px;font-size:12px}}
+</style><div id="nySync" hidden>通信対戦を復元しています…</div><div id="app"><header><b>入蜀すごろく（仮） <small>v0.9.5</small></b><div class="header-buttons"><button onclick="openAudio()" aria-label="音声設定">音量</button><button id="topButton" onclick="requestReset()">トップに戻る</button></div></header><div id="nyStatus" hidden></div><div id="nyTimer" hidden></div><div id="players"></div><div id="map"><svg id="svg" viewBox="232 -48 1100 770"><defs id="boardDefs"></defs><g id="boardBase"></g><g id="world"></g></svg><section id="endPanel" hidden aria-live="polite"></section><div id="tools"><button onclick="zoom(1.3)">＋</button><button onclick="zoom(1/1.3)">−</button><button onclick="fit()">全体</button><button onclick="focusPawn()">自駒</button></div></div><footer><div id="message"></div><div id="actions"></div><div id="nyRematch" hidden><div id="nyRematchText"></div><label id="nyRematchCpuLabel">次のCPU人数 <select id="nyRematchCpu" onchange="nyRematchConfig(this.value)"><option value="0">0人</option><option value="1">1人</option><option value="2">2人</option></select></label><div><button id="nyYes" onclick="nyVote('yes')">再戦する</button><button id="nyNo" onclick="nyVote('no')">辞退する</button></div></div><div><span id="dice">⚀</span> <span id="rolltext"></span></div><div id="log"></div></footer></div><dialog id="resetConfirm"><h2>トップに戻る</h2><p id="resetConfirmText">現在の対戦を終了しますか？</p><button onclick="resetGame()">トップに戻る</button> <button onclick="$('resetConfirm').close()">キャンセル</button></dialog><dialog id="start"><h1>入蜀すごろく（仮）</h1><p>劉備の入蜀　端末共有・CPU対戦</p><p>成都陥落時に金銭が最多の生存者が勝利。</p><label>総人数 <select id="count" onchange="cpuOptions()"><option>2</option><option>3</option><option>4</option></select></label> <label>CPU人数 <select id="cpuCount"></select></label><p class="start-buttons"><button onclick="begin()">ニューゲーム</button><button onclick="nyOpen()">オンライン対戦</button><button onclick="openAudio()">音声設定</button></p><small>盤面はドラッグ・ピンチで操作できます。公開済みの攻略カードはタップで確認できます。
+通常カードの武将と条件の対応は暫定です（通常7枚をランダム配置）。</small></dialog><dialog id="condition"><h2 id="conditionTitle"></h2><div id="conditionCard"><div id="cardInner"><div class="cardFace cardBack"><img id="cardBackImage" alt="蜀・共通カード裏面" draggable="false"></div><div class="cardFace cardFront"><img id="conditionPortrait" alt="" draggable="false"><div class="cardCaption"><div id="conditionHero"></div><div id="conditionCount"></div><div id="conditionRule"></div></div></div></div></div><p id="conditionInfo"></p><div id="conditionDice"></div><p id="conditionResult"></p><button id="conditionButton"></button><div id="nyCardTimer" hidden></div><button id="nyExitCard" hidden onclick="nyAbort()">通信対戦を退出</button></dialog><dialog id="diceStage" aria-label="ダイス操作"><div id="diceTrack"><div id="diceShadow"></div><div id="diceThrow"><div id="diceView"><div id="diceCube"></div></div></div><div id="diceOutcome" aria-live="polite"></div></div><section id="diceContext"><div id="diceIdentity"><img id="dicePortrait" alt="" hidden><div><div id="dicePlayer"></div><strong id="dicePurpose"></strong><div id="diceRule"></div></div></div><div id="diceProgress" aria-live="polite"></div></section><div id="diceControls"><div id="nyDiceTimer" hidden></div><button id="diceRollButton" type="button" hidden>ダイスを振る</button><div id="diceWait" hidden></div><button id="nyExitDice" hidden onclick="nyAbort()">通信対戦を退出</button></div></dialog><dialog id="audioSettings"><h2>音声設定</h2>
 <div class="audio-row"><label for="bgmVolume">BGM</label><output id="bgmPercent"></output><input id="bgmVolume" type="range" min="0" max="100" step="1" oninput="changeAudio('bgm',this.value/100)"><label class="mute"><input id="bgmMute" type="checkbox" onchange="changeAudio('bgmMuted',this.checked)"> ミュート</label></div>
 <div class="audio-row"><label for="seVolume">効果音</label><output id="sePercent"></output><input id="seVolume" type="range" min="0" max="100" step="1" oninput="changeAudio('se',this.value/100)" onchange="playSE('click')"><label class="mute"><input id="seMute" type="checkbox" onchange="changeAudio('seMuted',this.checked)"> ミュート</label></div>
 <div class="audio-credits"><b>音楽素材</b><br>裸足の勇者（オーケストラ20）：森田交一／<a href="https://maou.audio/bgm_orchestra20/" target="_blank" rel="noopener">魔王魂</a><br>残業戦士：甘茶／<a href="https://amachamusic.chagasi.com/music_zangyousenshi.html" target="_blank" rel="noopener">甘茶の音楽工房</a><br>効果音：本ゲーム専用の合成音<br><a href="https://maou.audio/rule/" target="_blank" rel="noopener">魔王魂の利用規約</a> ／ <a href="https://amachamusic.chagasi.com/terms.html" target="_blank" rel="noopener">甘茶の音楽工房の利用規約</a></div>
@@ -170,7 +190,7 @@ function prepareDeck(){
  return shuffle(cards.map((c,i)=>Object.assign([...c],{hero:cardNames[i]})));
 }
 let deck=[],players=[],turn=0,phase='start',remaining=0,prev=null,choices=[],busy=false,ended=false,log=[];const p=()=>players[turn],shuffle=a=>{for(let i=a.length-1;i>0;i--){let j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};function cpuOptions(){let c=$("cpuCount"),old=+c.value;c.replaceChildren();for(let i=0;i<+$("count").value;i++)c.add(new Option(i+"人",i));c.value=Math.min(old||0,+$("count").value-1)}function begin(){if(phase!=='start')return;unlockAudio();setBgm('normal');deck=prepareDeck();players=shuffle(Array.from({length:+$('count').value},(_,i)=>({name:i>=+$("count").value-+$("cpuCount").value?"CPU"+(i-(+$("count").value-+$("cpuCount").value)+1):"P"+(i+1),cpu:i>=+$("count").value-+$("cpuCount").value,color:colors[i],pos:'start',facing:directionAngle(nodes.start,nodes[nodes.start.links[0]]),morale:5,money:0,hero:'',out:false,attempted:{},approach:['start'],retreat:null})));for(const v of players)if(v.cpu){v.cpuType=CPU_TYPES[Math.floor(Math.random()*CPU_TYPES.length)];v.cpuPath=[];v.cpuVisits={start:1}}$('start').close();turnStart()}
-let session=0;
+let session=0,attackDice=[];
 function requestReset(){if(nyPlaying())$('resetConfirmText').textContent=ended?'対戦を終了してトップへ戻りますか？':'退出後60秒でCPUに交代します。トップへ戻りますか？';if(phase==='start'||busy||$('condition').open||$('diceStage').open)return;if(!$('resetConfirm').open)$('resetConfirm').showModal()}
 function resetGame(){
  if(busy||$('condition').open||$('diceStage').open){if($('resetConfirm').open)$('resetConfirm').close();return}
@@ -178,7 +198,7 @@ function resetGame(){
  setBgm("normal",true);cpuOptions();if(!$("start").open)$("start").showModal();
 }
 function nyBoardReset(){
- session++;for(const id of ['resetConfirm','audioSettings','condition','diceStage'])if($(id).open)$(id).close();
+ session++;attackDice=[];for(const id of ['resetConfirm','audioSettings','condition','diceStage'])if($(id).open)$(id).close();
  for(const n of Object.values(nodes)){n.done=n.kind==='start';n.card=null;n.revealed=false;n.owner=null}
  deck=[];players=[];turn=0;phase='start';remaining=0;prev=null;choices=[];busy=false;ended=false;log=[];
  modalNode=null;modalMode='';modalClosing=false;ptr.clear();moved=false;arrowDown=null;cardDown=null;lastManualCamera=-Infinity;
@@ -243,7 +263,7 @@ let nyF=null,nyDb=null,nyAuth=null,nyInit=null,ny=null,nyLobbyBusy=false;
 const nySlots=r=>[0,1,2,3].map(i=>r?.seats?.['s'+i]||null);
 const nyKey=n=>'e'+String(n).padStart(7,'0');
 const nyRef=path=>nyF.ref(nyDb,path);
-const nyRoomPath=code=>NY_ROOT+'/v94_'+code;
+const nyRoomPath=code=>NY_ROOT+'/v95_'+code;
 const nyRand=n=>{let a=new Uint32Array(1),limit=4294967296-4294967296%n;do{crypto.getRandomValues(a)}while(a[0]>=limit);return a[0]%n};
 const nyShuffle=a=>{for(let i=a.length-1;i>0;i--){let j=nyRand(i+1);[a[i],a[j]]=[a[j],a[i]]}return a};
 function nyMessage(text){$('nyMessage').textContent=text}
@@ -251,7 +271,7 @@ function nyStatus(text){$('nyStatus').textContent=text}
 function nySetLobbyBusy(v){nyLobbyBusy=v;for(const id of ['nyCreate','nyJoin','nyLeave','nyStart','nyBack'])$(id).disabled=v}
 function nyCpuOptions(){let c=$('nyCpuCount'),old=Number(c.value),n=Number($('nyCount').value);c.replaceChildren();for(let i=0;i<=n-2;i++)c.add(new Option(i+'人',i));c.value=Math.min(old,n-2)}
 function nyOpen(){if(phase!=='start'||ny)return;unlockAudio();$('start').close();$('nyLobby').showModal();nyMessage('6桁の番号で集合してください。');nyCpuOptions();nyLobbyView(null)}
-function nyBack(){if(nyLobbyBusy)return;if(ny){nyLeaveLobby();return}try{sessionStorage.removeItem('nyushokuResumeV94')}catch{}$('nyLobby').close();$('start').showModal()}
+function nyBack(){if(nyLobbyBusy)return;if(ny){nyLeaveLobby();return}try{sessionStorage.removeItem('nyushokuResumeV95')}catch{}$('nyLobby').close();$('start').showModal()}
 async function nyConnect(){
  if(nyF&&nyAuth?.currentUser)return nyAuth.currentUser.uid;
  if(!nyInit)nyInit=(async()=>{
@@ -295,8 +315,8 @@ async function nyJoinRoom(){
  nySetLobbyBusy(true);nyMessage('接続中…');
  try{
   const uid=await nyConnect(),base=nyRoomPath(code),ref=nyRef(base);
-  let r=(await nyF.get(ref)).val();if(!r||r.version!==9||nyExpired(r)){if(nyResumeExpected)try{sessionStorage.removeItem('nyushokuResumeV94')}catch{}throw Error('ルームが見つかりません。')}
-  if(nyResumeExpected&&(r.instance!==nyResumeExpected||!nySlots(r).includes(uid))){try{sessionStorage.removeItem('nyushokuResumeV94')}catch{}throw Error('前回の対戦は終了しています。')}
+  let r=(await nyF.get(ref)).val();if(!r||r.version!==9||nyExpired(r)){if(nyResumeExpected)try{sessionStorage.removeItem('nyushokuResumeV95')}catch{}throw Error('ルームが見つかりません。')}
+  if(nyResumeExpected&&(r.instance!==nyResumeExpected||!nySlots(r).includes(uid))){try{sessionStorage.removeItem('nyushokuResumeV95')}catch{}throw Error('前回の対戦は終了しています。')}
   if(nySlots(r).includes(uid)){nyAttach(code,uid,r);return}
   if(r.game)throw Error('対戦は開始済みです。');
   for(let i=0;i<r.humans;i++){
@@ -314,7 +334,7 @@ let nyResumeExpected=null;
 function nyAttach(code,uid,r){
  if(!r||!nySlots(r).includes(uid)||nyExpired(r))throw Error('入室情報を確認できません。');
  const x={code,uid,round:0,replaying:false,host:r.host===uid,limit:r.limit,room:r,instance:r.instance,base:nyRoomPath(code),started:false,seq:0,ready:null,pending:false,committing:false,dice:[],broken:false,connected:false,token:String(nyNow())+'-'+nyRand(1000000000),lastBeat:0};
- ny=x;nyLobbyView(r);try{sessionStorage.setItem("nyushokuResumeV94",JSON.stringify({code,instance:r.instance}))}catch{}
+ ny=x;nyLobbyView(r);try{sessionStorage.setItem("nyushokuResumeV95",JSON.stringify({code,instance:r.instance}))}catch{}
  x.off=nyF.onValue(nyRef(x.base),snap=>{if(ny!==x)return;const val=snap.val();if(!val||val.instance!==x.instance||!nySlots(val).includes(x.uid)){nyFault('ルームが終了したか、再戦対象外です。');return}if(x.seenOwnToken&&val.presence?.[uid]?.token!==x.token){nyFault('別のタブ・端末で接続されました。');return}x.room=val;if(val.presence?.[uid]?.token===x.token)x.seenOwnToken=true;x.host=(val.game?.host||val.host)===uid;if(!x.started&&val.game)nyBeginGame(val.game);else if(!x.started)nyLobbyView(val);if(x.started){if(val.game?.round===x.round){nyApplyCpu();nyRefresh()}nyPump()}},e=>{if(ny===x)nyFault('通信エラー：'+e.message)});
  x.offConn=nyF.onValue(nyRef('.info/connected'),snap=>{if(ny!==x)return;const was=x.connected;x.connected=snap.val()===true;x.presenceReady=false;if(x.started&&!was&&x.connected&&x.seq<x.room.game?.seq)nyReplay(true);if(x.connected){x.presenceBusy=true;nyPresence(x).finally(()=>x.presenceBusy=false)}if(x.started){if(!x.connected)x.catchup=true;nyRefresh();nyPump()}});
  x.tick=setInterval(()=>nyTick(x),250);
@@ -403,10 +423,11 @@ function nyRefresh(){
  let wait=x.replaying?'最新盤面を同期中':!x.connected?'接続待ち':ended?'対戦終了':nyGone(x.room,g.host)?'ホスト移譲中':actor?.onlineCpu?'CPUの手番':!nyFresh(x.room,actor?.uid)?'切断復帰待ち '+Math.max(0,Math.ceil((nySeen(x.room,actor?.uid)+NY_DISCONNECT-t)/1000))+'秒':nyMine()?'あなたの手番':actor?.name+'の手番';
  if(!x.broken)nyStatus('通信 '+x.code+' ｜ 第'+x.round+'戦 ｜ あなた：'+(own?.name||'')+(own?.onlineCpu?'（CPU交代済・観戦）':'')+' ｜ '+wait);
  const seconds=c?.mode==='active'&&x.ready&&!ended&&!actor?.onlineCpu?Math.max(0,Math.ceil((c.at+c.ms-t)/1000)):null;
- for(const id of ['nyTimer','nyCardTimer']){let el=$(id);el.hidden=seconds===null;el.textContent=seconds===null?'':'残り '+seconds+'秒';el.classList.toggle('nyUrgent',seconds!==null&&seconds<=10)}
+ for(const id of ['nyTimer','nyCardTimer','nyDiceTimer']){let el=$(id);el.hidden=seconds===null;el.textContent=seconds===null?'':'残り '+seconds+'秒';el.classList.toggle('nyUrgent',seconds!==null&&seconds<=10)}
  $('nyExitCard').hidden=!x.broken&&x.connected;let enable=nyCanInput();
  for(const b of $('actions').children)b.disabled=!ended&&!enable;
- if($('condition').open&&modalMode!=='inspect')$('conditionButton').disabled=!enable;
+ if($('condition').open&&modalMode!=='inspect')$('conditionButton').disabled=!enable||phase==='attackRoll'||busy;
+ refreshDiceControls();
 }
 function nyReady(kinds){
  if(!nyPlaying())return;
@@ -437,7 +458,7 @@ function nyLegal(kind,arg){
 }
 function nyEventValid(e){
  if(!e||e.round!==ny.round||e.uid!==p().uid||!nyLegal(e.kind,e.arg)||!Number.isInteger(e.seq)||e.seq!==ny.seq+1)return false;
- const dice=Object.values(e.dice||{}),count=e.kind==='roll'?1:e.kind==='attackRoll'?cardFor(nodes[modalNode])[1]:0;
+ const dice=Object.values(e.dice||{}),count=e.kind==='roll'||e.kind==='attackRoll'?1:0;
  return dice.length===count&&dice.every(v=>Number.isInteger(v)&&v>=1&&v<=6);
 }
 function nyAck(){
@@ -445,11 +466,11 @@ function nyAck(){
  x.ackSeq=x.seq;nyF.set(nyRef(x.base+'/game/acks/'+x.uid),{seq:x.seq,round:x.round,token:x.token,instance:x.instance}).catch(()=>{if(ny===x)x.ackSeq=null});
 }
 function nyMoveDeclare(){
- phase='roll';say(p().name+'：ダイスを振ってください');buttons([['ダイスを振る',()=>nyAction('roll','-',()=>{})]]);nyReady(['roll']);
+ if(busy||phase!=='declare'||!mayMove(p()))return;phase='roll';say(p().name+'：ダイスを振ってください');buttons([]);prepareDiceStage();nyReady(['roll']);if(!nyPlaying()&&p().cpu)later(moveRoll,450);
 }
 function nyAttackDeclare(){
- phase='attackRoll';let n=nodes[modalNode];if(n.kind==='goal'&&bgmMode!=='capital')setBgm('capital',true);
- $('conditionButton').textContent='ダイスを振る';$('conditionButton').onclick=()=>nyAction('attackRoll','-',()=>{});nyReady(['attackRoll']);
+ let n=nodes[modalNode];if(busy||phase!=='arrived'||!canAttack(n,p()))return;attackDice=[];phase='attackRoll';if(n.kind==='goal'&&bgmMode!=='capital')setBgm('capital',true);
+ $('conditionButton').disabled=true;prepareDiceStage();nyReady(['attackRoll']);if(!nyPlaying()&&p().cpu)later(()=>attack(n),450);
 }
 function nyAuto(){
  let k=ny.ready[0],arg='-';
@@ -482,7 +503,7 @@ function nyPump(){
   try{
    let task;
    if(e.kind==='move')task=nyMoveDeclare();
-   else if(e.kind==='roll'){phase='declare';task=moveRoll()}
+   else if(e.kind==='roll')task=moveRoll()
    else if(e.kind==='retry')task=showCard(nodes[p().pos]);
    else if(e.kind==='choose')task=take(e.arg);
    else if(e.kind==='attack')task=nyAttackDeclare();
@@ -527,7 +548,7 @@ function nyPump(){
   if(old.clock?.seq!==c.seq||old.clock.mode!==c.mode||old.clock.at!==c.at)return;
   const r=old.requests?.[uid],manual=!cpu&&valid(r);
   if(!manual&&!cpu&&!expired)return;
-  const a=manual?r:auto,kind=a.kind,arg=a.arg,count=kind==='roll'?1:kind==='attackRoll'?cardFor(nodes[modalNode])[1]:0;
+  const a=manual?r:auto,kind=a.kind,arg=a.arg,count=kind==='roll'||kind==='attackRoll'?1:0;
   const ev={seq,round:x.round,uid,kind,arg,...(count?{dice:dice.slice(0,count)}:{})};
   const strikes={...(old.strikes||{})},cpus={...(old.cpus||{})};
   if(!cpu){strikes[uid]=manual?0:(strikes[uid]||0)+1;if(strikes[uid]>=2)cpus[uid]=newType}
@@ -538,13 +559,13 @@ function nyReplay(on){
  if(!ny)return;
  const was=ny.replaying;ny.replaying=on;
  document.documentElement?.classList.toggle('nyReplaying',on);$('nySync').hidden=!on;
- if(on)syncBgm();else if(was){render();if(!ended)focusPawn();syncBgm()}
+ if(on){if($('diceStage').open)$('diceStage').close();syncBgm()}else if(was){render();if(!ended)focusPawn();syncBgm();if(!busy&&(phase==='roll'||phase==='attackRoll'))prepareDiceStage();nyRefresh()}
 }
 function nyReplayDone(){
  const x=ny;if(x?.replaying&&x.round===x.room.game?.round&&x.seq===x.room.game.seq&&(ended||x.ready)&&!busy&&!modalClosing){x.catchup=false;nyReplay(false)}
 }
 function nyAutoResume(){
- try{let r=JSON.parse(sessionStorage.getItem('nyushokuResumeV94')||'null');if(r&&/^[0-9]{6}$/.test(r.code)&&r.instance){nyResumeExpected=r.instance;$('start').close();$('nyLobby').showModal();nyCpuOptions();nyLobbyView(null);$('nyCodeInput').value=r.code;nyJoinRoom()}}catch{}
+ try{let r=JSON.parse(sessionStorage.getItem('nyushokuResumeV95')||'null');if(r&&/^[0-9]{6}$/.test(r.code)&&r.instance){nyResumeExpected=r.instance;$('start').close();$('nyLobby').showModal();nyCpuOptions();nyLobbyView(null);$('nyCodeInput').value=r.code;nyJoinRoom()}}catch{}
 }
 const NY_REMATCH=30000;
 function nyNewInitial(seats,limit){
@@ -593,7 +614,7 @@ function nyRematchTick(x){
 }
 
 function nyDie(){if(!nyPlaying())return 1+Math.floor(Math.random()*6);const v=ny.dice.shift();if(!Number.isInteger(v)||v<1||v>6){nyFault('ダイス同期エラー');throw Error('dice sync')}return v}
-function nyDetach(){const x=ny;if(x){clearInterval(x.tick);x.off?.();x.offConn?.();if(x.connected)nyF.runTransaction(nyPresenceRef(x),old=>old?.token===x.token?{...old,online:false,seen:nyStamp()}:undefined,{applyLocally:false}).then(()=>x.disconnect?.cancel()).catch(()=>{})}nyReplay(false);try{sessionStorage.removeItem("nyushokuResumeV94")}catch{}ny=null;$("nyRematch").hidden=true;$('nyStatus').hidden=true;$('nyTimer').hidden=true;$('nyCardTimer').hidden=true}
+function nyDetach(){const x=ny;if(x){clearInterval(x.tick);x.off?.();x.offConn?.();if(x.connected)nyF.runTransaction(nyPresenceRef(x),old=>old?.token===x.token?{...old,online:false,seen:nyStamp()}:undefined,{applyLocally:false}).then(()=>x.disconnect?.cancel()).catch(()=>{})}nyReplay(false);try{sessionStorage.removeItem("nyushokuResumeV95")}catch{}ny=null;$("nyRematch").hidden=true;$('nyStatus').hidden=true;$('nyTimer').hidden=true;$('nyCardTimer').hidden=true}
 async function nyLeaveLobby(){
  const x=ny;if(!x||nyLobbyBusy)return;nySetLobbyBusy(true);
  try{
@@ -661,10 +682,10 @@ function turnStart(){
  if(isOutpost(n)&&!n.done&&!canAttack(n,v))startRetreat(v,n);
  render();
  let a=[],k=[];
- if(mayMove(v)){a.push(['移動',()=>nyAction('move','-',moveRoll)]);k.push('move')}
+ if(mayMove(v)){a.push(['移動',()=>nyAction('move','-',nyMoveDeclare)]);k.push('move')}
  if(canAttack(n,v)){a.push([mustAttack(n,v)?'攻略に挑戦':'攻略再挑戦',()=>nyAction('retry','-',()=>showCard(n))]);k.push('retry')}
  say(mustAttack(n,v)?v.name+'：'+n.name+'攻略に挑戦':retreatActive(v)?v.name+'：'+(canAttack(n,v)?'攻略再挑戦 または ':'')+'退避（来た道／攻略済みルート）':v.name+'：行動を選択');
- buttons(a);focusPawn();nyReady(k);if(v.cpu)later(()=>mustAttack(n,v)||cpuShouldAttack(n,v)?showCard(n):moveRoll(),650)
+ buttons(a);focusPawn();nyReady(k);if(v.cpu)later(()=>mustAttack(n,v)||cpuShouldAttack(n,v)?showCard(n):nyMoveDeclare(),650)
 }
 function later(fn,ms){let t=turn,ph=phase,g=session;(ny?.replaying?queueMicrotask:setTimeout)(()=>{if(g===session&&!ended&&turn===t&&phase===ph){if($('resetConfirm').open){later(fn,100);return}fn()}},ms)}const sleep=ms=>ny?.replaying?Promise.resolve():new Promise(r=>setTimeout(r,ms));const dieFaces=[null,[5],[1,9],[1,5,9],[1,3,7,9],[1,3,5,7,9],[1,3,4,6,7,9]];
 const dieFaceTransform=[null,'translateZ(38px)','rotateX(90deg) translateZ(38px)','rotateY(90deg) translateZ(38px)','rotateY(-90deg) translateZ(38px)','rotateX(-90deg) translateZ(38px)','rotateY(180deg) translateZ(38px)'];
@@ -672,8 +693,33 @@ const dieTopAngles=[null,[90,0],[0,0],[0,-90],[0,90],[180,0],[-90,0]];
 function buildDice(){
  $('diceCube').innerHTML=dieFaces.slice(1).map((pips,i)=>`<div class="die-face" data-value="${i+1}" style="transform:${dieFaceTransform[i+1]}">${pips.map(k=>`<i class="die-pip" style="grid-row:${Math.ceil(k/3)};grid-column:${(k-1)%3+1}"></i>`).join('')}</div>`).join('');
 }
+function diceIsWaiting(){return !busy&&(phase==='roll'||phase==='attackRoll')}
+function refreshDiceControls(){
+ const b=$('diceRollButton'),waiting=diceIsWaiting(),mine=nyPlaying()?nyMine():!p()?.cpu;
+ const sending=nyPlaying()&&mine&&ny.pending;
+ b.hidden=!waiting||!mine||sending||!!ny?.replaying;b.disabled=!waiting||(nyPlaying()&&!nyCanInput());
+ $('diceWait').hidden=!waiting||(!sending&&mine);
+ $('diceWait').textContent=sending?'ダイスを振っています…':waiting&&!mine?(p()?.onlineCpu||p()?.cpu?'CPUが振ります':'相手のダイス操作を待っています'):'';
+
+ $('nyExitDice').hidden=!(nyPlaying()&&waiting&&(ny.broken||!ny.connected));
+}
+function prepareDiceStage(){
+ if(ny?.replaying)return;
+ const n=phase==='attackRoll'?nodes[modalNode]:null,c=n?cardFor(n):null,stage=$('diceStage');
+ stage.classList.remove('rolled');stage.dataset.top='';$('diceOutcome').textContent='';
+ $('diceCube').style.transform=dieTransform(0,0);
+ $('dicePlayer').textContent=p().name+(p().cpu||p().onlineCpu?'（CPU）':'');
+ $('dicePurpose').textContent=n?n.name+'・'+heroName(n)+' 攻略':'移動ダイス';
+ $('dicePortrait').hidden=!n;if(n){$('dicePortrait').src=heroAssets[heroName(n)];$('dicePortrait').alt=heroName(n)}
+ $('diceRule').textContent=n?'成功条件：'+c[0]:'';
+ $('diceProgress').textContent=n?((c[1]>1?(attackDice.length+1)+'回目 / '+c[1]+'回　':'')+(attackDice.length?'1回目：'+attackDice[0]:'')):'';
+ $('nyDiceTimer').hidden=true;
+ $('diceRollButton').onclick=()=>{if(!diceIsWaiting())return;if(phase==='roll')nyAction('roll','-',moveRoll);else nyAction('attackRoll','-',()=>attack(nodes[modalNode]))};
+ refreshDiceControls();if(!stage.open)stage.showModal();
+}
+$('diceStage').addEventListener('cancel',e=>e.preventDefault());
 function dieTransform(x,z){return `rotateZ(${z}deg) rotateX(${x}deg)`}
-async function roll(){
+async function roll(keepOpen=false){
  let d=$('dice'),stage=$('diceStage'),cube=$('diceCube'),thrower=$('diceThrow');
  // Retain the original RNG sequence (8 cosmetic samples then the actual d6).
  for(let i=0;i<8;i++)Math.floor(Math.random()*6);
@@ -681,10 +727,10 @@ async function roll(){
  if(ny?.replaying){d.textContent="⚀⚁⚂⚃⚄⚅"[v-1];stage.dataset.top=String(v);$("diceOutcome").textContent="出目 "+v;return v}
  stage.classList.remove('rolled');stage.dataset.top='';$('diceOutcome').textContent='';
  cube.style.transform=dieTransform(0,0);
- stage.showModal();playSE('roll');
- let travel=Math.min(innerWidth*.35,245),arc=Math.min(innerHeight*.15,106);
+ refreshDiceControls();if(!stage.open)stage.showModal();playSE('roll');
+ let travel=Math.min(innerWidth*.30,245),arc=Math.min(innerHeight*.12,106);
  const shadow=$('diceShadow'),face=cube.querySelectorAll('.die-face');for(const f of face)f.dataset.top=String(f.dataset.value===String(v));
- const flight=[[-1,.6,0],[-.72,-1,.15],[-.37,.52,.31],[-.09,-.52,.44],[.26,.48,.57],[.48,-.25,.69],[.36,.36,.79],[.14,-.08,.89],[.04,.14,.95],[0,0,1]];
+ const flight=[[0,0,0],[-.72,-1,.15],[-.37,.52,.31],[-.09,-.52,.44],[.26,.48,.57],[.48,-.25,.69],[.36,.36,.79],[.14,-.08,.89],[.04,.14,.95],[0,0,1]];
  const tumble=[[0,0,0],[220,155,.15],[435,280,.31],[610,410,.44],[775,550,.57],[905,645,.69],[1010,710,.79],[1080+x-24,720+z+19,.89],[1080+x+6,720+z-4,.95],[1080+x,720+z,1]];
  await Promise.all([
   animate(thrower,flight.map(([a,b,offset])=>({transform:`translate(${a*travel}px,${b*arc}px)`,offset})),1550),
@@ -693,9 +739,9 @@ async function roll(){
  ]);
  playSE('land');cube.style.transform=dieTransform(x,z);stage.dataset.top=String(v);stage.classList.add('rolled');
  d.textContent='⚀⚁⚂⚃⚄⚅'[v-1];$('diceOutcome').textContent='出目 '+v;
- await sleep(duration(720));stage.close();return v
+ await sleep(duration(720));if(!keepOpen&&stage.open)stage.close();return v
 }
-async function moveRoll(){if(busy||phase!=='declare'||!mayMove(p()))return;busy=true;$('topButton').disabled=true;buttons([]);remaining=await roll();$('rolltext').textContent='移動 '+remaining;busy=false;phase='move';step()}
+async function moveRoll(){if(busy||phase!=='roll'||!mayMove(p()))return;busy=true;$('topButton').disabled=true;buttons([]);remaining=await roll();$('rolltext').textContent='移動 '+remaining;busy=false;phase='move';step()}
 function destination(id,from){let a=nodes[id],last=from;while(a.kind==='road'&&a.links.length===2){let next=a.links.find(x=>x!==last);last=a.id;a=nodes[next]}return a.name||'分岐'}
 function directionChoice(){return choices.length>1||(choices.length===1&&prev===null&&!!retreatActive(p()))}
 function step(){if(ended)return;if(remaining===0){finish();return}let n=nodes[p().pos];choices=moveChoices(p(),prev);if(!choices.length){finish();return}render();if(!directionChoice()){let id=choices[0];buttons([]);later(()=>take(id),180)}else{say(`${p().name}：進行方向を選択（残り${remaining}）`);buttons([]);nyReady(['choose']);if(p().cpu)later(()=>take(cpuDirection()),450)}}
@@ -812,11 +858,18 @@ async function openCard(n,first,mode){
  dialog.classList.remove('animating');
 }
 async function closeCard(fn){if(modalClosing)return;modalClosing=true;let n=nodes[modalNode],card=$('conditionCard');$('conditionButton').disabled=true;$('condition').classList.add('animating');await animate(card,[{transform:'none'},{transform:transformFrom(miniRect(n),card.getBoundingClientRect())}],240);$('condition').close();$('condition').classList.remove('animating');modalNode=null;modalMode='';modalClosing=false;captureFlash=null;render();if(fn)fn()}
-async function showCard(n){if(!canAttack(n,p()))return;let first=!n.revealed,c=cardFor(n);phase='arrived';say(`${n.name}攻略：${c[0]}（${c[1]}回）`);buttons([]);setCardContent(n,c);$('conditionInfo').textContent='成功：'+(n.kind==='goal'?'金銭＋2':'士気＋2・金銭＋1')+' ／ 失敗：士気−1'+(isSpecial(n)?' ／ 各プレイヤー1回限り':'');let b=$('conditionButton');b.textContent='攻略開始';b.onclick=()=>nyAction('attack','-',()=>attack(n));await openCard(n,first,'attack');b.disabled=p().cpu;nyReady(['attack']);if(p().cpu)later(()=>attack(n),800)}
+async function showCard(n){if(!canAttack(n,p()))return;let first=!n.revealed,c=cardFor(n);phase='arrived';say(`${n.name}攻略：${c[0]}（${c[1]}回）`);buttons([]);setCardContent(n,c);$('conditionInfo').textContent='成功：'+(n.kind==='goal'?'金銭＋2':'士気＋2・金銭＋1')+' ／ 失敗：士気−1'+(isSpecial(n)?' ／ 各プレイヤー1回限り':'');let b=$('conditionButton');b.textContent='攻略開始';b.onclick=()=>nyAction('attack','-',nyAttackDeclare);await openCard(n,first,'attack');b.disabled=p().cpu;nyReady(['attack']);if(p().cpu)later(nyAttackDeclare,800)}
 async function inspectCard(n){if(nyPlaying()&&(!nyCanInput()||!nyMine()))return;if(!n.revealed||$('condition').open||busy||!players.length||(!ended&&(p().cpu||!(phase==='declare'||(phase==='move'&&directionChoice())))))return;setCardContent(n,publicCard(n));$('conditionInfo').textContent=n.done?'攻略済み':isSpecial(n)?(p().attempted?.[n.id]?'あなたは挑戦済み（再挑戦不可）':p().hero?'武将所持済み（登用不可）':'各プレイヤー1回限り'):'';let b=$('conditionButton');b.textContent='閉じる';b.onclick=()=>closeCard();await openCard(n,false,'inspect');b.disabled=false}
 async function revealIneligible(n,reason){if(n.revealed&&!isSpecial(n)){finish();return}let first=!n.revealed;phase='arrived';buttons([]);setCardContent(n,publicCard(n));$('conditionInfo').textContent=reason;let b=$('conditionButton');b.textContent='確認';b.onclick=()=>nyAction('confirm','-',()=>closeCard(finish));await openCard(n,first,'ineligible');b.disabled=p().cpu;nyReady(['confirm']);if(p().cpu)later(()=>closeCard(finish),850)}
 
-async function attack(n){if(busy||!canAttack(n,p()))return;let c=cardFor(n);if(isSpecial(n)){(p().attempted||={})[n.id]=true}busy=true;phase='attack';if(n.kind==='goal'&&bgmMode!=='capital')setBgm('capital',true);$('conditionButton').disabled=true;buttons([]);render();say(`${n.name}攻略：${c[0]}`);let a=[];for(let i=0;i<c[1];i++){a.push(await roll());$('rolltext').textContent=a.join('・');$('conditionDice').textContent=a.map(v=>'⚀⚁⚂⚃⚄⚅'[v-1]).join(' ');await sleep(250)}let v=p();if(c[2](a)){n.done=true;n.owner=v.color;captureFlash=ny?.replaying?null:n.id;v.retreat=null;v.approach=[n.id];if(n.kind==='goal'){v.money+=2;setBgm('none');playSE('victory');busy=false;render();cardResult('成都陥落！',()=>end(false),{win:true,detail:'成都攻略成功',reward:'金銭 ＋2'});return}v.morale+=2;v.money++;if(n.kind==='ma')v.hero='馬超';if(n.kind==='meng')v.hero='孟獲';playSE(['ma','meng'].includes(n.kind)?'special':'success');say(`${n.name} 攻略成功！ 士気＋2 金銭＋1`)}else{v.morale--;if(v.morale<=0)v.out=true;playSE(v.out?'eliminate':'fail');if(isOutpost(n))startRetreat(v,n);say(`${n.name} 攻略失敗：士気−1${v.out?'／失格':''}`)}busy=false;render();cardResult(c[2](a)?'攻略成功！':v.out?'軍勢脱落！':'攻略失敗',finish,c[2](a)?{win:true,detail:isSpecial(n)?heroName(n)+'が仲間になった！':n.name+'を攻略',reward:'士気 ＋2｜金銭 ＋1'}:{win:false,detail:v.out?v.name+'：士気が0になりました':isSpecial(n)?'今回でこの武将への挑戦は終了':n.kind==='goal'?'次の手番は士気5以上なら再挑戦、または退避':n.kind==='city'?'次の手番は再挑戦または退避':'攻略失敗',reward:'士気 −1'})}function cardResult(text,fn,outcome){let el=$('conditionResult');el.textContent=text;
+async function attack(n){
+ if(busy||phase!=='attackRoll'||!canAttack(n,p()))return;
+ const c=cardFor(n),more=attackDice.length+1<c[1];busy=true;$('conditionButton').disabled=true;buttons([]);render();say(n.name+'攻略：'+c[0]);
+ const value=await roll(more);attackDice.push(value);
+ $('rolltext').textContent=attackDice.join('・');$('conditionDice').textContent=attackDice.map(v=>'⚀⚁⚂⚃⚄⚅'[v-1]).join(' ');
+ if(more){busy=false;prepareDiceStage();nyReady(['attackRoll']);if(!nyPlaying()&&p().cpu)later(()=>attack(n),450);return}
+ const a=attackDice.slice();attackDice=[];phase='attack';if(isSpecial(n))(p().attempted||={})[n.id]=true;
+ let v=p();if(c[2](a)){n.done=true;n.owner=v.color;captureFlash=ny?.replaying?null:n.id;v.retreat=null;v.approach=[n.id];if(n.kind==='goal'){v.money+=2;setBgm('none');playSE('victory');busy=false;render();cardResult('成都陥落！',()=>end(false),{win:true,detail:'成都攻略成功',reward:'金銭 ＋2'});return}v.morale+=2;v.money++;if(n.kind==='ma')v.hero='馬超';if(n.kind==='meng')v.hero='孟獲';playSE(['ma','meng'].includes(n.kind)?'special':'success');say(`${n.name} 攻略成功！ 士気＋2 金銭＋1`)}else{v.morale--;if(v.morale<=0)v.out=true;playSE(v.out?'eliminate':'fail');if(isOutpost(n))startRetreat(v,n);say(`${n.name} 攻略失敗：士気−1${v.out?'／失格':''}`)}busy=false;render();cardResult(c[2](a)?'攻略成功！':v.out?'軍勢脱落！':'攻略失敗',finish,c[2](a)?{win:true,detail:isSpecial(n)?heroName(n)+'が仲間になった！':n.name+'を攻略',reward:'士気 ＋2｜金銭 ＋1'}:{win:false,detail:v.out?v.name+'：士気が0になりました':isSpecial(n)?'今回でこの武将への挑戦は終了':n.kind==='goal'?'次の手番は士気5以上なら再挑戦、または退避':n.kind==='city'?'次の手番は再挑戦または退避':'攻略失敗',reward:'士気 −1'})}function cardResult(text,fn,outcome){let el=$('conditionResult');el.textContent=text;
  if(outcome){el.classList.toggle('result-win',outcome.win);el.classList.toggle('result-loss',!outcome.win);el.classList.toggle('result-quiet',!!ny?.replaying);el.innerHTML=`<strong>${text}</strong><div>${outcome.detail}</div><div class="rewardRow">${outcome.reward.split('｜').map(x=>'<span>'+x+'</span>').join('')}</div>`}
 let b=$('conditionButton');b.textContent='確認';b.disabled=p().cpu;b.onclick=()=>nyAction('confirm','-',()=>closeCard(fn));nyReady(['confirm']);if(p().cpu)later(()=>closeCard(fn),1400)}
 function optimisticReach(v,openSpecial){
