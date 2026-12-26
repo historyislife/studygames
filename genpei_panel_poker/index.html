@@ -405,7 +405,7 @@ $('startArt').innerHTML=[0,10,20].map(i=>'<img src="'+ART_URL[i]+'" alt="" dragg
 $('start').showModal();
 // Offline v0.4 code remains intact. Only online mode routes moves to this transport.
 // Production deployment: fill the two placeholders in the source before distribution.
-const ONLINE_CONFIG={"endpoint":"","firebase":{"apiKey":"AIzaSyBJsECRZoX88CMpy5raOCETP574PXidtHs","authDomain":"genpei-panel-poker.firebaseapp.com","projectId":"genpei-panel-poker","storageBucket":"genpei-panel-poker.firebasestorage.app","messagingSenderId":"716432098671","appId":"1:716432098671:web:38171bebf85a1fd7b4149a"}};
+const ONLINE_CONFIG={"endpoint":"wss://genpei-panel-poker.dugu9jiandokko9kenn.workers.dev/game","firebase":{"apiKey":"AIzaSyBJsECRZoX88CMpy5raOCETP574PXidtHs","authDomain":"genpei-panel-poker.firebaseapp.com","projectId":"genpei-panel-poker","storageBucket":"genpei-panel-poker.firebasestorage.app","messagingSenderId":"716432098671","appId":"1:716432098671:web:38171bebf85a1fd7b4149a"}};
 const onlineLocal=location.protocol==='http:'&&['127.0.0.1','localhost'].includes(location.hostname);
 let detailContext=null;
 const O={socket:null,auth:false,room:null,pending:false,opening:false,manual:false,offset:0,lastClock:null,retry:null,requests:new Map(),lobby:false,kind:'private',token:null,invite:'',readyPromise:null,requestSeq:0,closedByPeer:false};
