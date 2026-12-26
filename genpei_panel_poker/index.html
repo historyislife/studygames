@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>源平パネルポーカー v0.5.1</title>
+<html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>源平パネルポーカー v0.6</title>
 <style>
 :root{color-scheme:light;--ink:#29251e;--paper:#f6f1e6;--muted:#857b6c;--gold:#c59b4d;--line:#d8cdbb;--panel:#fffaf1;--dark:#342c28;--board-size:min(100%, calc(100dvh - 270px), 570px);font-family:system-ui,"Hiragino Kaku Gothic ProN","Yu Gothic",Meiryo,sans-serif}*{box-sizing:border-box}body{margin:0;background:#e8e0d3;color:var(--ink);font-size:14px}button{font:inherit;cursor:pointer;color:inherit;touch-action:manipulation}button:focus-visible{outline:3px solid #3c86ab;outline-offset:2px}button:disabled{cursor:default;opacity:1}header{height:52px;background:var(--dark);color:#fff9eb;padding:0 18px;display:flex;align-items:center;justify-content:space-between;border-bottom:3px solid var(--gold);gap:8px}h1{font-family:serif;font-size:23px;margin:0;white-space:nowrap}h1 small{font:11px system-ui;color:#d9c5a4}nav{display:flex;gap:6px}.util,dialog button{border:1px solid #baab91;border-radius:6px;background:var(--panel);padding:7px 11px;font-weight:600}.util{background:#463b34;color:#fff5e5;border-color:#75634d}.app{max-width:1020px;margin:auto;padding:10px 16px;display:grid;grid-template-columns:minmax(0,1fr) 240px;gap:12px}.main{min-width:0;display:flex;flex-direction:column;align-items:center;gap:7px}.scores{display:flex;gap:7px;width:100%}.score{background:var(--panel);flex:1;border:1px solid var(--line);border-radius:8px;padding:7px 10px;display:grid;grid-template-columns:1fr auto;align-items:center;gap:1px 4px}.active{border-color:#b28a3b;box-shadow:inset 0 0 0 1px #b28a3b}.player{font-size:13px;font-weight:700}.direction{font-size:11px;color:#6a5034;margin-left:4px;white-space:nowrap}.score strong{font-size:24px;line-height:1.05;grid-row:span 2}.score small{font-size:11px}.count{font-size:11px;color:#756b5c}.statusbar{width:100%;display:flex;justify-content:space-between;gap:5px;font-size:12px;align-items:center}.statusbar b{font-size:14px}.board{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:4px;width:var(--board-size);aspect-ratio:1;padding:7px;background:#56453a;border:2px solid #a7824c;border-radius:10px;box-shadow:0 4px 8px #34281e24}.cell,.hand-card{position:relative;aspect-ratio:1;min-width:0;min-height:0;border-radius:5px;border:1px solid #ffffff25;display:flex;flex-direction:column;justify-content:center;align-items:center;padding:2px;gap:2px;overflow:hidden}.empty{background:#372f2a;border-color:#736351}.legal{background:#77654a;border:1px dashed #e5c78d}.legal:not(:disabled):hover{background:#a38b61}.dot{width:8px;height:8px;border-radius:50%;background:#e5c78d}.tile{box-shadow:inset 0 0 0 2px #ffffff23;line-height:1.08}.genji{background:#f6f4ec;color:#242424;border-color:#d5cec0}.heishi{background:#a52d36;color:#fff;border-color:#e07777}.court{background:#674783;color:#fff;border-color:#ae94ce}.wild{background:#d9b458;color:#33240f;border-color:#f4d786}.rank{font-family:Georgia,serif;font-size:clamp(15px,3.5vmin,29px);font-weight:700;line-height:1}.wild .rank{font-family:system-ui;font-size:clamp(9px,1.6vmin,14px);letter-spacing:.02em}.name{font-weight:650;font-size:clamp(9px,1.6vmin,14px);line-height:1.1;text-align:center;overflow-wrap:anywhere;max-width:100%}.mark{position:absolute;pointer-events:none;background:#f5d575}.mark.h{height:3px;left:1px;right:1px;bottom:1px}.mark.v{width:3px;top:1px;bottom:1px;right:1px}.tile.glow{animation:glow .65s ease-in-out}@keyframes glow{0%,100%{filter:brightness(1)}40%{filter:brightness(1.65);box-shadow:inset 0 0 0 3px #fff6ab}}.handSection{width:100%;max-width:620px;background:#f6f0e4;padding:6px;border-radius:8px;border:1px solid var(--line)}.handHeader{display:flex;align-items:center;justify-content:space-between;gap:4px;margin-bottom:5px;font-size:12px}.hint{font-size:11px;color:#6c6254}.hand{display:grid;grid-template-columns:repeat(8,minmax(0,1fr));gap:5px;max-width:100%}.hand-card{width:100%;max-width:76px}.selected{outline:3px solid #c59424;outline-offset:-3px;transform:translateY(-2px)}.back{background:repeating-linear-gradient(45deg,#665547 0px,#665547 4px,#79634c 4px,#79634c 8px);border-color:#a08c73}.message{width:100%;min-height:20px;font-size:12px;font-weight:650;color:#775127;text-align:center;line-height:1.3;padding:2px}.side{background:var(--panel);border:1px solid var(--line);border-radius:8px;align-self:start;padding:12px;max-height:calc(100dvh - 75px);overflow:auto}.side h2{font-size:15px;margin:0 0 10px}.legend{display:grid;grid-template-columns:1fr 1fr;gap:5px;margin-bottom:13px}.legend span{padding:5px;border-radius:4px;text-align:center;font-size:12px}.history{padding:0;margin:0;list-style:none}.history li{padding:8px 0;border-top:1px solid var(--line);font-size:12px}.history li span{display:block;margin-top:3px;color:#6d604f}.muted{color:#857b6c}.mobileHistory{display:none}dialog{width:min(92vw,460px);max-height:88dvh;border:1px solid #a58c64;border-radius:12px;background:var(--paper);padding:22px;box-shadow:0 16px 60px #211a1466;color:var(--ink)}dialog::backdrop{background:#251f1cbb}dialog h2{font-family:serif;font-size:24px;margin:0 0 10px}dialog p{line-height:1.6;margin:8px 0 14px}dialog .primary{background:#4f382c;color:white;border-color:#4f382c}dialog .buttons{display:flex;gap:8px;flex-wrap:wrap}dialog .buttons button{flex:1}table{border-collapse:collapse;width:100%;font-size:13px;margin:12px 0}th,td{padding:5px;border-bottom:1px solid var(--line);text-align:left}td:last-child{text-align:right}.resultScore{font-size:19px;font-weight:bold}.startSubtitle{color:#76624a}.historyOverlay{max-height:65dvh;overflow:auto}
 @media(max-width:760px){:root{--board-size:min(100%,calc(100dvh - 328px),440px)}header{height:44px;padding:0 8px}h1{font-size:18px}h1 small{font-size:10px}nav{gap:4px}.util{font-size:11px;padding:6px}.app{display:block;padding:7px 8px}.main{gap:5px}.side{display:none}.mobileHistory{display:inline-block}.score{padding:5px 7px}.score strong{font-size:22px}.board{gap:3px;padding:5px}.hand{grid-template-columns:repeat(4,minmax(0,1fr));max-width:280px;margin:auto;gap:4px}.hand-card{max-width:64px}.handSection{padding:5px}.handHeader{margin-bottom:4px}.rank{font-size:clamp(15px,5vw,25px)}.name{font-size:clamp(9px,2.7vw,13px)}.wild .rank{font-size:11px}.message{font-size:11px}.hand-card .name{font-size:11px}}
@@ -77,26 +77,63 @@ dialog h2{letter-spacing:.025em}dialog .primary{background:#644047;border-color:
 @media(max-width:760px){body.onlineGame{--board-size:min(100%,calc(100dvh - 325px),440px)}}
 @media(max-width:380px) and (max-height:680px){body.onlineGame{--board-size:min(100%,calc(100dvh - 315px),380px)}}
 @media(max-height:550px) and (min-width:600px){body.onlineGame{--board-size:min(100%,calc(100dvh - 110px),440px)}body.onlineGame .main{grid-template-rows:auto auto auto 1fr auto}body.onlineGame .board{grid-row:2/6}body.onlineGame .statusbar{grid-row:2}body.onlineGame .onlineStrip{grid-column:2;grid-row:3}body.onlineGame .handSection{grid-row:4}body.onlineGame .message{grid-row:5}}
-/* v0.5.1: fixed viewport; only the grid itself is transformed. */
-.boardArea{width:min(var(--board-size),max(140px,calc(100dvh - 294px)));max-width:100%;min-width:0;flex:none;align-self:center;justify-self:center;display:grid;gap:3px}
-.boardTools{display:flex;justify-content:flex-end;align-items:center;gap:4px;height:28px}
-.boardTools button{border:1px solid #bba184;border-radius:5px;background:#fff9ee;color:#51353d;height:28px;min-width:36px;padding:0 8px;font-weight:700;line-height:1;font-size:15px;touch-action:manipulation}
-.boardTools button:disabled{opacity:.45;cursor:default}
-#zoomReset{min-width:73px;font-size:12px}
+/* v0.6 — screen gestures transform only the board; no zoom controls. */
+.app,header{touch-action:none}
+.app [data-card]{touch-action:none}
+.boardArea{width:var(--board-size);max-width:100%;min-width:0;flex:none;align-self:center;justify-self:center;display:grid;place-items:center}
 .boardViewport{position:relative;width:100%;aspect-ratio:1;overflow:hidden;touch-action:none;overscroll-behavior:contain;isolation:isolate;border-radius:12px;background:#4a3b3d;box-shadow:0 3px 12px #49322a30;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}
 .boardViewport .board{width:100%;height:100%;aspect-ratio:1;transform-origin:0 0;box-shadow:none;touch-action:none}
 .boardViewport .cell{touch-action:none}
 .boardViewport .cell:disabled{pointer-events:none}
-@media(max-width:760px){.boardViewport{border-radius:9px}.boardArea{width:min(var(--board-size),max(120px,calc(100dvh - 326px)))}body.onlineGame .boardArea{width:min(var(--board-size),max(120px,calc(100dvh - 356px)))}}
-@media(max-width:380px) and (max-height:680px){.boardArea{width:min(var(--board-size),max(120px,calc(100dvh - 316px)))}body.onlineGame .boardArea{width:min(var(--board-size),max(120px,calc(100dvh - 346px)))}}
-@media(max-height:550px) and (min-width:600px){.boardArea,body.onlineGame .boardArea{width:min(var(--board-size),max(140px,calc(100dvh - 134px)));grid-column:1;grid-row:2/5;align-self:center}body.onlineGame .boardArea{grid-row:2/6}}
+#audioSettings label{display:grid;gap:5px;margin:12px 0;font-weight:600}
+#audioSettings input[type=range]{width:100%;accent-color:#644047}
+#audioSettings .audioCheck{display:flex;align-items:center;gap:6px;margin:3px 0;font-size:13px}
+#audioSettings .credit{font-size:12px;color:#715b47}
+#audioBtn{padding:5px 8px}
+@media(max-width:760px) and (orientation:portrait){
+ header{height:44px;gap:3px;padding:0 5px}
+ header h1{font-size:clamp(12px,3.7vw,17px)}header h1 small{font-size:9px}
+ header nav{gap:3px}.util,#audioBtn{font-size:11px;padding:5px 5px;white-space:nowrap}
+ .app{height:calc(100dvh - 44px);padding:4px 6px 6px;max-width:100%}
+ .main{height:100%;min-height:0;gap:4px}
+ .scores,.statusbar,.onlineStrip,.handSection,.message{flex:none}
+ .score{height:44px;min-height:0;min-width:0;padding:3px 5px}
+ .score .player{white-space:nowrap;text-overflow:ellipsis;overflow:hidden;font-size:12px}
+ .score strong{font-size:20px}
+ .statusbar{height:19px;white-space:nowrap}.statusbar b{font-size:12px;overflow:hidden;text-overflow:ellipsis}
+ .onlineStrip{height:28px;min-height:28px}
+ .boardArea,body.onlineGame .boardArea{width:100%;flex:1 1 0;min-height:0;container-type:size}
+ .boardViewport{width:min(100cqw,100cqh,440px);border-radius:9px}
+ .message{height:2.65em;min-height:0;overflow:hidden;font-size:11px;padding:1px}
+ .handSection{padding:4px;--hand-tile:clamp(47px,min(18vw,10dvh),72px)}
+ .handHeader{height:16px;margin-bottom:3px;white-space:nowrap}.handHeader b{overflow:hidden;text-overflow:ellipsis}
+ .hint{font-size:10px}
+ .hand{width:calc(4 * var(--hand-tile) + 12px);max-width:100%;grid-template-columns:repeat(4,minmax(0,1fr));grid-template-rows:repeat(2,var(--hand-tile));gap:4px}
+ .hand-card{max-width:var(--hand-tile);height:var(--hand-tile)}
+}
+@media(max-height:550px) and (orientation:landscape){
+ header{height:40px}.app{height:calc(100dvh - 40px);display:block;padding:4px 8px}
+ .side{display:none}.mobileHistory{display:inline-block}
+ .main{height:100%;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);grid-template-rows:42px auto 1fr 2.65em;gap:4px;min-height:0;align-items:center}
+ .scores{grid-row:1;grid-column:1/3}.score{height:42px;min-height:0;padding:3px 7px}
+ .statusbar{grid-row:2;grid-column:2}.handSection{grid-row:3;grid-column:2}
+ .message{grid-row:4;grid-column:2;height:2.65em;overflow:hidden}
+ .boardArea,body.onlineGame .boardArea{width:100%;height:100%;min-height:0;container-type:size;grid-column:1;grid-row:2/5;align-self:stretch}
+ .boardViewport{width:min(100cqw,100cqh,440px)}
+ body.onlineGame .main{grid-template-rows:42px auto auto 1fr 2.65em}
+ body.onlineGame .onlineStrip{grid-column:2;grid-row:3}
+ body.onlineGame .handSection{grid-row:4}body.onlineGame .message{grid-row:5}
+ body.onlineGame .boardArea{grid-row:2/6}
+ .hand{--hand-tile:min(60px,14dvh);grid-template-rows:repeat(2,var(--hand-tile));max-width:calc(4 * var(--hand-tile) + 15px)}
+ .hand-card{max-width:var(--hand-tile)}
+}
 </style></head><body>
-<header><h1>源平パネルポーカー <small>v0.5.1</small></h1><nav><button class="util mobileHistory" id="historyBtn">履歴</button><button class="util" id="rulesBtn">ルール</button><button class="util" id="restart">新規対戦</button></nav></header>
-<main class="app"><div class="main"><div id="scores" class="scores"></div><div class="statusbar"><b id="status" aria-live="polite"></b><span id="counts"></span></div><div class="onlineStrip" id="onlineStrip" hidden><b id="onlineClock"></b><span id="onlineConnection"></span><button id="onlineResign">投了</button><button id="onlineResultBtn" hidden>結果・再戦</button></div><div class="boardArea"><div class="boardTools" aria-label="盤面拡縮"><button type="button" id="zoomOut" aria-label="盤面を縮小">−</button><button type="button" id="zoomReset" aria-label="盤面を初期表示に戻す" title="初期表示に戻す">100%</button><button type="button" id="zoomIn" aria-label="盤面を拡大">＋</button></div><div class="boardViewport" id="boardViewport"><div class="board" id="board" aria-label="5×5盤面"></div></div></div><div id="message" class="message" aria-live="polite"></div><section class="handSection"><div class="handHeader"><b id="handTitle">手札</b><span id="hint" class="hint"></span></div><div class="hand" id="hand"></div></section></div><aside class="side"><h2>勢力</h2><div class="legend"><span class="genji">源氏</span><span class="heishi">平氏</span><span class="court">朝廷</span><span class="wild">神器</span></div><h2>役の成立履歴</h2><ul class="history" id="history"></ul></aside></main>
-<dialog id="start"><h2>源平パネルポーカー</h2><p class="startSubtitle">治承・寿永の乱　2人対戦</p><div class="startArt" id="startArt" aria-hidden="true"></div><p>横列・縦列の担当に分かれ、5枚の列で役を作り得点を競います。CPU対戦ではあなたが横列を担当します。</p><div class="onlineEntry"><button class="primary" id="cpu">CPU対戦</button><button id="friendOnline">友達と対戦</button><button id="publicOnline">オンライン対戦</button><button id="guide">遊び方・人物図鑑</button><button class="secondaryLocal" id="local">同一端末で2人対戦</button></div></dialog>
+<header><h1>源平パネルポーカー <small>v0.6</small></h1><nav><button class="util" id="audioBtn" aria-label="音量設定">音量</button><button class="util mobileHistory" id="historyBtn">履歴</button><button class="util" id="rulesBtn">ルール</button><button class="util" id="restart">新規対戦</button></nav></header>
+<main class="app"><div class="main"><div id="scores" class="scores"></div><div class="statusbar"><b id="status" aria-live="polite"></b><span id="counts"></span></div><div class="onlineStrip" id="onlineStrip" hidden><b id="onlineClock"></b><span id="onlineConnection"></span><button id="onlineResign">投了</button><button id="onlineResultBtn" hidden>結果・再戦</button></div><div class="boardArea"><div class="boardViewport" id="boardViewport"><div class="board" id="board" aria-label="5×5盤面"></div></div></div><div id="message" class="message" aria-live="polite"></div><section class="handSection"><div class="handHeader"><b id="handTitle">手札</b><span id="hint" class="hint"></span></div><div class="hand" id="hand"></div></section></div><aside class="side"><h2>勢力</h2><div class="legend"><span class="genji">源氏</span><span class="heishi">平氏</span><span class="court">朝廷</span><span class="wild">神器</span></div><h2>役の成立履歴</h2><ul class="history" id="history"></ul></aside></main>
+<dialog id="start"><h2>源平パネルポーカー</h2><p class="startSubtitle">治承・寿永の乱　2人対戦</p><div class="startArt" id="startArt" aria-hidden="true"></div><p>横列・縦列の担当に分かれ、5枚の列で役を作り得点を競います。CPU対戦ではあなたが横列を担当します。</p><div class="onlineEntry"><button class="primary" id="cpu">CPU対戦</button><button id="friendOnline">友達と対戦</button><button id="publicOnline">オンライン対戦</button><button id="guide">遊び方・人物図鑑</button><button class="secondaryLocal" id="local">同一端末で2人対戦</button><button class="secondaryLocal" id="startAudio">音量設定</button></div></dialog>
 <dialog id="pass"><h2 id="passTitle"></h2><p>端末を次のプレイヤーに渡してください。準備ができたら手札を公開します。</p><button class="primary" id="reveal">手札を公開</button></dialog>
 <dialog id="result"><h2 id="resultTitle"></h2><p class="resultScore" id="resultScores"></p><div class="buttons"><button class="primary" id="again">再戦</button><button id="review">盤面を確認</button></div></dialog>
-<dialog id="rules"><h2>源平パネルポーカーのルール</h2><p>全33枚。各8枚から開始し、中央は公開済み。CPU対戦はあなたが横、CPUが縦を担当し、2人対戦の担当方向と先攻・後攻はランダムです。上下左右で隣接する空きマスに1枚置き、山札があれば1枚補充します。</p><p>完成した5枚列だけを得点判定。配置した人ではなく、横・縦それぞれの担当者が得点します。数字役は1種類、覇業は重複可能。神器は列ごとに最高得点となる数字と勢力に独立して代用されます。</p><table><thead><tr><th>役</th><th>成立条件</th><th>点</th></tr></thead><tbody id="rulesTable"></tbody></table><p>長蛇＋覇業は8点。関係値ボーナスは同列に指定人物が全員そろい、5枚列が完成した時に必要枚数と同じ点を加算します。複数成立はすべて加算。神器は人物の代用不可ですが、三種の神器が同列にそろうと3点です。25マス全てが埋まると終了。最高得点が勝利。同点は引き分け。</p><p>盤面・公開中の手札のパネルを長押し（約0.4秒）すると、イラスト・歴史メモ・関係値ボーナスの対象人物と進捗を確認できます。盤面は2本指で拡縮、1本指で移動できます。上の倍率ボタンで初期表示へ戻せます。</p><button type="button" id="closeRules">閉じる</button></dialog>
+<dialog id="rules"><h2>源平パネルポーカーのルール</h2><p>全33枚。各8枚から開始し、中央は公開済み。CPU対戦はあなたが横、CPUが縦を担当し、2人対戦の担当方向と先攻・後攻はランダムです。上下左右で隣接する空きマスに1枚置き、山札があれば1枚補充します。</p><p>完成した5枚列だけを得点判定。配置した人ではなく、横・縦それぞれの担当者が得点します。数字役は1種類、覇業は重複可能。神器は列ごとに最高得点となる数字と勢力に独立して代用されます。</p><table><thead><tr><th>役</th><th>成立条件</th><th>点</th></tr></thead><tbody id="rulesTable"></tbody></table><p>長蛇＋覇業は8点。関係値ボーナスは同列に指定人物が全員そろい、5枚列が完成した時に必要枚数と同じ点を加算します。複数成立はすべて加算。神器は人物の代用不可ですが、三種の神器が同列にそろうと3点です。25マス全てが埋まると終了。最高得点が勝利。同点は引き分け。</p><p>盤面・公開中の手札のパネルを長押し（約0.4秒）すると、イラスト・歴史メモ・関係値ボーナスの対象人物と進捗を確認できます。ゲーム画面を2本指でピンチすると盤面だけが拡縮します（100〜300%）。拡大した盤面は1本指で移動できます。縮小して100%に戻せます。</p><button type="button" id="closeRules">閉じる</button></dialog>
 <dialog id="historyDialog"><h2>役の成立履歴</h2><div class="historyOverlay"><ul class="history" id="mobileLog"></ul></div><button type="button" id="closeHistory">閉じる</button></dialog>
 <dialog id="panelDetail" aria-labelledby="detailName" aria-describedby="detailMemo">
 <h2 id="detailName"></h2><p id="detailMeta"></p><img id="detailArt" alt="" width="384" height="384" draggable="false">
@@ -109,6 +146,8 @@ dialog h2{letter-spacing:.025em}dialog .primary{background:#644047;border-color:
 <dialog id="onlineWait"><h2 id="waitName"></h2><p id="waitInfo"></p><p id="waitPlayers"></p><div id="waitInvite" hidden><p id="waitPassText"></p><button id="copyPass">合言葉をコピー</button></div><p id="waitStatus" class="onlineNotice" role="status"></p><div class="buttons"><button id="waitReady" class="primary">準備完了する</button><button id="waitLeave">退出する</button></div></dialog>
 <dialog id="onlineResult"><h2 id="onlineResultTitle"></h2><p id="onlineResultReason"></p><div id="onlineResultScores"></div><div class="onlineResultHistory" id="onlineResultHistory"></div><p id="rematchStatus"></p><div class="buttons"><button id="onlineRematch" class="primary">再戦する</button><button id="onlineLeaveFinal">退出する</button><button id="onlineReview">盤面を確認</button></div></dialog>
 <dialog id="guideDialog"><h2>遊び方・人物図鑑</h2><button id="guideRules">遊び方・役一覧</button><p>全33点のパネルを選ぶと詳細を確認できます。</p><div id="encyclopedia" class="encyGrid"></div><button id="closeGuide">閉じる</button></dialog>
+<audio id="bgmAudio" src="bgm.mp3" preload="none" loop></audio>
+<dialog id="audioSettings"><h2>音量設定</h2><label class="audioCheck"><input type="checkbox" id="bgmEnabled">BGMを再生</label><label>BGM <span id="bgmVolumeText"></span><input type="range" id="bgmVolume" min="0" max="100" step="1"></label><label class="audioCheck"><input type="checkbox" id="seEnabled">効果音を再生</label><label>効果音 <span id="seVolumeText"></span><input type="range" id="seVolume" min="0" max="100" step="1"></label><p class="credit">BGM：甘茶の音楽工房「緩やかな風」</p><div class="buttons"><button id="audioPreview">SE試聴</button><button id="closeAudio">閉じる</button></div></dialog>
 <script>
 'use strict';
 const SUITS=[
@@ -247,6 +286,96 @@ const ART_DATA=["UklGRjxkAABXRUJQVlA4WAoAAAAQAAAAfwEAfwEAQUxQSH8BAAABgBvbtqvmvve
 const ART_URL=ART_DATA.map(s=>URL.createObjectURL(new Blob([Uint8Array.from(atob(s),c=>c.charCodeAt(0))],{type:"image/webp"})));
 const HISTORY_MEMOS=Object.freeze(["伊豆で挙兵して鎌倉を本拠とし、武士の政権を築いた。のちに征夷大将軍に任じられた。", "下野国の武士。『平家物語』では屋島の戦いで、船上の扇の的を弓で射落とす名場面が語られる。", "頼朝の弟で、一ノ谷・屋島・壇ノ浦の源氏軍を率いた。八艘跳びは軍記物語に描かれる逸話。", "信濃で育ち北陸を経て入京した源氏の武将。頼朝方と対立し、近江の粟津で敗れた。", "武将であり歌人としても知られる。以仁王とともに平氏打倒を掲げ、宇治で戦った。", "伊豆の武士で頼朝の舅。鎌倉幕府の成立を支え、頼朝の死後は北条氏の権力拡大に関わった。", "武蔵国の有力武士。鵯越で愛馬を背負って険しい坂を下ったという話は、軍記に由来する伝承。", "木曽義仲の乳母子で、側近として仕えた武将。『平家物語』にも粟津での最期が描かれている。", "義経の従者として知られる僧。五条大橋の出会いや立往生は、後世の物語で広まった伝承。", "頼朝の妻。出家後も幕府の政治に深く関わり、承久の乱では御家人を結束させたと伝わる。", "武士として太政大臣に昇り、平氏政権を築いた。日宋貿易にも力を入れ、福原を重視した。", "清盛の子。父の死後に平氏一門を率い、源氏との戦いが続くなか都を離れることになった。", "清盛の子で平氏軍の武将。壇ノ浦の戦いで最期を迎え、その姿は『平家物語』にも描かれる。", "清盛の子で平氏方の武将。南都焼討に関わり、のち一ノ谷の戦いで捕らえられた。", "清盛の孫で、重盛の子。富士川や倶利伽羅の戦いに関わり、出家と最期は軍記にも描かれる。", "清盛の妻・時子の弟。安徳天皇の外戚として朝廷で活動し、平氏の政治を支えた公卿。", "平氏の武将。『平家物語』では壇ノ浦の勇将として描かれるが、その最期には諸説がある。", "清盛の弟で、和歌にも秀でた武将。都落ちの際に歌を藤原俊成に託した話が『平家物語』にある。", "一ノ谷で命を落とした若い平氏の武将。『平家物語』では、愛用の笛を携えていた姿が語られる。", "清盛の妻で安徳天皇の祖母。二位尼と呼ばれ、『平家物語』では幼い天皇とともに入水したと描かれる。", "退位後は院政を行い、源平の争乱期にも政治に関与した。今様を愛し、『梁塵秘抄』を編んだ。", "後白河法皇の皇子。徳子との間に安徳天皇が生まれ、1180年に譲位して短期間の院政を行った。", "高倉上皇と徳子の子。幼くして即位し、平氏とともに都を離れ、壇ノ浦で生涯を終えた。", "安徳天皇の都落ち後に即位した天皇。退位後は院政を行い、のちに承久の乱を起こした。", "後白河法皇の皇子。平氏追討の令旨を発したとされ、源頼政らとともに挙兵した。", "摂政・関白を務めた公卿。日記『玉葉』は、源平合戦期の朝廷や政治を知る重要な史料。", "松殿基房とも呼ばれる公卿。摂政・関白を務めたが、治承三年の政変で清盛に罷免された。", "近衛基通とも呼ばれる公卿。清盛の政変後に関白となり、のち安徳天皇の摂政を務めた。", "高雄の神護寺の復興に関わった僧。頼朝に父・義朝の髑髏を示したという話は軍記の逸話。", "平清盛の娘・徳子。高倉上皇の中宮で安徳天皇の母。壇ノ浦の後に出家し、大原で暮らした。", "三種の神器の一つ。神話ではヤマタノオロチから得られた剣とされる。実物の姿は公開されていない。", "三種の神器の一つ。天岩戸の神話に登場する鏡で、伊勢神宮に奉安されると伝えられている。", "三種の神器の一つ。天岩戸の神話にも登場する勾玉で、皇位の継承に関わる宝物とされる。"]);
 const $=id=>document.getElementById(id);
+// v0.6 audio: original procedural wood percussion, no external sound service.
+const soundPrefs={bgm:30,se:60,bgmOn:true,seOn:true};
+try{const p=JSON.parse(localStorage.getItem('genpei06-audio')||'null');if(p){for(const k of ['bgm','se'])if(Number.isFinite(p[k]))soundPrefs[k]=Math.max(0,Math.min(100,p[k]));for(const k of ['bgmOn','seOn'])if(typeof p[k]==='boolean')soundPrefs[k]=p[k]}}catch{}
+let soundCtx=null,soundBus=null,musicBus=null,soundNoise=null,soundUnlocked=false,soundPlaying=false,soundTail=0;
+const soundKeys=new Set();
+const music=$('bgmAudio');
+function soundOnce(key){if(soundKeys.has(key))return false;soundKeys.add(key);if(soundKeys.size>512)soundKeys.delete(soundKeys.values().next().value);return true}
+function soundInit(){
+ if(soundCtx)return;
+ const AC=window.AudioContext||window.webkitAudioContext;if(!AC)return;
+ try{
+  soundCtx=new AC();soundBus=soundCtx.createGain();soundBus.connect(soundCtx.destination);
+  const n=Math.floor(soundCtx.sampleRate*.08);soundNoise=soundCtx.createBuffer(1,n,soundCtx.sampleRate);
+  const a=soundNoise.getChannelData(0);for(let i=0;i<n;i++)a[i]=Math.random()*2-1;
+  if(typeof music.play==='function'&&location.protocol!=='file:'){try{const source=soundCtx.createMediaElementSource(music);musicBus=soundCtx.createGain();source.connect(musicBus);musicBus.connect(soundCtx.destination)}catch{}}
+ }catch{}
+}
+function soundLevels(){
+ if(soundBus)soundBus.gain.value=soundPrefs.seOn?soundPrefs.se/100:0;
+ if(musicBus){music.volume=1;musicBus.gain.value=soundPrefs.bgmOn?soundPrefs.bgm/100:0;}
+ else if(music)music.volume=soundPrefs.bgm/100;
+}
+function soundMusic(){
+ if(typeof music.play!=='function')return;
+ soundLevels();
+ if(!soundUnlocked||!soundPrefs.bgmOn||!soundPrefs.bgm||document.hidden){music.pause();return}
+ if(music.paused&&!soundPlaying){soundPlaying=true;try{Promise.resolve(music.play()).catch(()=>{}).finally(()=>{soundPlaying=false})}catch{soundPlaying=false}}
+}
+function soundUnlock(e){if(e&&e.isTrusted===false)return;soundUnlocked=true;soundInit();if(soundCtx?.state==='suspended')soundCtx.resume().catch(()=>{});soundMusic()}
+document.addEventListener('pointerdown',soundUnlock,true);
+document.addEventListener('pointerup',soundUnlock,true);
+document.addEventListener('click',soundUnlock,true);
+document.addEventListener('keydown',soundUnlock,true);
+document.addEventListener('visibilitychange',()=>{if(!document.hidden&&soundUnlocked&&soundCtx?.state==='suspended')soundCtx.resume().catch(()=>{});soundMusic()});
+function soundSave(){try{localStorage.setItem('genpei06-audio',JSON.stringify(soundPrefs))}catch{}soundMusic()}
+function soundSettings(){
+ for(const k of ['bgm','se']){$(k+'Volume').value=soundPrefs[k];$(k+'VolumeText').textContent=soundPrefs[k]+'%';$(k+'Enabled').checked=soundPrefs[k+'On']}
+ $('audioSettings').showModal();
+}
+$('audioBtn').onclick=soundSettings;$('startAudio').onclick=soundSettings;$('closeAudio').onclick=()=>$('audioSettings').close();
+for(const k of ['bgm','se']){
+ $(k+'Volume').oninput=()=>{soundPrefs[k]=Number($(k+'Volume').value);$(k+'VolumeText').textContent=soundPrefs[k]+'%';soundSave()};
+ $(k+'Enabled').onchange=()=>{soundPrefs[k+'On']=$(k+'Enabled').checked;soundSave()};
+}
+$('audioPreview').onclick=()=>soundCue('place');
+function soundTone(t,f,amp,d,type='sine',end=f){
+ const o=soundCtx.createOscillator(),g=soundCtx.createGain();o.type=type;o.frequency.setValueAtTime(f,t);o.frequency.exponentialRampToValueAtTime(end,t+d);
+ g.gain.setValueAtTime(.0001,t);g.gain.exponentialRampToValueAtTime(Math.max(.0002,amp),t+.002);g.gain.exponentialRampToValueAtTime(.0001,t+d);
+ o.connect(g);g.connect(soundBus);o.start(t);o.stop(t+d+.005);
+}
+function soundWood(t,a=1,p=1){
+ const s=soundCtx.createBufferSource(),f=soundCtx.createBiquadFilter(),g=soundCtx.createGain();s.buffer=soundNoise;f.type='bandpass';f.frequency.value=1500*p;f.Q.value=.7;
+ g.gain.setValueAtTime(.22*a,t);g.gain.exponentialRampToValueAtTime(.0001,t+.038);s.connect(f);f.connect(g);g.connect(soundBus);s.start(t);s.stop(t+.045);
+ for(const [hz,amp,d] of [[420,.13,.060],[830,.09,.047],[1510,.045,.032],[2330,.02,.018]])soundTone(t,hz*p,amp*a,d,'sine',hz*p*.95);
+}
+function soundBell(t,a=1){for(const [f,g,d] of [[880,.06,.38],[1370,.035,.27],[2030,.025,.18],[2860,.018,.13]])soundTone(t,f,g*a,d)}
+// One short cue at a time, including role and turn sounds after the same move.
+function soundCue(k){
+ if(!soundUnlocked||!soundPrefs.seOn||!soundPrefs.se||document.hidden||!soundCtx||soundCtx.state!=='running'||!soundBus||!soundNoise)return;
+ try{
+  if(k==='select'&&soundTail>soundCtx.currentTime+.4)return;
+  const t=Math.max(soundCtx.currentTime+.015,soundTail);let len=.13;
+  const w=(dt,a,p)=>soundWood(t+dt,a,p);
+  switch(k){
+   case 'select':w(0,.40,1.32);len=.075;break;
+   case 'place':w(0,.95,.85);w(.028,.22,.65);len=.13;break;
+   case 'normal':w(0,.78,1);w(.105,.85,1.22);len=.22;break;
+   case 'relation':w(0,.75,.84);w(.095,.82,1.12);w(.19,.95,1.38);soundTone(t+.19,175,.07,.15,'triangle',115);len=.36;break;
+   case 'artifact':w(0,.68,.85);w(.09,.6,1.1);soundBell(t+.16,.9);len=.55;break;
+   case 'turn':w(0,.48,1.12);w(.09,.4,1.42);len=.19;break;
+   case 'warning':w(0,.65,1.6);w(.16,.65,1.6);len=.25;break;
+   case 'win':w(0,.7,.95);w(.11,.8,1.25);w(.22,.9,1.48);soundBell(t+.24,1);len=.65;break;
+   case 'loss':w(0,.6,.8);w(.14,.45,.62);soundTone(t+.14,190,.065,.23,'triangle',115);len=.43;break;
+   case 'join':w(0,.6,1.12);w(.11,.65,1.52);len=.24;break;
+   default:return;
+  }soundTail=t+len;
+ }catch{}
+}
+function soundMove(events){soundCue('place');if(events.some(e=>e.bonuses?.some(id=>BONUSES[id-1]?.artifact)))soundCue('artifact');else if(events.some(e=>e.bonuses?.length))soundCue('relation');else if(events.some(e=>e.normalPoints>0))soundCue('normal')}
+function soundLocalTurn(){if(state&&!state.done&&((mode==='cpu'&&state.turn===0)||(mode==='local'&&!hidden))&&soundOnce('local:'+task+':'+state.placed.reduce((a,b)=>a+b,0)))soundCue('turn')}
+function soundLocalResult(){if(!soundOnce('result:'+task))return;if(state.scores[0]!==state.scores[1])soundCue(mode==='cpu'&&state.scores[0]<state.scores[1]?'loss':'win')}
+function soundOnline(previous,r){
+ const g=r.game,old=previous?.game;if(!g){if(previous?.id===r.id&&previous.seats.length===1&&r.seats.length===2&&soundOnce('join:'+r.id))soundCue('join');return}
+ const same=old?.matchId===g.matchId;
+ if(same&&previous.status==='playing'&&g.moveCount===old.moveCount+1&&g.lastMove&&soundOnce('move:'+g.matchId+':'+g.moveCount))soundMove(g.history.filter(e=>e.move===g.moveCount&&e.points));
+ if(r.status==='playing'&&g.turn===r.me&&(!same||(previous.status==='playing'&&old.turn!==g.turn))&&soundOnce('turn:'+g.matchId+':'+g.moveCount))soundCue('turn');
+ if(r.status==='finished'&&same&&previous.status!=='finished'&&soundOnce('result:'+g.matchId)&&r.winner!==null&&r.reason!=='void')soundCue(r.winner===r.me?'win':'loss');
+}
+function soundWarning(r,g){if(O.auth&&r.status==='playing'&&g.turn===r.me&&g.deadline!=null&&g.deadline-onlineTime()<=10000&&g.deadline>onlineTime()&&soundOnce('warning:'+g.matchId+':'+g.moveCount))soundCue('warning')}
+
 let state=null,mode='cpu',selected=-1,hidden=false,task=0,flash=[],message='',timer=null,flashSeq=0;
 document.addEventListener('error',e=>{if(e.target instanceof HTMLImageElement&&e.target.classList.contains('tileArt'))e.target.classList.add('failed')},true);
 const label=p=>mode==='online'?(O.room?.seats[p]?.name||'プレイヤー'+(p+1)):mode==='cpu'?(p===0?'あなた':'CPU'):'プレイヤー'+(p+1);
@@ -284,7 +413,7 @@ function render(){
 }
 function place(h,i){
  if(mode==='online'){onlineMove(h,i);return}
- const move=play(state,h,i);if(!move)return;
+ const move=play(state,h,i);if(!move)return;soundMove(move.events);
  selected=-1;flash=[...new Set(move.events.filter(e=>e.points).flatMap(e=>e.keys.filter(k=>e.normalPoints>0||e.bonuses.some(id=>BONUSES[id-1].member_ids.includes(state.board[k].id)))))] ;
  const scored=move.events.filter(e=>e.points);
  message=scored.length?scored.map(e=>label(e.who)+' '+ORIENT[e.line<5?0:1]+(e.line%5+1)+'列 '+scoreDescription(e)+' ＋'+e.points+'点').join(' ／ '):move.card.name+' を配置';
@@ -293,7 +422,7 @@ function place(h,i){
  advance();
 }
 function advance(){
- if(state.done){
+ if(state.done){soundLocalResult();
   $('resultTitle').textContent=state.scores[0]===state.scores[1]?'引き分け':label(state.scores[0]>state.scores[1]?0:1)+'の勝利';
   $('resultScores').textContent=label(0)+' '+state.scores[0]+'点 ／ '+label(1)+' '+state.scores[1]+'点';
   $('result').showModal();return;
@@ -302,6 +431,7 @@ function advance(){
   $('passTitle').textContent=label(state.turn)+'（'+direction(state.turn)+'）の手番';
   $('pass').showModal();return;
  }
+ soundLocalTurn();
  if(mode==='cpu'&&state.turn===1){
   const token=task;clearTimeout(timer);timer=setTimeout(()=>{timer=null;if(token!==task||state.done||state.turn!==1||press||$('panelDetail').open)return;
    const move=chooseBotMove(state.board,state.hands[1],1,state.horizontal,state.scores);if(move)place(move.handIndex,move.cell);
@@ -311,7 +441,7 @@ function advance(){
 // Long-press only on publicly visible tiles. Never inspect the opponent's hand.
 let press=null,suppressClick=false;
 const LONG_PRESS_MS=400,MOVE_LIMIT=10;
-// v0.5.1: viewport-only controls. No game or network state is stored here.
+// v0.6: viewport-only controls. No game or network state is stored here.
 const boardView={scale:1,x:0,y:0,w:0,h:0,points:new Map(),blocked:false,base:null};
 const zoomClamp=(n,min,max)=>Math.max(min,Math.min(max,n));
 function boardMeasure(){
@@ -326,8 +456,7 @@ function boardPaint(){
  b.x=zoomClamp(b.x,Math.min(0,b.w*(1-b.scale)),0);
  b.y=zoomClamp(b.y,Math.min(0,b.h*(1-b.scale)),0);
  if(el.style)el.style.transform='translate('+b.x+'px,'+b.y+'px) scale('+b.scale+')';
- $('zoomReset').textContent=Math.round(b.scale*100)+'%';
- $('zoomOut').disabled=b.scale<=1.00001;$('zoomIn').disabled=b.scale>=2.99999;
+
 }
 function boardZoomAt(scale,cx,cy){
  boardMeasure();const b=boardView,n=zoomClamp(scale,1,3),ratio=n/b.scale;
@@ -354,27 +483,29 @@ function boardBlock(){
 function boardDown(e){
  const b=boardView,v=$('boardViewport');
  if(!b.points.size)b.blocked=false; // a genuine next pointer sequence is safe
- if(!v.contains?.(e.target)||e.button!==0||document.querySelector('dialog[open]'))return false;
+ const onBoard=!!v.contains?.(e.target),screen=onBoard||(e.pointerType==='touch'&&state&&e.target.closest?.('.app,header'));
+ if(!screen||e.button!==0||document.querySelector('dialog[open]'))return false;
  if(!b.points.size&&e.isPrimary===false)return false;
- b.points.set(e.pointerId,boardPoint(e));
+ b.points.set(e.pointerId,{...boardPoint(e),onBoard});
  if(b.points.size>1){boardBlock();boardRebase();return true;}
  boardRebase();return false;
 }
 function boardMove(e){
  const b=boardView;if(!b.points.has(e.pointerId))return false;
- b.points.set(e.pointerId,boardPoint(e));
+ b.points.set(e.pointerId,{...boardPoint(e),onBoard:b.points.get(e.pointerId).onBoard});
  const p=[...b.points.values()],q=b.base;if(!q)return false;
  if(p.length>=2&&q.kind===2){
   const cx=(p[0].x+p[1].x)/2,cy=(p[0].y+p[1].y)/2;
   const dist=Math.hypot(p[0].x-p[1].x,p[0].y-p[1].y);
   const n=zoomClamp(q.scale*dist/q.d,1,3),ratio=n/q.scale;
-  b.scale=n;b.x=cx-(q.cx-q.tx)*ratio;b.y=cy-(q.cy-q.ty)*ratio;boardPaint();
+  const ax=zoomClamp(q.cx,0,b.w),ay=zoomClamp(q.cy,0,b.h);
+  b.scale=n;b.x=ax-(ax-q.tx)*ratio+(cx-q.cx);b.y=ay-(ay-q.ty)*ratio+(cy-q.cy);boardPaint();
   if(e.cancelable)e.preventDefault();return true;
  }
  if(q.kind===1&&p.length===1){
   const dx=p[0].x-q.x,dy=p[0].y-q.y;
   if(!b.blocked&&Math.hypot(dx,dy)>MOVE_LIMIT)boardBlock();
-  if(b.blocked){b.x=q.tx+dx;b.y=q.ty+dy;boardPaint();if(e.cancelable)e.preventDefault();return true;}
+  if(b.blocked){if(p[0].onBoard){b.x=q.tx+dx;b.y=q.ty+dy;boardPaint();}if(e.cancelable)e.preventDefault();return true;}
  }
  return b.blocked;
 }
@@ -382,7 +513,7 @@ function boardUp(e,cancelled=false){
  const b=boardView;if(!b.points.has(e.pointerId))return false;
  if(cancelled)boardBlock();else boardMove(e);
  const blocked=b.blocked;
- b.points.delete(e.pointerId);boardRebase();
+ b.points.delete(e.pointerId);if(blocked&&b.points.size===1)for(const p of b.points.values())p.onBoard=true;boardRebase();
  if(blocked&&e.cancelable)e.preventDefault();
  return blocked;
 }
@@ -394,15 +525,8 @@ function boardAbort(){
  if(boardView.points.size){boardBlock();boardView.points.clear();boardView.base=null;}
 }
 function boardClickBlocked(e){
- return boardView.blocked&&e.detail!==0&&$('boardViewport').contains?.(e.target);
+ return boardView.blocked&&e.detail!==0;
 }
-function boardStep(delta){
- boardAbort();cancelPress(true);
- boardMeasure();boardZoomAt(boardView.scale+delta,boardView.w/2,boardView.h/2);
-}
-$('zoomIn').onclick=()=>boardStep(.25);
-$('zoomOut').onclick=()=>boardStep(-.25);
-$('zoomReset').onclick=()=>{boardAbort();cancelPress(true);boardReset();};
 $('boardViewport').addEventListener('wheel',e=>{
  if(!e.ctrlKey&&!e.metaKey)return; // ordinary page scrolling remains available
  e.preventDefault();boardAbort();cancelPress(true);const p=boardPoint(e);
@@ -507,8 +631,8 @@ $('panelDetail').addEventListener('click',e=>{
 });
 $('panelDetail').addEventListener('close',()=>{if(press)cancelPress();resumeCPU()});
 $('board').addEventListener('click',e=>{const b=e.target.closest('[data-cell]');if(b&&handVisible()&&!state.board[Number(b.dataset.cell)]&&selected>=0&&!$('panelDetail').open)place(selected,Number(b.dataset.cell))});
-$('hand').addEventListener('click',e=>{const b=e.target.closest('[data-hand]');if(b&&handVisible()&&!$('panelDetail').open){selected=selected===+b.dataset.hand?-1:+b.dataset.hand;render()}});
-$('reveal').onclick=()=>{hidden=false;$('pass').close();render()};
+$('hand').addEventListener('click',e=>{const b=e.target.closest('[data-hand]');if(b&&handVisible()&&!$('panelDetail').open){selected=selected===+b.dataset.hand?-1:+b.dataset.hand;if(selected>=0)soundCue('select');render()}});
+$('reveal').onclick=()=>{hidden=false;$('pass').close();render();soundLocalTurn()};
 $('pass').addEventListener('cancel',e=>e.preventDefault());
 $('cpu').onclick=()=>start('cpu');$('local').onclick=()=>start('local');
 $('rulesBtn').onclick=()=>$('rules').showModal();
@@ -621,7 +745,7 @@ function onlineApply(r){
  }
  if(O.room?.id===r.id&&r.version<O.room.version)return;
  const previous=O.room,oldMatch=previous?.game?.matchId,oldMove=previous?.game?.moveCount??-1;
- O.room=r;O.lobby=false;onlineClockSync(r.serverAt);writeLocal('genpei05-resume','1');
+ soundOnline(previous,r);O.room=r;O.lobby=false;onlineClockSync(r.serverAt);writeLocal('genpei05-resume','1');
  if(r.status==='waiting'||r.status==='ready'){if(mode!=='online')mode='online';onlineWaitPaint(r);return}
  if(!r.game)return;
  const g=r.game,newMatch=oldMatch!==g.matchId,prevSelected=(!newMatch&&state&&selected>=0)?state.hands[r.me]?.[selected]?.id:null;
@@ -647,7 +771,7 @@ function onlinePaintClock(){
  if(r.status==='paused'){const until=Math.min(...r.seats.filter(s=>!s.connected&&s.disconnectUntil!=null).map(s=>s.disconnectUntil));clock='復帰待ち '+(Number.isFinite(until)?Math.max(0,Math.ceil((until-onlineTime())/1000))+'秒':'');}
  else if(r.status==='finished')clock='対戦終了';
  else if(g.deadline!=null)clock=Math.max(0,Math.ceil((g.deadline-onlineTime())/1000))+'秒';
- $('onlineClock').textContent=clock;$('onlineClock').classList.toggle('urgent',r.status==='playing'&&g.deadline!=null&&g.deadline-onlineTime()<=10000);
+ soundWarning(r,g);$('onlineClock').textContent=clock;$('onlineClock').classList.toggle('urgent',r.status==='playing'&&g.deadline!=null&&g.deadline-onlineTime()<=10000);
  $('onlineConnection').textContent=O.auth?'接続中':'再接続中';$('onlineResign').hidden=!['playing','paused'].includes(r.status);$('onlineResultBtn').hidden=r.status!=='finished';
  const can=onlineCan();if(can!==O.lastClock&&!press){O.lastClock=can;if(state)render()}
  if(r.status==='finished'){$('rematchStatus').textContent='再戦受付 '+Math.max(0,Math.ceil((r.rematchDeadline-onlineTime())/1000))+'秒　'+r.votes.filter(Boolean).length+'/2人';$('onlineRematch').disabled=!O.auth||r.votes[r.me]||onlineTime()>=r.rematchDeadline||r.seats.some(s=>!s.connected)}
