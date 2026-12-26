@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>源平パネルポーカー v0.6</title>
+<html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>源平パネルポーカー v0.8</title>
 <style>
 :root{color-scheme:light;--ink:#29251e;--paper:#f6f1e6;--muted:#857b6c;--gold:#c59b4d;--line:#d8cdbb;--panel:#fffaf1;--dark:#342c28;--board-size:min(100%, calc(100dvh - 270px), 570px);font-family:system-ui,"Hiragino Kaku Gothic ProN","Yu Gothic",Meiryo,sans-serif}*{box-sizing:border-box}body{margin:0;background:#e8e0d3;color:var(--ink);font-size:14px}button{font:inherit;cursor:pointer;color:inherit;touch-action:manipulation}button:focus-visible{outline:3px solid #3c86ab;outline-offset:2px}button:disabled{cursor:default;opacity:1}header{height:52px;background:var(--dark);color:#fff9eb;padding:0 18px;display:flex;align-items:center;justify-content:space-between;border-bottom:3px solid var(--gold);gap:8px}h1{font-family:serif;font-size:23px;margin:0;white-space:nowrap}h1 small{font:11px system-ui;color:#d9c5a4}nav{display:flex;gap:6px}.util,dialog button{border:1px solid #baab91;border-radius:6px;background:var(--panel);padding:7px 11px;font-weight:600}.util{background:#463b34;color:#fff5e5;border-color:#75634d}.app{max-width:1020px;margin:auto;padding:10px 16px;display:grid;grid-template-columns:minmax(0,1fr) 240px;gap:12px}.main{min-width:0;display:flex;flex-direction:column;align-items:center;gap:7px}.scores{display:flex;gap:7px;width:100%}.score{background:var(--panel);flex:1;border:1px solid var(--line);border-radius:8px;padding:7px 10px;display:grid;grid-template-columns:1fr auto;align-items:center;gap:1px 4px}.active{border-color:#b28a3b;box-shadow:inset 0 0 0 1px #b28a3b}.player{font-size:13px;font-weight:700}.direction{font-size:11px;color:#6a5034;margin-left:4px;white-space:nowrap}.score strong{font-size:24px;line-height:1.05;grid-row:span 2}.score small{font-size:11px}.count{font-size:11px;color:#756b5c}.statusbar{width:100%;display:flex;justify-content:space-between;gap:5px;font-size:12px;align-items:center}.statusbar b{font-size:14px}.board{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:4px;width:var(--board-size);aspect-ratio:1;padding:7px;background:#56453a;border:2px solid #a7824c;border-radius:10px;box-shadow:0 4px 8px #34281e24}.cell,.hand-card{position:relative;aspect-ratio:1;min-width:0;min-height:0;border-radius:5px;border:1px solid #ffffff25;display:flex;flex-direction:column;justify-content:center;align-items:center;padding:2px;gap:2px;overflow:hidden}.empty{background:#372f2a;border-color:#736351}.legal{background:#77654a;border:1px dashed #e5c78d}.legal:not(:disabled):hover{background:#a38b61}.dot{width:8px;height:8px;border-radius:50%;background:#e5c78d}.tile{box-shadow:inset 0 0 0 2px #ffffff23;line-height:1.08}.genji{background:#f6f4ec;color:#242424;border-color:#d5cec0}.heishi{background:#a52d36;color:#fff;border-color:#e07777}.court{background:#674783;color:#fff;border-color:#ae94ce}.wild{background:#d9b458;color:#33240f;border-color:#f4d786}.rank{font-family:Georgia,serif;font-size:clamp(15px,3.5vmin,29px);font-weight:700;line-height:1}.wild .rank{font-family:system-ui;font-size:clamp(9px,1.6vmin,14px);letter-spacing:.02em}.name{font-weight:650;font-size:clamp(9px,1.6vmin,14px);line-height:1.1;text-align:center;overflow-wrap:anywhere;max-width:100%}.mark{position:absolute;pointer-events:none;background:#f5d575}.mark.h{height:3px;left:1px;right:1px;bottom:1px}.mark.v{width:3px;top:1px;bottom:1px;right:1px}.tile.glow{animation:glow .65s ease-in-out}@keyframes glow{0%,100%{filter:brightness(1)}40%{filter:brightness(1.65);box-shadow:inset 0 0 0 3px #fff6ab}}.handSection{width:100%;max-width:620px;background:#f6f0e4;padding:6px;border-radius:8px;border:1px solid var(--line)}.handHeader{display:flex;align-items:center;justify-content:space-between;gap:4px;margin-bottom:5px;font-size:12px}.hint{font-size:11px;color:#6c6254}.hand{display:grid;grid-template-columns:repeat(8,minmax(0,1fr));gap:5px;max-width:100%}.hand-card{width:100%;max-width:76px}.selected{outline:3px solid #c59424;outline-offset:-3px;transform:translateY(-2px)}.back{background:repeating-linear-gradient(45deg,#665547 0px,#665547 4px,#79634c 4px,#79634c 8px);border-color:#a08c73}.message{width:100%;min-height:20px;font-size:12px;font-weight:650;color:#775127;text-align:center;line-height:1.3;padding:2px}.side{background:var(--panel);border:1px solid var(--line);border-radius:8px;align-self:start;padding:12px;max-height:calc(100dvh - 75px);overflow:auto}.side h2{font-size:15px;margin:0 0 10px}.legend{display:grid;grid-template-columns:1fr 1fr;gap:5px;margin-bottom:13px}.legend span{padding:5px;border-radius:4px;text-align:center;font-size:12px}.history{padding:0;margin:0;list-style:none}.history li{padding:8px 0;border-top:1px solid var(--line);font-size:12px}.history li span{display:block;margin-top:3px;color:#6d604f}.muted{color:#857b6c}.mobileHistory{display:none}dialog{width:min(92vw,460px);max-height:88dvh;border:1px solid #a58c64;border-radius:12px;background:var(--paper);padding:22px;box-shadow:0 16px 60px #211a1466;color:var(--ink)}dialog::backdrop{background:#251f1cbb}dialog h2{font-family:serif;font-size:24px;margin:0 0 10px}dialog p{line-height:1.6;margin:8px 0 14px}dialog .primary{background:#4f382c;color:white;border-color:#4f382c}dialog .buttons{display:flex;gap:8px;flex-wrap:wrap}dialog .buttons button{flex:1}table{border-collapse:collapse;width:100%;font-size:13px;margin:12px 0}th,td{padding:5px;border-bottom:1px solid var(--line);text-align:left}td:last-child{text-align:right}.resultScore{font-size:19px;font-weight:bold}.startSubtitle{color:#76624a}.historyOverlay{max-height:65dvh;overflow:auto}
 @media(max-width:760px){:root{--board-size:min(100%,calc(100dvh - 328px),440px)}header{height:44px;padding:0 8px}h1{font-size:18px}h1 small{font-size:10px}nav{gap:4px}.util{font-size:11px;padding:6px}.app{display:block;padding:7px 8px}.main{gap:5px}.side{display:none}.mobileHistory{display:inline-block}.score{padding:5px 7px}.score strong{font-size:22px}.board{gap:3px;padding:5px}.hand{grid-template-columns:repeat(4,minmax(0,1fr));max-width:280px;margin:auto;gap:4px}.hand-card{max-width:64px}.handSection{padding:5px}.handHeader{margin-bottom:4px}.rank{font-size:clamp(15px,5vw,25px)}.name{font-size:clamp(9px,2.7vw,13px)}.wild .rank{font-size:11px}.message{font-size:11px}.hand-card .name{font-size:11px}}
@@ -77,7 +77,7 @@ dialog h2{letter-spacing:.025em}dialog .primary{background:#644047;border-color:
 @media(max-width:760px){body.onlineGame{--board-size:min(100%,calc(100dvh - 325px),440px)}}
 @media(max-width:380px) and (max-height:680px){body.onlineGame{--board-size:min(100%,calc(100dvh - 315px),380px)}}
 @media(max-height:550px) and (min-width:600px){body.onlineGame{--board-size:min(100%,calc(100dvh - 110px),440px)}body.onlineGame .main{grid-template-rows:auto auto auto 1fr auto}body.onlineGame .board{grid-row:2/6}body.onlineGame .statusbar{grid-row:2}body.onlineGame .onlineStrip{grid-column:2;grid-row:3}body.onlineGame .handSection{grid-row:4}body.onlineGame .message{grid-row:5}}
-/* v0.6 — screen gestures transform only the board; no zoom controls. */
+/* v0.8 — screen gestures transform only the board; no zoom controls. */
 .app,header{touch-action:none}
 .app [data-card]{touch-action:none}
 .boardArea{width:var(--board-size);max-width:100%;min-width:0;flex:none;align-self:center;justify-self:center;display:grid;place-items:center}
@@ -127,11 +127,83 @@ dialog h2{letter-spacing:.025em}dialog .primary{background:#644047;border-color:
  .hand{--hand-tile:min(60px,14dvh);grid-template-rows:repeat(2,var(--hand-tile));max-width:calc(4 * var(--hand-tile) + 15px)}
  .hand-card{max-width:var(--hand-tile)}
 }
+/* v0.8: visual theme, no change to game logic or gesture layout */
+:root{--paper:#f8f2e4;--panel:#fff9e9}
+body{
+ background-color:#e9ddc5;
+ background-image:radial-gradient(ellipse at 15% 9%,#fff8e7b8,transparent 62%),radial-gradient(ellipse at 90% 95%,#c6ad7d35,transparent 64%),repeating-linear-gradient(103deg,#8e6b3d04 0 1px,transparent 1px 7px),repeating-linear-gradient(17deg,#fff9e699 0 1px,transparent 1px 6px);
+}
+header{background:linear-gradient(105deg,#35292e,#5b3839 65%,#40302e);border-bottom-color:#c5a46b}
+.homeBack{flex:none;display:inline-flex;align-items:center;gap:3px;padding:5px 8px;text-decoration:none;color:#fff7df;border:1px solid #a58c69;border-radius:6px;font-size:12px;font-weight:700;white-space:nowrap}
+.homeBack:focus-visible,.titleHome:focus-visible{outline:3px solid #cea75b;outline-offset:2px}
+header h1{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis}
+header nav{flex:none}
+.boardViewport,.boardViewport .board{
+ background-color:#5c3b27;
+ background-image:linear-gradient(90deg,#160e0844,#e9b4771d 45%,#26150b33),repeating-linear-gradient(1deg,#bc874312 0 2px,#2d160c22 3px 5px,transparent 6px 13px,#b67b4220 14px 16px,transparent 18px 24px);
+}
+.boardViewport{box-shadow:0 3px 10px #49271840}
+.boardViewport .board{border-color:#c4a268}
+.empty{background:#382a24e8;border-color:#8a6b4a}
+.legal{background:#7d5d3c;border-color:#d9b779}
+.legal:enabled{background:#967344;border-color:#f1d18a}
+#start{
+ width:min(680px,calc(100vw - 24px));padding:0;
+ border:1px solid #bda277;background:#fcf4e2;overflow:auto;
+}
+#start::backdrop{background:linear-gradient(#281d15aa,#281d15aa),url("title_emaki.webp") center/cover no-repeat}
+.titleEmaki{
+ display:flex;flex-direction:column;justify-content:center;text-align:center;min-height:220px;
+ padding:22px 15px 12px;background:linear-gradient(90deg,#f2e6c124,#f9efd2a8 38%,#f9efd2a8 62%,#f2e6c124),url("title_emaki.webp") center 52%/cover no-repeat;
+ border-bottom:2px solid #b79761
+}
+#start h2{font-size:clamp(26px,6vw,42px);line-height:1.15;margin:0 0 8px;color:#3b2824;text-shadow:0 1px 4px #fff5dc;font-family:serif;font-weight:800}
+#start .startSubtitle{font-weight:700;margin:0;color:#59412e;text-shadow:0 1px 4px #fff5dc}
+#start .startArt{margin:12px 0 0}
+#start .startArt img{width:min(22%,68px);box-shadow:0 2px 6px #30211b44}
+.startContent{padding:11px 20px 16px}
+#start .startContent>p{font-size:13px;line-height:1.55;margin:0 0 12px}
+#start .onlineEntry{grid-template-columns:1fr 1fr;gap:7px}
+#start .onlineEntry .primary{grid-column:1/-1;background:#6a3434;color:#fff8df}
+#start .onlineEntry button{min-height:42px}
+.titleHome{display:block;text-align:center;margin-top:12px;font-weight:700;text-decoration:none;color:#65452f;font-size:13px}
+.gamePR{border-top:1px solid #d5c3a5;margin:13px 0 0;padding:9px 0 0;text-align:center;font-size:11px;color:#6e5d4b;line-height:1.4}
+.gamePR strong{font-size:11px;display:block;font-weight:700}
+.gamePR a{display:inline-block;margin-top:4px;color:#65452f;text-decoration:underline}
+@media(max-width:760px){
+ header{gap:3px}.homeBack{font-size:10px;padding:5px 4px}header h1{font-size:clamp(11px,3.4vw,16px)}
+ .titleEmaki{min-height:155px;padding:15px 10px 10px}
+ .startContent{padding:10px 13px 12px}
+ #start .onlineEntry button{font-size:12px;min-height:36px}
+ #start .startArt img{width:min(23%,54px)}
+ #start .startContent>p{font-size:12px;margin-bottom:8px}
+ .gamePR{margin-top:9px;padding-top:7px}
+}
+@media(orientation:portrait){#start::backdrop{background-position:center} .titleEmaki{background-position:center center}}
+@media(max-height:550px) and (orientation:landscape){.titleEmaki{min-height:125px} #start .startArt img{width:42px}}
+
+/* v0.8 tutorial-only UI, existing game geometry preserved outside practice */
+#start .tutorialEntry{grid-column:1/-1;background:#f5e6c8;border-color:#a88d5e;color:#65452f}
+#tutorialPanel{width:100%;flex:none;border:1px solid #bda277;background:#fff7e5;border-radius:7px;padding:5px 8px;font-size:12px;line-height:1.4}
+.tutorialHead{display:flex;justify-content:space-between;align-items:center;gap:5px;color:#694528}
+#tutorialPanel button{border:1px solid #bda277;border-radius:5px;background:#fffaf2;color:#57402b;font-weight:700;padding:4px 9px;font-size:12px}
+#tutorialText{padding-top:4px}
+.tutorialActions{display:flex;justify-content:flex-end;gap:6px;margin-top:3px}
+#tutorialNext{background:#6a3434!important;color:white!important}
+.tutorialGame #message{display:none}
+.tutorialGame .tutorialTarget{outline:3px solid #f9d76e;outline-offset:-3px;box-shadow:inset 0 0 0 2px #fff4be}
+.tutorialGame .tutorialTarget:disabled{outline:2px dashed #f4c65d;opacity:.95}
+.tutorialGame .tutorialHand{outline:3px solid #d69b23;outline-offset:-3px}
+@media(max-width:760px) and (orientation:portrait){#tutorialPanel{font-size:11px;line-height:1.35;padding:4px 6px} .tutorialGame .handSection{--hand-tile:clamp(43px,min(16vw,9dvh),62px)}}
+@media(max-height:550px) and (orientation:landscape){.tutorialGame .main{grid-template-rows:42px auto 1fr auto}.tutorialGame #tutorialPanel{grid-column:2;grid-row:4;font-size:11px}.tutorialGame .hand{--hand-tile:min(48px,12dvh)}}
 </style></head><body>
-<header><h1>源平パネルポーカー <small>v0.6</small></h1><nav><button class="util" id="audioBtn" aria-label="音量設定">音量</button><button class="util mobileHistory" id="historyBtn">履歴</button><button class="util" id="rulesBtn">ルール</button><button class="util" id="restart">新規対戦</button></nav></header>
-<main class="app"><div class="main"><div id="scores" class="scores"></div><div class="statusbar"><b id="status" aria-live="polite"></b><span id="counts"></span></div><div class="onlineStrip" id="onlineStrip" hidden><b id="onlineClock"></b><span id="onlineConnection"></span><button id="onlineResign">投了</button><button id="onlineResultBtn" hidden>結果・再戦</button></div><div class="boardArea"><div class="boardViewport" id="boardViewport"><div class="board" id="board" aria-label="5×5盤面"></div></div></div><div id="message" class="message" aria-live="polite"></div><section class="handSection"><div class="handHeader"><b id="handTitle">手札</b><span id="hint" class="hint"></span></div><div class="hand" id="hand"></div></section></div><aside class="side"><h2>勢力</h2><div class="legend"><span class="genji">源氏</span><span class="heishi">平氏</span><span class="court">朝廷</span><span class="wild">神器</span></div><h2>役の成立履歴</h2><ul class="history" id="history"></ul></aside></main>
-<dialog id="start"><h2>源平パネルポーカー</h2><p class="startSubtitle">治承・寿永の乱　2人対戦</p><div class="startArt" id="startArt" aria-hidden="true"></div><p>横列・縦列の担当に分かれ、5枚の列で役を作り得点を競います。CPU対戦ではあなたが横列を担当します。</p><div class="onlineEntry"><button class="primary" id="cpu">CPU対戦</button><button id="friendOnline">友達と対戦</button><button id="publicOnline">オンライン対戦</button><button id="guide">遊び方・人物図鑑</button><button class="secondaryLocal" id="local">同一端末で2人対戦</button><button class="secondaryLocal" id="startAudio">音量設定</button></div></dialog>
-<dialog id="pass"><h2 id="passTitle"></h2><p>端末を次のプレイヤーに渡してください。準備ができたら手札を公開します。</p><button class="primary" id="reveal">手札を公開</button></dialog>
+<header><a class="homeBack" id="homeBack" href="https://manabigames.jp/" aria-label="ガクハコのホームへ戻る">← ガクハコ</a><h1>源平パネルポーカー <small>v0.8</small></h1><nav><button class="util" id="audioBtn" aria-label="音量設定">音量</button><button class="util mobileHistory" id="historyBtn">履歴</button><button class="util" id="rulesBtn">ルール</button><button class="util" id="restart">新規対戦</button></nav></header>
+<main class="app"><div class="main"><div id="scores" class="scores"></div><div class="statusbar"><b id="status" aria-live="polite"></b><span id="counts"></span></div><div class="onlineStrip" id="onlineStrip" hidden><b id="onlineClock"></b><span id="onlineConnection"></span><button id="onlineResign">投了</button><button id="onlineResultBtn" hidden>結果・再戦</button></div><div class="boardArea"><div class="boardViewport" id="boardViewport"><div class="board" id="board" aria-label="5×5盤面"></div></div></div><div id="message" class="message" aria-live="polite"></div><section id="tutorialPanel" hidden aria-label="チュートリアル"><div class="tutorialHead"><strong id="tutorialProgress"></strong><button id="tutorialExit" type="button">終了</button></div><div id="tutorialText" aria-live="polite"></div><div class="tutorialActions"><button id="tutorialDetailBtn" type="button" hidden>人物詳細を開く</button><button id="tutorialNext" type="button" hidden>次へ</button></div></section><section class="handSection"><div class="handHeader"><b id="handTitle">手札</b><span id="hint" class="hint"></span></div><div class="hand" id="hand"></div></section></div><aside class="side"><h2>勢力</h2><div class="legend"><span class="genji">源氏</span><span class="heishi">平氏</span><span class="court">朝廷</span><span class="wild">神器</span></div><h2>役の成立履歴</h2><ul class="history" id="history"></ul></aside></main>
+<dialog id="start"><div class="titleEmaki"><h2>源平パネルポーカー</h2><p class="startSubtitle">治承・寿永の乱　2人対戦</p><div class="startArt" id="startArt" aria-hidden="true"></div></div><div class="startContent"><p>横列・縦列の担当に分かれ、5枚の列で役を作り得点を競います。CPU対戦ではあなたが横列を担当します。</p><div class="onlineEntry"><button class="primary" id="cpu">CPU対戦</button><button id="tutorialStart" class="tutorialEntry">チュートリアル（はじめての方）</button><button id="friendOnline">友達と対戦</button><button id="publicOnline">オンライン対戦</button><button id="guide">遊び方・人物図鑑</button><button class="secondaryLocal" id="local">同一端末で2人対戦</button><button class="secondaryLocal" id="startAudio">音量設定</button></div>
+<a class="titleHome" href="https://manabigames.jp/">← ガクハコのホームへ</a>
+<section class="gamePR" aria-label="広告・保護者の方へ"><strong>広告（PR）・保護者の方へ</strong><a href="https://px.a8.net/svt/ejp?a8mat=4BC0UC+14HHWY+4CT0+5YJRM" rel="nofollow sponsored noopener" target="_blank">無学年式オンライン教材【すらら】</a><img id="parentPRPixel" width="1" height="1" alt=""></section>
+</div></dialog>
+<dialog id="tutorialComplete"><h2>チュートリアル修了！</h2><p>基本操作・役・歴史のボーナス・神器の使い方を学びました。次はCPU対戦で腕を試しましょう。</p><div class="buttons"><button id="tutorialCPU" class="primary">CPU対戦へ</button><button id="tutorialAgain">もう一度</button><button id="tutorialTitle">タイトルへ</button></div></dialog><dialog id="pass"><h2 id="passTitle"></h2><p>端末を次のプレイヤーに渡してください。準備ができたら手札を公開します。</p><button class="primary" id="reveal">手札を公開</button></dialog>
 <dialog id="result"><h2 id="resultTitle"></h2><p class="resultScore" id="resultScores"></p><div class="buttons"><button class="primary" id="again">再戦</button><button id="review">盤面を確認</button></div></dialog>
 <dialog id="rules"><h2>源平パネルポーカーのルール</h2><p>全33枚。各8枚から開始し、中央は公開済み。CPU対戦はあなたが横、CPUが縦を担当し、2人対戦の担当方向と先攻・後攻はランダムです。上下左右で隣接する空きマスに1枚置き、山札があれば1枚補充します。</p><p>完成した5枚列だけを得点判定。配置した人ではなく、横・縦それぞれの担当者が得点します。数字役は1種類、覇業は重複可能。神器は列ごとに最高得点となる数字と勢力に独立して代用されます。</p><table><thead><tr><th>役</th><th>成立条件</th><th>点</th></tr></thead><tbody id="rulesTable"></tbody></table><p>長蛇＋覇業は8点。関係値ボーナスは同列に指定人物が全員そろい、5枚列が完成した時に必要枚数と同じ点を加算します。複数成立はすべて加算。神器は人物の代用不可ですが、三種の神器が同列にそろうと3点です。25マス全てが埋まると終了。最高得点が勝利。同点は引き分け。</p><p>盤面・公開中の手札のパネルを長押し（約0.4秒）すると、イラスト・歴史メモ・関係値ボーナスの対象人物と進捗を確認できます。ゲーム画面を2本指でピンチすると盤面だけが拡縮します（100〜300%）。拡大した盤面は1本指で移動できます。縮小して100%に戻せます。</p><button type="button" id="closeRules">閉じる</button></dialog>
 <dialog id="historyDialog"><h2>役の成立履歴</h2><div class="historyOverlay"><ul class="history" id="mobileLog"></ul></div><button type="button" id="closeHistory">閉じる</button></dialog>
@@ -286,7 +358,7 @@ const ART_DATA=["UklGRjxkAABXRUJQVlA4WAoAAAAQAAAAfwEAfwEAQUxQSH8BAAABgBvbtqvmvve
 const ART_URL=ART_DATA.map(s=>URL.createObjectURL(new Blob([Uint8Array.from(atob(s),c=>c.charCodeAt(0))],{type:"image/webp"})));
 const HISTORY_MEMOS=Object.freeze(["伊豆で挙兵して鎌倉を本拠とし、武士の政権を築いた。のちに征夷大将軍に任じられた。", "下野国の武士。『平家物語』では屋島の戦いで、船上の扇の的を弓で射落とす名場面が語られる。", "頼朝の弟で、一ノ谷・屋島・壇ノ浦の源氏軍を率いた。八艘跳びは軍記物語に描かれる逸話。", "信濃で育ち北陸を経て入京した源氏の武将。頼朝方と対立し、近江の粟津で敗れた。", "武将であり歌人としても知られる。以仁王とともに平氏打倒を掲げ、宇治で戦った。", "伊豆の武士で頼朝の舅。鎌倉幕府の成立を支え、頼朝の死後は北条氏の権力拡大に関わった。", "武蔵国の有力武士。鵯越で愛馬を背負って険しい坂を下ったという話は、軍記に由来する伝承。", "木曽義仲の乳母子で、側近として仕えた武将。『平家物語』にも粟津での最期が描かれている。", "義経の従者として知られる僧。五条大橋の出会いや立往生は、後世の物語で広まった伝承。", "頼朝の妻。出家後も幕府の政治に深く関わり、承久の乱では御家人を結束させたと伝わる。", "武士として太政大臣に昇り、平氏政権を築いた。日宋貿易にも力を入れ、福原を重視した。", "清盛の子。父の死後に平氏一門を率い、源氏との戦いが続くなか都を離れることになった。", "清盛の子で平氏軍の武将。壇ノ浦の戦いで最期を迎え、その姿は『平家物語』にも描かれる。", "清盛の子で平氏方の武将。南都焼討に関わり、のち一ノ谷の戦いで捕らえられた。", "清盛の孫で、重盛の子。富士川や倶利伽羅の戦いに関わり、出家と最期は軍記にも描かれる。", "清盛の妻・時子の弟。安徳天皇の外戚として朝廷で活動し、平氏の政治を支えた公卿。", "平氏の武将。『平家物語』では壇ノ浦の勇将として描かれるが、その最期には諸説がある。", "清盛の弟で、和歌にも秀でた武将。都落ちの際に歌を藤原俊成に託した話が『平家物語』にある。", "一ノ谷で命を落とした若い平氏の武将。『平家物語』では、愛用の笛を携えていた姿が語られる。", "清盛の妻で安徳天皇の祖母。二位尼と呼ばれ、『平家物語』では幼い天皇とともに入水したと描かれる。", "退位後は院政を行い、源平の争乱期にも政治に関与した。今様を愛し、『梁塵秘抄』を編んだ。", "後白河法皇の皇子。徳子との間に安徳天皇が生まれ、1180年に譲位して短期間の院政を行った。", "高倉上皇と徳子の子。幼くして即位し、平氏とともに都を離れ、壇ノ浦で生涯を終えた。", "安徳天皇の都落ち後に即位した天皇。退位後は院政を行い、のちに承久の乱を起こした。", "後白河法皇の皇子。平氏追討の令旨を発したとされ、源頼政らとともに挙兵した。", "摂政・関白を務めた公卿。日記『玉葉』は、源平合戦期の朝廷や政治を知る重要な史料。", "松殿基房とも呼ばれる公卿。摂政・関白を務めたが、治承三年の政変で清盛に罷免された。", "近衛基通とも呼ばれる公卿。清盛の政変後に関白となり、のち安徳天皇の摂政を務めた。", "高雄の神護寺の復興に関わった僧。頼朝に父・義朝の髑髏を示したという話は軍記の逸話。", "平清盛の娘・徳子。高倉上皇の中宮で安徳天皇の母。壇ノ浦の後に出家し、大原で暮らした。", "三種の神器の一つ。神話ではヤマタノオロチから得られた剣とされる。実物の姿は公開されていない。", "三種の神器の一つ。天岩戸の神話に登場する鏡で、伊勢神宮に奉安されると伝えられている。", "三種の神器の一つ。天岩戸の神話にも登場する勾玉で、皇位の継承に関わる宝物とされる。"]);
 const $=id=>document.getElementById(id);
-// v0.6 audio: original procedural wood percussion, no external sound service.
+// v0.8 audio: original procedural wood percussion, no external sound service.
 const soundPrefs={bgm:30,se:60,bgmOn:true,seOn:true};
 try{const p=JSON.parse(localStorage.getItem('genpei06-audio')||'null');if(p){for(const k of ['bgm','se'])if(Number.isFinite(p[k]))soundPrefs[k]=Math.max(0,Math.min(100,p[k]));for(const k of ['bgmOn','seOn'])if(typeof p[k]==='boolean')soundPrefs[k]=p[k]}}catch{}
 let soundCtx=null,soundBus=null,musicBus=null,soundNoise=null,soundUnlocked=false,soundPlaying=false,soundTail=0;
@@ -378,7 +450,7 @@ function soundWarning(r,g){if(O.auth&&r.status==='playing'&&g.turn===r.me&&g.dea
 
 let state=null,mode='cpu',selected=-1,hidden=false,task=0,flash=[],message='',timer=null,flashSeq=0;
 document.addEventListener('error',e=>{if(e.target instanceof HTMLImageElement&&e.target.classList.contains('tileArt'))e.target.classList.add('failed')},true);
-const label=p=>mode==='online'?(O.room?.seats[p]?.name||'プレイヤー'+(p+1)):mode==='cpu'?(p===0?'あなた':'CPU'):'プレイヤー'+(p+1);
+const label=p=>mode==='online'?(O.room?.seats[p]?.name||'プレイヤー'+(p+1)):(mode==='cpu'||mode==='tutorial')?(p===0?'あなた':mode==='tutorial'?'練習相手':'CPU'):'プレイヤー'+(p+1);
 const direction=p=>p===state.horizontal?'横':'縦';
 const tileText=c=>'<img class="tileArt" src="'+ART_URL[c.id]+'" alt="" draggable="false" width="384" height="384"><span class="tileFallback" aria-hidden="true"><span class="rank">'+(c.rank||'WILD')+'</span><span class="name">'+c.name+'</span></span>';
 function start(m){
@@ -386,7 +458,7 @@ function start(m){
  for(const id of ['start','pass','result'])if($(id).open)$(id).close();
  render();advance();
 }
-function handVisible(){return mode==='online'?onlineCan():state&&!state.done&&!hidden&&(mode==='local'||state.turn===0)}
+function handVisible(){return mode==='tutorial'?!!(state&&tutorial&&!tutorial.passed&&state.turn===0&&TUTORIAL_LESSONS[tutorial.n].cell!==undefined):mode==='online'?onlineCan():state&&!state.done&&!hidden&&(mode==='local'||state.turn===0)}
 function scoreDescription(e){
  const normal=e.roles.map(r=>ROLES[r][0]+' '+ROLES[r][2]).join('＋');
  const bonus=e.bonuses.filter(id=>mode!=='online'||!BONUSES[id-1].artifact).map(id=>BONUSES[id-1].name+' '+BONUSES[id-1].points).join('＋');const artifact=mode==='online'?e.bonuses.filter(id=>BONUSES[id-1].artifact).map(id=>BONUSES[id-1].name+' '+BONUSES[id-1].points).join('＋'):'';
@@ -394,7 +466,7 @@ function scoreDescription(e){
 }
 function render(){
  if(!state)return;
- document.body.classList.toggle('onlineGame',mode==='online');const legal=new Set(legalCells(state.board)),active=handVisible();
+ document.body.classList.toggle('onlineGame',mode==='online');document.body.classList.toggle('tutorialGame',mode==='tutorial');$('tutorialPanel').hidden=mode!=='tutorial';const legal=new Set(legalCells(state.board)),active=handVisible();
  $('scores').innerHTML=[0,1].map(p=>'<section class="score '+(!state.done&&state.turn===p?'active':'')+'"><span class="player">'+escapeHTML(label(p))+' <b class="direction">'+(direction(p)==='横'?'↔ 横':'↕ 縦')+'</b></span><strong>'+state.scores[p]+'<small> 点</small></strong><span class="count">手札 '+state.hands[p].length+'枚</span></section>').join('');
  $('status').textContent=state.done?'対戦終了':label(state.turn)+'の手番';
  $('counts').textContent='山札 '+state.pile.length+'枚　残り '+(24-state.placed.reduce((a,b)=>a+b,0))+'マス';
@@ -402,16 +474,18 @@ function render(){
  $('board').innerHTML=state.board.map((c,i)=>{
   const complete=lineIds(i).filter(l=>state.completed[l]?.points>0);
   const marks=complete.map(l=>'<span class="mark '+(l<5?'h':'v')+'"></span>').join('');
-  const cls=c?'tile '+c.css+(flash.includes(i)?' glow':''):'empty'+(legal.has(i)?' legal':'');
+  const cls=(c?'tile '+c.css+(flash.includes(i)?' glow':''):'empty'+(legal.has(i)?' legal':''))+(mode==='tutorial'&&!tutorial.passed&&(TUTORIAL_LESSONS[tutorial.n].cell===i||TUTORIAL_LESSONS[tutorial.n].detail===i)?' tutorialTarget':'');
   return '<button type="button" class="cell '+cls+'" data-cell="'+i+'"' +(c?' data-card="'+c.id+'"':'')+' aria-label="'+(Math.floor(i/5)+1)+'行'+(i%5+1)+'列 '+(c?(c.rank||'WILD')+' '+(c.suit<0?'神器':SUITS[c.suit].name)+' '+c.name:legal.has(i)?'配置可能':'空き')+'" '+(!c&&(!active||!legal.has(i)||selected<0)?'disabled':'')+'>'+(c?tileText(c)+marks:legal.has(i)?'<span class="dot"></span>':'')+'</button>';
  }).join('');
- $('handTitle').textContent=state.done?'対戦終了':hidden?'手札非公開':mode==='online'?'あなたの手札':mode==='cpu'&&state.turn===1?'あなたの手札（CPU思考中）':label(state.turn)+'の手札';
- $('hand').innerHTML=state.done?'':(active||mode==='cpu'||mode==='online')?state.hands[mode==='online'?O.room.me:mode==='cpu'?0:state.turn].map((c,i)=>'<button type="button" class="hand-card tile '+c.css+(i===selected?' selected':'')+'" data-hand="'+i+'" data-card="'+c.id+'" aria-pressed="'+(i===selected)+'" aria-label="'+(c.rank||'WILD')+' '+c.name+'">'+tileText(c)+'</button>').join(''):Array.from({length:state.hands[state.turn].length},()=>'<span class="hand-card back" aria-hidden="true"></span>').join('');
+ $('handTitle').textContent=state.done?'対戦終了':hidden?'手札非公開':mode==='online'||mode==='tutorial'?'あなたの手札':mode==='cpu'&&state.turn===1?'あなたの手札（CPU思考中）':label(state.turn)+'の手札';
+ $('hand').innerHTML=state.done?'':(active||mode==='cpu'||mode==='online'||mode==='tutorial')?state.hands[mode==='online'?O.room.me:mode==='cpu'||mode==='tutorial'?0:state.turn].map((c,i)=>'<button type="button" class="hand-card tile '+c.css+(i===selected?' selected':'')+(mode==='tutorial'&&!tutorial.passed&&TUTORIAL_LESSONS[tutorial.n].card===c.id?' tutorialHand':'')+'" data-hand="'+i+'" data-card="'+c.id+'" aria-pressed="'+(i===selected)+'" aria-label="'+(c.rank||'WILD')+' '+c.name+'">'+tileText(c)+'</button>').join(''):Array.from({length:state.hands[state.turn].length},()=>'<span class="hand-card back" aria-hidden="true"></span>').join('');
  $('message').textContent=message;
  $('history').innerHTML=state.history.filter(e=>e.points).slice().reverse().map(e=>'<li><strong>'+escapeHTML(label(e.who))+' '+ORIENT[e.line<5?0:1]+(e.line%5+1)+'列　+'+e.points+'点</strong><span>'+scoreDescription(e)+'</span></li>').join('')||'<li class="muted">まだ役は成立していません。</li>';
+ if(mode==='tutorial')tutorialPaint();
  $('hint').textContent=active?(selected<0?'タップで選択・長押しで詳細':'金色の空きマスへ・長押しで詳細'):(!hidden?'長押しで詳細':'');
 }
 function place(h,i){
+ if(mode==='tutorial'){tutorialPlace(h,i);return}
  if(mode==='online'){onlineMove(h,i);return}
  const move=play(state,h,i);if(!move)return;soundMove(move.events);
  selected=-1;flash=[...new Set(move.events.filter(e=>e.points).flatMap(e=>e.keys.filter(k=>e.normalPoints>0||e.bonuses.some(id=>BONUSES[id-1].member_ids.includes(state.board[k].id)))))] ;
@@ -441,7 +515,7 @@ function advance(){
 // Long-press only on publicly visible tiles. Never inspect the opponent's hand.
 let press=null,suppressClick=false;
 const LONG_PRESS_MS=400,MOVE_LIMIT=10;
-// v0.6: viewport-only controls. No game or network state is stored here.
+// v0.8: viewport-only controls. No game or network state is stored here.
 const boardView={scale:1,x:0,y:0,w:0,h:0,points:new Map(),blocked:false,base:null};
 const zoomClamp=(n,min,max)=>Math.max(min,Math.min(max,n));
 function boardMeasure(){
@@ -539,8 +613,8 @@ function resolvePanel(el){
  if(!state||!el||!el.isConnected||hidden)return null;
  let c=null;
  if(el.dataset.cell!==undefined)c=state.board[Number(el.dataset.cell)];
- else if(el.dataset.hand!==undefined&&!state.done&&(mode==='online'||mode==='cpu'||handVisible())){
-  c=state.hands[mode==='online'?O.room.me:mode==='cpu'?0:state.turn][Number(el.dataset.hand)];
+ else if(el.dataset.hand!==undefined&&!state.done&&(mode==='online'||mode==='cpu'||mode==='tutorial'||handVisible())){
+  c=state.hands[mode==='online'?O.room.me:mode==='cpu'||mode==='tutorial'?0:state.turn][Number(el.dataset.hand)];
  }
  return c&&String(c.id)===el.dataset.card?c:null;
 }
@@ -580,7 +654,7 @@ function openDetail(c,cell=null){
  $('detailArt').src=ART_URL[c.id];$('detailArt').alt=c.name+'のパネル';
  $('detailMemo').textContent=HISTORY_MEMOS[c.id];
  renderDetailBonuses(c,cell);detailContext={id:c.id,cell};
- d.showModal();
+ d.showModal();tutorialDetailOpened(c,cell);
  if(mode==='cpu'&&state?.turn===1){clearTimeout(timer);timer=null;}
  return true;
 }
@@ -629,7 +703,7 @@ $('panelDetail').addEventListener('click',e=>{
  const r=$('panelDetail').getBoundingClientRect();
  if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)$('panelDetail').close();
 });
-$('panelDetail').addEventListener('close',()=>{if(press)cancelPress();resumeCPU()});
+$('panelDetail').addEventListener('close',()=>{if(press)cancelPress();resumeCPU();tutorialDetailClosed()});
 $('board').addEventListener('click',e=>{const b=e.target.closest('[data-cell]');if(b&&handVisible()&&!state.board[Number(b.dataset.cell)]&&selected>=0&&!$('panelDetail').open)place(selected,Number(b.dataset.cell))});
 $('hand').addEventListener('click',e=>{const b=e.target.closest('[data-hand]');if(b&&handVisible()&&!$('panelDetail').open){selected=selected===+b.dataset.hand?-1:+b.dataset.hand;if(selected>=0)soundCue('select');render()}});
 $('reveal').onclick=()=>{hidden=false;$('pass').close();render();soundLocalTurn()};
@@ -639,9 +713,11 @@ $('rulesBtn').onclick=()=>$('rules').showModal();
 $('closeRules').onclick=()=>$('rules').close();
 $('closeHistory').onclick=()=>$('historyDialog').close();
 $('historyBtn').onclick=()=>{$('mobileLog').innerHTML=$('history').innerHTML;$('historyDialog').showModal()};
-$('restart').onclick=()=>{if(mode==='online'){if(O.room?.status==='finished'){$('onlineResultBtn').click()}else if(O.room?.game){$('onlineResign').click()}else onlineTop();return}if(!state||state.done||confirm('現在の対戦を終了して、対戦形式を選び直しますか？')){clearTimeout(timer);timer=null;cancelPress(false,false);task++;boardAbort();boardReset();state=null;selected=-1;hidden=true;$('hand').innerHTML='';$('start').showModal()}};
+$('restart').onclick=()=>{if(mode==='tutorial'){$('tutorialExit').onclick();return}if(mode==='online'){if(O.room?.status==='finished'){$('onlineResultBtn').click()}else if(O.room?.game){$('onlineResign').click()}else onlineTop();return}if(!state||state.done||confirm('現在の対戦を終了して、対戦形式を選び直しますか？')){clearTimeout(timer);timer=null;cancelPress(false,false);task++;boardAbort();boardReset();state=null;selected=-1;hidden=true;$('hand').innerHTML='';$('start').showModal()}};
 $('again').onclick=()=>start(mode);$('review').onclick=()=>$('result').close();
 $('start').addEventListener('cancel',e=>e.preventDefault());
+$('homeBack').onclick=e=>{if(state&&!state.done&&!confirm('対戦中です。ガクハコのホームへ戻りますか？'))e.preventDefault()};
+if(location.protocol==='https:'&&['manabigames.jp','www.manabigames.jp'].includes(location.hostname))$('parentPRPixel').src='https://www17.a8.net/0.gif?a8mat=4BC0UC+14HHWY+4CT0+5YJRM';
 $('rulesTable').innerHTML=ROLES.map(r=>'<tr><th>'+r[0]+'</th><td>'+r[1]+'</td><td>'+r[2]+'</td></tr>').join('');
 $('startArt').innerHTML=[0,10,20].map(i=>'<img src="'+ART_URL[i]+'" alt="" draggable="false">').join('');
 $('start').showModal();
@@ -810,6 +886,83 @@ setInterval(()=>{if(O.auth&&O.room&&['waiting','ready','playing','paused','finis
 setInterval(()=>{if(O.auth&&!onlineLocal&&O.firebaseAuth)O.firebaseAuth.currentUser.getIdToken().then(token=>onlineRequest('auth',{token},true)).catch(()=>{});},20*60*1000);
 setInterval(onlinePaintClock,200);
 document.addEventListener('visibilitychange',()=>{if(!document.hidden){if(O.room&&O.auth)onlineRoomCommand('heartbeat').catch(()=>{});onlinePaintClock()}});
+// v0.8 — scripted practice; standard play() and scoreHand() are reused.
+const TUTORIAL_LESSONS=[
+ {title:'パネルを置こう',board:{12:0},card:21,cell:11,goal:'手札の高倉上皇（紫・2）を選び、光る中央左のマスに置こう。上下左右に接する空きマスへ1枚ずつ置きます。',result:'成功！ 1枚置くと山札から1枚補充し、相手も1枚置きました。交互に進み、5枚列が埋まるまで役の点数は入りません。',reply:13},
+ {title:'横列で双璧（ペア）',board:{10:0,11:11,12:22,13:14},card:20,cell:14,goal:'後白河法皇（紫・1）を横列の右端へ。源頼朝と同じ数字の1が2枚になります。',result:'5枚の横列が完成！ 同じ数字2枚で双璧（＋1点）。横担当のあなたに加点されます。',expect:{line:2,who:0,normal:1}},
+ {title:'縦列は相手の得点',board:{2:1,7:11,12:22,17:14},card:21,cell:22,goal:'高倉上皇（紫・2）を縦列の下端へ。この配置で相手に何が起こるか確認しよう。',result:'同じ数字2が3枚で三傑（＋3点）。置いたのはあなたでも、縦列担当の相手が得点します。実戦では相手の列に注意！',expect:{line:7,who:1,normal:3}},
+ {title:'歴史の関係をつなごう',board:{10:0,11:9,12:14,13:22},card:5,cell:14,goal:'北条時政（白・6）を横列の右端へ。源頼朝・北条政子・北条時政の3人をそろえよう。',result:'鎌倉殿（＋3点）が成立！ 数字がそろわなくても、指定された人物全員を同じ完成列に集めればボーナスを獲得できます。',expect:{line:2,who:0,bonus:1}},
+ {title:'神器で長蛇（ストレート）',board:{10:1,11:12,12:23,13:4},card:31,cell:14,goal:'数字2・3・4・5が並んでいます。八咫鏡（WILD）を右端に置いて連続する5数字を完成させよう。',result:'八咫鏡が不足数字の代用になり長蛇（＋5点）！ 神器は数字・勢力の代用を自動で行いますが、人物の関係値ボーナスには代用できません。',expect:{line:2,who:0,normal:5}},
+ {title:'同じ勢力で覇業（フラッシュ）',board:{10:10,11:12,12:15,13:18},card:19,cell:14,goal:'平時子（赤・10）を右端に置き、平氏の赤いパネル5枚で横列を完成させよう。',result:'同じ勢力5枚で覇業（＋3点）！ 数字役や関係値ボーナスも同時に成立すれば、それぞれ加点されます。',expect:{line:2,who:0,role:7}},
+ {title:'三種の神器をそろえよう',board:{10:30,11:31,12:0,13:14},card:32,cell:14,goal:'草薙剣と八咫鏡があります。八尺瓊勾玉（WILD）を右端に置いて三種の神器をそろえよう。',result:'三種の神器3点がそろい、神器固有ボーナス＋3点！ 通常役の点数も重ねて得られます。',expect:{line:2,who:0,bonus:21}},
+ {title:'人物情報を見てみよう',board:{12:0},detail:12,goal:'中央の源頼朝を約0.4秒長押しして、人物の歴史メモや関係値ボーナスを見よう。',result:'人物情報の確認も完了！ 実戦でも長押しで確認できます。25マスが全部埋まった時点で、得点が高い方が勝利です。同点は引き分け。'}
+];
+let tutorial=null;
+function tutorialSetup(n){
+ const lesson=TUTORIAL_LESSONS[n],board=Array(25).fill(null);
+ for(const [cell,id] of Object.entries(lesson.board))board[+cell]=DECK[id];
+ const used=new Set(board.filter(Boolean).map(c=>c.id)),pool=DECK.filter(c=>!used.has(c.id)&&c.id!==lesson.card);
+ // Put target first but vary its position, keeping the full 33 unique cards.
+ const own=pool.splice(0,lesson.card===undefined?8:7);
+ if(lesson.card!==undefined)own.splice(n%8,0,DECK[lesson.card]);
+ const rival=pool.splice(0,8);
+ const played=used.size-1;
+ return {board,hands:[own,rival],pile:pool,first:played%2,horizontal:0,turn:0,placed:[Math.floor(played/2),Math.ceil(played/2)],scores:[0,0],completed:Array(10).fill(null),history:[],done:false};
+}
+function tutorialStart(n=0){
+ onlineStop();clearTimeout(timer);timer=null;cancelPress(false,false);task++;boardReset();mode='tutorial';state=tutorialSetup(n);selected=-1;hidden=false;flash=[];
+ tutorial={n,passed:false,feedback:'',awaitDetail:false};
+ $('onlineStrip').hidden=true;
+ for(const id of ['start','pass','result','tutorialComplete','guideDialog'])if($(id).open)$(id).close();
+ message='';render();soundCue('turn');
+}
+function tutorialPaint(){
+ const lesson=TUTORIAL_LESSONS[tutorial.n];
+ $('tutorialProgress').textContent=(tutorial.n+1)+' / '+TUTORIAL_LESSONS.length+'　'+lesson.title;
+ $('tutorialText').textContent=tutorial.passed?lesson.result+(tutorial.feedback?' '+tutorial.feedback:''):tutorial.feedback||lesson.goal;
+ $('tutorialNext').hidden=!tutorial.passed;
+ $('tutorialNext').textContent=tutorial.n===TUTORIAL_LESSONS.length-1?'修了する':'次へ';
+ $('tutorialDetailBtn').hidden=lesson.detail===undefined||tutorial.passed;
+}
+function tutorialPlace(h,i){
+ if(tutorial.passed)return;
+ const lesson=TUTORIAL_LESSONS[tutorial.n];
+ if(lesson.cell!==i||state.hands[0][h]?.id!==lesson.card){
+  tutorial.feedback='今回は指定されたパネルと光るマスで練習します。'+lesson.goal;
+  tutorialPaint();return;
+ }
+ const move=play(state,h,i);if(!move)return;
+ selected=-1;flash=move.events.filter(e=>e.points).flatMap(e=>e.keys);
+ soundMove(move.events);
+ if(lesson.reply!==undefined){const reply=play(state,0,lesson.reply);if(reply)soundMove(reply.events)}
+ tutorial.passed=true;
+ tutorial.feedback=move.events.filter(e=>e.points).map(e=>'今回：'+label(e.who)+' ＋'+e.points+'点。').join(' ');
+ render();
+ const token=task;setTimeout(()=>{if(token===task){flash=[];document.querySelectorAll('.glow').forEach(x=>x.classList.remove('glow'))}},700);
+}
+function tutorialDetailOpened(c,cell){
+ if(mode==='tutorial'&&!tutorial.passed&&TUTORIAL_LESSONS[tutorial.n].detail===cell) tutorial.awaitDetail=true;
+}
+function tutorialDetailClosed(){
+ if(mode==='tutorial'&&tutorial?.awaitDetail){tutorial.awaitDetail=false;tutorial.passed=true;tutorial.feedback='';render()}
+}
+function tutorialExit(){
+ clearTimeout(timer);timer=null;cancelPress(false,false);if($('tutorialComplete').open)$('tutorialComplete').close();
+ tutorial=null;$('tutorialPanel').hidden=true;document.body.classList.remove('tutorialGame');onlineTop();
+}
+$('tutorialStart').onclick=()=>tutorialStart();
+$('tutorialNext').onclick=()=>{
+ if(!tutorial?.passed)return;
+ if(tutorial.n+1<TUTORIAL_LESSONS.length)tutorialStart(tutorial.n+1);
+ else {$('tutorialComplete').showModal();try{localStorage.setItem('genpei08-tutorial-complete','1')}catch{}soundCue('win')}
+};
+$('tutorialExit').onclick=()=>{if(confirm('チュートリアルを終了してタイトルへ戻りますか？'))tutorialExit()};
+$('tutorialDetailBtn').onclick=()=>{if(mode==='tutorial'&&!tutorial.passed){const i=TUTORIAL_LESSONS[tutorial.n].detail;openDetail(state.board[i],i)}};
+$('tutorialAgain').onclick=()=>tutorialStart(0);
+$('tutorialCPU').onclick=()=>{tutorialExit();start('cpu')};
+$('tutorialTitle').onclick=tutorialExit;
+$('tutorialComplete').addEventListener('cancel',e=>{e.preventDefault();tutorialExit()});
+
 if(readLocal('genpei05-resume')){onlineOpen('private').catch(()=>{})}
 
 </script></body></html>
