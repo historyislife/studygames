@@ -1,4 +1,4 @@
-<!doctype html><html lang="ja"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no"><title>入蜀すごろく（仮） v0.9.5</title><style>
+<!doctype html><html lang="ja"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no"><title>蜀陥落ゲーム v0.9.6</title><style>
 *{box-sizing:border-box}body{margin:0;background:#252c26;color:#f6edda;font:15px system-ui,sans-serif}#app{height:100dvh;display:flex;flex-direction:column}header,footer{padding:8px 12px;background:#30392e}header{display:flex;justify-content:space-between;align-items:center}button,select{font:inherit;border:0;border-radius:7px;padding:10px;background:#e1c58a;color:#282b22;font-weight:bold;cursor:pointer}button:disabled{opacity:.35;cursor:default}#players{display:flex;gap:5px;overflow-x:auto;padding:5px;background:#202820}.player{flex:1;min-width:85px;border:2px solid transparent;border-radius:6px;padding:5px;font-size:12px}.active{border-color:#e1c58a;background:#454c38}#map{flex:1;min-height:0;position:relative;overflow:hidden;background:#e8ddbe;touch-action:none}svg{width:100%;height:100%;display:block;touch-action:none}#tools{position:absolute;right:8px;bottom:8px;display:grid;gap:5px}#tools button{padding:8px 12px}#message{min-height:38px;font-weight:bold}#actions{display:flex;gap:6px;flex-wrap:wrap}#actions button{flex:1;min-width:90px}#dice{display:inline-block;font-size:34px;line-height:1;vertical-align:middle;color:#fff} .rolling{animation:roll .17s infinite alternate}@keyframes roll{from{transform:rotate(-25deg) translateY(-5px)}to{transform:rotate(35deg) translateY(3px)}}#log{font-size:11px;color:#d4d2bd;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;margin-top:5px}dialog{border:1px solid #a78c55;border-radius:12px;background:#30392e;color:#fff;width:min(92vw,440px);padding:22px}dialog::backdrop{background:#111b}h1{font-size:24px}small{color:#d4d2bd} .route{cursor:pointer}.route:hover{stroke:#fff}.citytext{font-size:22px;font-weight:bold;fill:#352e22;text-anchor:middle;pointer-events:none}.status{font-size:13px;fill:#554c39;text-anchor:middle;pointer-events:none}
 .arrow{cursor:pointer;filter:drop-shadow(0 2px 2px #0008)}.arrow path{stroke:#fff;stroke-width:2;stroke-linejoin:round}.arrow:hover path{fill:#ffdb65}#condition h2{margin:0 0 12px}#conditionRule{font-size:26px;font-weight:bold;color:#ffe09a;text-align:center;padding:18px 4px}#conditionResult{font-size:20px;text-align:center;min-height:30px}#conditionDice{font-size:42px;text-align:center}#condition button{width:100%}
 body{overflow:hidden}#map{background:#4b5139}#players{overflow-x:auto;min-height:48px}.player{min-width:76px;line-height:1.4}#tools button{background:#f0deb1;box-shadow:0 1px 4px #0006}#tools{z-index:1}#condition{padding:12px 16px;max-height:96dvh;overflow:auto;text-align:center;box-shadow:0 15px 45px #0008}#condition h2{font-size:17px;margin:0 0 8px}#conditionCard{width:min(65vw,210px,28dvh);aspect-ratio:3/4;margin:0 auto;perspective:800px;position:relative;z-index:2}#cardInner{width:100%;height:100%;position:relative;transform-style:preserve-3d;transform:rotateY(180deg)}.cardFace{position:absolute;inset:0;border-radius:8px;border:3px solid #b69250;backface-visibility:hidden;display:flex;flex-direction:column;align-items:center;justify-content:center;box-shadow:inset 0 0 0 4px #e8cc88,0 5px 20px #0005;padding:10px;gap:8px}.cardBack{background:#30483c;color:#e6ce8d;font:bold 46px serif}.cardFront{transform:rotateY(180deg);background:linear-gradient(135deg,#fff5df,#dcc18b);color:#3f3321}#conditionHero{font: bold clamp(20px,5.5vw,33px) "Noto Serif CJK JP",serif}#conditionCount{font-size:12px;border-top:1px solid #ae8b59;padding-top:5px;width:100%}#conditionRule{font-size:clamp(15px,4.4vw,23px);color:#3f3321;padding:0;line-height:1.3;overflow-wrap:anywhere}#conditionInfo{font-size:12px;margin:8px 0}#conditionResult{font-size:16px;min-height:19px;margin:4px 0}#conditionDice{font-size:33px;line-height:1.1;min-height:30px}.mini-card{cursor:pointer}.mini-card.hidden{pointer-events:none}.mini-card.face-down{cursor:default}#condition.animating{background:transparent;border-color:transparent;box-shadow:none;overflow:visible}#condition.animating>:not(#conditionCard){visibility:hidden}#condition.animating::backdrop{background:#1117}#condition button{min-height:40px}button:focus-visible{outline:2px solid white;outline-offset:2px}
@@ -95,7 +95,7 @@ html.nyReplaying #conditionResult.result-win strong,#conditionResult.result-quie
 #diceOutcome{top:calc(50% + 50px);white-space:nowrap;font-size:clamp(21px,5vw,32px)}
 #diceStage:not(.rolled) #diceOutcome{visibility:hidden}
 @media(max-height:480px){#diceContext{bottom:calc(50% + 48px);padding:4px 8px}#dicePortrait{width:32px;height:39px}#dicePlayer,#diceRule,#diceProgress{font-size:11px}#dicePurpose{font-size:15px}#diceControls{top:calc(50% + 49px);gap:2px}#diceRollButton{min-height:44px;font-size:16px}#diceOutcome{top:calc(50% + 42px);padding:3px 9px;font-size:20px}#diceStage.rolled #diceControls{top:calc(50% + 92px)}#nyDiceTimer,#diceWait{padding:1px 5px;font-size:12px}}
-</style><div id="nySync" hidden>通信対戦を復元しています…</div><div id="app"><header><b>入蜀すごろく（仮） <small>v0.9.5</small></b><div class="header-buttons"><button onclick="openAudio()" aria-label="音声設定">音量</button><button id="topButton" onclick="requestReset()">トップに戻る</button></div></header><div id="nyStatus" hidden></div><div id="nyTimer" hidden></div><div id="players"></div><div id="map"><svg id="svg" viewBox="232 -48 1100 770"><defs id="boardDefs"></defs><g id="boardBase"></g><g id="world"></g></svg><section id="endPanel" hidden aria-live="polite"></section><div id="tools"><button onclick="zoom(1.3)">＋</button><button onclick="zoom(1/1.3)">−</button><button onclick="fit()">全体</button><button onclick="focusPawn()">自駒</button></div></div><footer><div id="message"></div><div id="actions"></div><div id="nyRematch" hidden><div id="nyRematchText"></div><label id="nyRematchCpuLabel">次のCPU人数 <select id="nyRematchCpu" onchange="nyRematchConfig(this.value)"><option value="0">0人</option><option value="1">1人</option><option value="2">2人</option></select></label><div><button id="nyYes" onclick="nyVote('yes')">再戦する</button><button id="nyNo" onclick="nyVote('no')">辞退する</button></div></div><div><span id="dice">⚀</span> <span id="rolltext"></span></div><div id="log"></div></footer></div><dialog id="resetConfirm"><h2>トップに戻る</h2><p id="resetConfirmText">現在の対戦を終了しますか？</p><button onclick="resetGame()">トップに戻る</button> <button onclick="$('resetConfirm').close()">キャンセル</button></dialog><dialog id="start"><h1>入蜀すごろく（仮）</h1><p>劉備の入蜀　端末共有・CPU対戦</p><p>成都陥落時に金銭が最多の生存者が勝利。</p><label>総人数 <select id="count" onchange="cpuOptions()"><option>2</option><option>3</option><option>4</option></select></label> <label>CPU人数 <select id="cpuCount"></select></label><p class="start-buttons"><button onclick="begin()">ニューゲーム</button><button onclick="nyOpen()">オンライン対戦</button><button onclick="openAudio()">音声設定</button></p><small>盤面はドラッグ・ピンチで操作できます。公開済みの攻略カードはタップで確認できます。
+</style><div id="nySync" hidden>通信対戦を復元しています…</div><div id="app"><header><b>蜀陥落ゲーム <small>v0.9.6</small></b><div class="header-buttons"><button onclick="openAudio()" aria-label="音声設定">音量</button><button id="topButton" onclick="requestReset()">トップに戻る</button></div></header><div id="nyStatus" hidden></div><div id="nyTimer" hidden></div><div id="players"></div><div id="map"><svg id="svg" viewBox="232 -48 1100 770"><defs id="boardDefs"></defs><g id="boardBase"></g><g id="world"></g></svg><section id="endPanel" hidden aria-live="polite"></section><div id="tools"><button onclick="zoom(1.3)">＋</button><button onclick="zoom(1/1.3)">−</button><button onclick="fit()">全体</button><button onclick="focusPawn()">自駒</button></div></div><footer><div id="message"></div><div id="actions"></div><div id="nyRematch" hidden><div id="nyRematchText"></div><label id="nyRematchCpuLabel">次のCPU人数 <select id="nyRematchCpu" onchange="nyRematchConfig(this.value)"><option value="0">0人</option><option value="1">1人</option><option value="2">2人</option></select></label><div><button id="nyYes" onclick="nyVote('yes')">再戦する</button><button id="nyNo" onclick="nyVote('no')">辞退する</button></div></div><div><span id="dice">⚀</span> <span id="rolltext"></span></div><div id="log"></div></footer></div><dialog id="resetConfirm"><h2>トップに戻る</h2><p id="resetConfirmText">現在の対戦を終了しますか？</p><button onclick="resetGame()">トップに戻る</button> <button onclick="$('resetConfirm').close()">キャンセル</button></dialog><dialog id="start"><h1>蜀陥落ゲーム</h1><p>劉備の入蜀　端末共有・CPU対戦</p><p>成都陥落時に金銭が最多の生存者が勝利。成都到達後は、攻略済み都市に留まって士気を1回復できる（上限10）。</p><label>総人数 <select id="count" onchange="cpuOptions()"><option>2</option><option>3</option><option>4</option></select></label> <label>CPU人数 <select id="cpuCount"></select></label><p class="start-buttons"><button onclick="begin()">ニューゲーム</button><button onclick="nyOpen()">オンライン対戦</button><button onclick="openAudio()">音声設定</button></p><small>盤面はドラッグ・ピンチで操作できます。公開済みの攻略カードはタップで確認できます。
 通常カードの武将と条件の対応は暫定です（通常7枚をランダム配置）。</small></dialog><dialog id="condition"><h2 id="conditionTitle"></h2><div id="conditionCard"><div id="cardInner"><div class="cardFace cardBack"><img id="cardBackImage" alt="蜀・共通カード裏面" draggable="false"></div><div class="cardFace cardFront"><img id="conditionPortrait" alt="" draggable="false"><div class="cardCaption"><div id="conditionHero"></div><div id="conditionCount"></div><div id="conditionRule"></div></div></div></div></div><p id="conditionInfo"></p><div id="conditionDice"></div><p id="conditionResult"></p><button id="conditionButton"></button><div id="nyCardTimer" hidden></div><button id="nyExitCard" hidden onclick="nyAbort()">通信対戦を退出</button></dialog><dialog id="diceStage" aria-label="ダイス操作"><div id="diceTrack"><div id="diceShadow"></div><div id="diceThrow"><div id="diceView"><div id="diceCube"></div></div></div><div id="diceOutcome" aria-live="polite"></div></div><section id="diceContext"><div id="diceIdentity"><img id="dicePortrait" alt="" hidden><div><div id="dicePlayer"></div><strong id="dicePurpose"></strong><div id="diceRule"></div></div></div><div id="diceProgress" aria-live="polite"></div></section><div id="diceControls"><div id="nyDiceTimer" hidden></div><button id="diceRollButton" type="button" hidden>ダイスを振る</button><div id="diceWait" hidden></div><button id="nyExitDice" hidden onclick="nyAbort()">通信対戦を退出</button></div></dialog><dialog id="audioSettings"><h2>音声設定</h2>
 <div class="audio-row"><label for="bgmVolume">BGM</label><output id="bgmPercent"></output><input id="bgmVolume" type="range" min="0" max="100" step="1" oninput="changeAudio('bgm',this.value/100)"><label class="mute"><input id="bgmMute" type="checkbox" onchange="changeAudio('bgmMuted',this.checked)"> ミュート</label></div>
 <div class="audio-row"><label for="seVolume">効果音</label><output id="sePercent"></output><input id="seVolume" type="range" min="0" max="100" step="1" oninput="changeAudio('se',this.value/100)" onchange="playSE('click')"><label class="mute"><input id="seMute" type="checkbox" onchange="changeAudio('seMuted',this.checked)"> ミュート</label></div>
@@ -189,7 +189,7 @@ function initSound(){
 function prepareDeck(){
  return shuffle(cards.map((c,i)=>Object.assign([...c],{hero:cardNames[i]})));
 }
-let deck=[],players=[],turn=0,phase='start',remaining=0,prev=null,choices=[],busy=false,ended=false,log=[];const p=()=>players[turn],shuffle=a=>{for(let i=a.length-1;i>0;i--){let j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};function cpuOptions(){let c=$("cpuCount"),old=+c.value;c.replaceChildren();for(let i=0;i<+$("count").value;i++)c.add(new Option(i+"人",i));c.value=Math.min(old||0,+$("count").value-1)}function begin(){if(phase!=='start')return;unlockAudio();setBgm('normal');deck=prepareDeck();players=shuffle(Array.from({length:+$('count').value},(_,i)=>({name:i>=+$("count").value-+$("cpuCount").value?"CPU"+(i-(+$("count").value-+$("cpuCount").value)+1):"P"+(i+1),cpu:i>=+$("count").value-+$("cpuCount").value,color:colors[i],pos:'start',facing:directionAngle(nodes.start,nodes[nodes.start.links[0]]),morale:5,money:0,hero:'',out:false,attempted:{},approach:['start'],retreat:null})));for(const v of players)if(v.cpu){v.cpuType=CPU_TYPES[Math.floor(Math.random()*CPU_TYPES.length)];v.cpuPath=[];v.cpuVisits={start:1}}$('start').close();turnStart()}
+let deck=[],players=[],turn=0,phase='start',remaining=0,prev=null,choices=[],busy=false,ended=false,log=[];const p=()=>players[turn],shuffle=a=>{for(let i=a.length-1;i>0;i--){let j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};function cpuOptions(){let c=$("cpuCount"),old=+c.value;c.replaceChildren();for(let i=0;i<+$("count").value;i++)c.add(new Option(i+"人",i));c.value=Math.min(old||0,+$("count").value-1)}function begin(){if(phase!=='start')return;unlockAudio();setBgm('normal');deck=prepareDeck();players=shuffle(Array.from({length:+$('count').value},(_,i)=>({name:i>=+$("count").value-+$("cpuCount").value?"CPU"+(i-(+$("count").value-+$("cpuCount").value)+1):"P"+(i+1),cpu:i>=+$("count").value-+$("cpuCount").value,color:colors[i],pos:'start',facing:directionAngle(nodes.start,nodes[nodes.start.links[0]]),morale:5,money:0,hero:'',out:false,attempted:{},approach:['start'],retreat:null,reachedChengdu:false})));for(const v of players)if(v.cpu){v.cpuType=CPU_TYPES[Math.floor(Math.random()*CPU_TYPES.length)];v.cpuPath=[];v.cpuVisits={start:1}}$('start').close();turnStart()}
 let session=0,attackDice=[];
 function requestReset(){if(nyPlaying())$('resetConfirmText').textContent=ended?'対戦を終了してトップへ戻りますか？':'退出後60秒でCPUに交代します。トップへ戻りますか？';if(phase==='start'||busy||$('condition').open||$('diceStage').open)return;if(!$('resetConfirm').open)$('resetConfirm').showModal()}
 function resetGame(){
@@ -263,7 +263,7 @@ let nyF=null,nyDb=null,nyAuth=null,nyInit=null,ny=null,nyLobbyBusy=false;
 const nySlots=r=>[0,1,2,3].map(i=>r?.seats?.['s'+i]||null);
 const nyKey=n=>'e'+String(n).padStart(7,'0');
 const nyRef=path=>nyF.ref(nyDb,path);
-const nyRoomPath=code=>NY_ROOT+'/v95_'+code;
+const nyRoomPath=code=>NY_ROOT+'/v96_'+code;
 const nyRand=n=>{let a=new Uint32Array(1),limit=4294967296-4294967296%n;do{crypto.getRandomValues(a)}while(a[0]>=limit);return a[0]%n};
 const nyShuffle=a=>{for(let i=a.length-1;i>0;i--){let j=nyRand(i+1);[a[i],a[j]]=[a[j],a[i]]}return a};
 function nyMessage(text){$('nyMessage').textContent=text}
@@ -271,7 +271,7 @@ function nyStatus(text){$('nyStatus').textContent=text}
 function nySetLobbyBusy(v){nyLobbyBusy=v;for(const id of ['nyCreate','nyJoin','nyLeave','nyStart','nyBack'])$(id).disabled=v}
 function nyCpuOptions(){let c=$('nyCpuCount'),old=Number(c.value),n=Number($('nyCount').value);c.replaceChildren();for(let i=0;i<=n-2;i++)c.add(new Option(i+'人',i));c.value=Math.min(old,n-2)}
 function nyOpen(){if(phase!=='start'||ny)return;unlockAudio();$('start').close();$('nyLobby').showModal();nyMessage('6桁の番号で集合してください。');nyCpuOptions();nyLobbyView(null)}
-function nyBack(){if(nyLobbyBusy)return;if(ny){nyLeaveLobby();return}try{sessionStorage.removeItem('nyushokuResumeV95')}catch{}$('nyLobby').close();$('start').showModal()}
+function nyBack(){if(nyLobbyBusy)return;if(ny){nyLeaveLobby();return}try{sessionStorage.removeItem('nyushokuResumeV96')}catch{}$('nyLobby').close();$('start').showModal()}
 async function nyConnect(){
  if(nyF&&nyAuth?.currentUser)return nyAuth.currentUser.uid;
  if(!nyInit)nyInit=(async()=>{
@@ -315,8 +315,8 @@ async function nyJoinRoom(){
  nySetLobbyBusy(true);nyMessage('接続中…');
  try{
   const uid=await nyConnect(),base=nyRoomPath(code),ref=nyRef(base);
-  let r=(await nyF.get(ref)).val();if(!r||r.version!==9||nyExpired(r)){if(nyResumeExpected)try{sessionStorage.removeItem('nyushokuResumeV95')}catch{}throw Error('ルームが見つかりません。')}
-  if(nyResumeExpected&&(r.instance!==nyResumeExpected||!nySlots(r).includes(uid))){try{sessionStorage.removeItem('nyushokuResumeV95')}catch{}throw Error('前回の対戦は終了しています。')}
+  let r=(await nyF.get(ref)).val();if(!r||r.version!==9||nyExpired(r)){if(nyResumeExpected)try{sessionStorage.removeItem('nyushokuResumeV96')}catch{}throw Error('ルームが見つかりません。')}
+  if(nyResumeExpected&&(r.instance!==nyResumeExpected||!nySlots(r).includes(uid))){try{sessionStorage.removeItem('nyushokuResumeV96')}catch{}throw Error('前回の対戦は終了しています。')}
   if(nySlots(r).includes(uid)){nyAttach(code,uid,r);return}
   if(r.game)throw Error('対戦は開始済みです。');
   for(let i=0;i<r.humans;i++){
@@ -334,7 +334,7 @@ let nyResumeExpected=null;
 function nyAttach(code,uid,r){
  if(!r||!nySlots(r).includes(uid)||nyExpired(r))throw Error('入室情報を確認できません。');
  const x={code,uid,round:0,replaying:false,host:r.host===uid,limit:r.limit,room:r,instance:r.instance,base:nyRoomPath(code),started:false,seq:0,ready:null,pending:false,committing:false,dice:[],broken:false,connected:false,token:String(nyNow())+'-'+nyRand(1000000000),lastBeat:0};
- ny=x;nyLobbyView(r);try{sessionStorage.setItem("nyushokuResumeV95",JSON.stringify({code,instance:r.instance}))}catch{}
+ ny=x;nyLobbyView(r);try{sessionStorage.setItem("nyushokuResumeV96",JSON.stringify({code,instance:r.instance}))}catch{}
  x.off=nyF.onValue(nyRef(x.base),snap=>{if(ny!==x)return;const val=snap.val();if(!val||val.instance!==x.instance||!nySlots(val).includes(x.uid)){nyFault('ルームが終了したか、再戦対象外です。');return}if(x.seenOwnToken&&val.presence?.[uid]?.token!==x.token){nyFault('別のタブ・端末で接続されました。');return}x.room=val;if(val.presence?.[uid]?.token===x.token)x.seenOwnToken=true;x.host=(val.game?.host||val.host)===uid;if(!x.started&&val.game)nyBeginGame(val.game);else if(!x.started)nyLobbyView(val);if(x.started){if(val.game?.round===x.round){nyApplyCpu();nyRefresh()}nyPump()}},e=>{if(ny===x)nyFault('通信エラー：'+e.message)});
  x.offConn=nyF.onValue(nyRef('.info/connected'),snap=>{if(ny!==x)return;const was=x.connected;x.connected=snap.val()===true;x.presenceReady=false;if(x.started&&!was&&x.connected&&x.seq<x.room.game?.seq)nyReplay(true);if(x.connected){x.presenceBusy=true;nyPresence(x).finally(()=>x.presenceBusy=false)}if(x.started){if(!x.connected)x.catchup=true;nyRefresh();nyPump()}});
  x.tick=setInterval(()=>nyTick(x),250);
@@ -408,7 +408,7 @@ function nyBeginGame(g){
  if(order.length!==x.limit||new Set(order).size!==x.limit||order.some(u=>!slots.includes(u))||ids.length!==7||new Set(ids).size!==7||ids.some(i=>!Number.isInteger(i)||!cards[i])){nyFault('開始データが不正です。');return}
  x.started=true;x.seq=0;x.ready=null;x.pending=false;
  deck=ids.map(i=>Object.assign([...cards[i]],{hero:cardNames[i]}));
- players=order.map(uid=>{let i=slots.indexOf(uid);return {uid,name:'P'+(i+1),cpu:false,cpuVisits:{start:1},color:colors[i],pos:'start',facing:directionAngle(nodes.start,nodes[nodes.start.links[0]]),morale:5,money:0,hero:'',out:false,attempted:{},approach:['start'],retreat:null}});
+ players=order.map(uid=>{let i=slots.indexOf(uid);return {uid,name:'P'+(i+1),cpu:false,cpuVisits:{start:1},color:colors[i],pos:'start',facing:directionAngle(nodes.start,nodes[nodes.start.links[0]]),morale:5,money:0,hero:'',out:false,attempted:{},approach:['start'],retreat:null,reachedChengdu:false}});
  if($('nyLobby').open)$('nyLobby').close();if($('start').open)$('start').close();
  $('nyStatus').hidden=false;nyApplyCpu();setBgm('normal');turnStart();
 }
@@ -454,6 +454,8 @@ function nyLegal(kind,arg){
  if(kind==='choose')return phase==='move'&&directionChoice()&&choices.includes(arg)&&moveChoices(p(),prev).includes(arg);
  if(kind==='attack')return phase==='arrived'&&modalMode==='attack'&&arg==='-'&&canAttack(nodes[modalNode],p());
  if(kind==='confirm')return arg==='-'&&(modalMode==='ineligible'||(phase==='attack'&&!busy));
+ if(kind==='recover')return arg==='-'&&(phase==='declare'||phase==='recover')&&canRecover(p(),nodes[p().pos]);
+ if(kind==='continue')return arg==='-'&&phase==='recover';
  return false;
 }
 function nyEventValid(e){
@@ -474,6 +476,7 @@ function nyAttackDeclare(){
 }
 function nyAuto(){
  let k=ny.ready[0],arg='-';
+ if(ny.ready.includes('recover'))return {kind:cpuShouldRecover(p())?'recover':ny.ready.includes('continue')?'continue':'move',arg};
  if(k==='move'&&ny.ready.includes('retry')&&cpuShouldAttack(nodes[p().pos],p()))k='retry';
  if(k==='choose')arg=cpuDirection();
  return {kind:k,arg};
@@ -509,6 +512,8 @@ function nyPump(){
    else if(e.kind==='attack')task=nyAttackDeclare();
    else if(e.kind==='attackRoll')task=attack(nodes[modalNode]);
    else if(e.kind==='confirm'){const won=nodes.goal.done;task=closeCard(won?()=>end(false):finish)}
+   else if(e.kind==='recover')task=recoverMorale();
+   else if(e.kind==='continue')task=continueMove();
    Promise.resolve(task).catch(()=>{if(ny===x)nyFault('同期処理に失敗しました。')});
   }catch(err){nyFault('同期処理に失敗しました。')}
   return;
@@ -565,7 +570,7 @@ function nyReplayDone(){
  const x=ny;if(x?.replaying&&x.round===x.room.game?.round&&x.seq===x.room.game.seq&&(ended||x.ready)&&!busy&&!modalClosing){x.catchup=false;nyReplay(false)}
 }
 function nyAutoResume(){
- try{let r=JSON.parse(sessionStorage.getItem('nyushokuResumeV95')||'null');if(r&&/^[0-9]{6}$/.test(r.code)&&r.instance){nyResumeExpected=r.instance;$('start').close();$('nyLobby').showModal();nyCpuOptions();nyLobbyView(null);$('nyCodeInput').value=r.code;nyJoinRoom()}}catch{}
+ try{let r=JSON.parse(sessionStorage.getItem('nyushokuResumeV96')||'null');if(r&&/^[0-9]{6}$/.test(r.code)&&r.instance){nyResumeExpected=r.instance;$('start').close();$('nyLobby').showModal();nyCpuOptions();nyLobbyView(null);$('nyCodeInput').value=r.code;nyJoinRoom()}}catch{}
 }
 const NY_REMATCH=30000;
 function nyNewInitial(seats,limit){
@@ -614,7 +619,7 @@ function nyRematchTick(x){
 }
 
 function nyDie(){if(!nyPlaying())return 1+Math.floor(Math.random()*6);const v=ny.dice.shift();if(!Number.isInteger(v)||v<1||v>6){nyFault('ダイス同期エラー');throw Error('dice sync')}return v}
-function nyDetach(){const x=ny;if(x){clearInterval(x.tick);x.off?.();x.offConn?.();if(x.connected)nyF.runTransaction(nyPresenceRef(x),old=>old?.token===x.token?{...old,online:false,seen:nyStamp()}:undefined,{applyLocally:false}).then(()=>x.disconnect?.cancel()).catch(()=>{})}nyReplay(false);try{sessionStorage.removeItem("nyushokuResumeV95")}catch{}ny=null;$("nyRematch").hidden=true;$('nyStatus').hidden=true;$('nyTimer').hidden=true;$('nyCardTimer').hidden=true}
+function nyDetach(){const x=ny;if(x){clearInterval(x.tick);x.off?.();x.offConn?.();if(x.connected)nyF.runTransaction(nyPresenceRef(x),old=>old?.token===x.token?{...old,online:false,seen:nyStamp()}:undefined,{applyLocally:false}).then(()=>x.disconnect?.cancel()).catch(()=>{})}nyReplay(false);try{sessionStorage.removeItem("nyushokuResumeV96")}catch{}ny=null;$("nyRematch").hidden=true;$('nyStatus').hidden=true;$('nyTimer').hidden=true;$('nyCardTimer').hidden=true}
 async function nyLeaveLobby(){
  const x=ny;if(!x||nyLobbyBusy)return;nySetLobbyBusy(true);
  try{
@@ -634,6 +639,9 @@ function canAttack(n,v){return !!n&&!v.out&&!n.done&&n.kind!=='road'&&n.kind!=='
 // An uncleared outpost stops movement on arrival. Only a failed attack (or
 // ineligible special) opens a restricted retreat, never unrestricted passage.
 const isOutpost=n=>n.kind==='city'||n.kind==='goal'||isSpecial(n);
+const MORALE_MAX=10;
+const canRecover=(v,n)=>!!v?.reachedChengdu&&v.morale<MORALE_MAX&&!!n?.done&&n.kind==='city';
+const cpuShouldRecover=v=>canRecover(v,nodes[v.pos])&&v.morale<5;
 function retreatActive(v){let r=v.retreat;return r&&!nodes[r.origin].done&&!nodes[v.pos].done?r:null}
 function mustAttack(n,v){return !n.done&&isOutpost(n)&&canAttack(n,v)&&retreatActive(v)?.origin!==n.id}
 function mayMove(v){return !v.out&&!mustAttack(nodes[v.pos],v)}
@@ -654,6 +662,11 @@ function clearRoute(id,blocked,anchor){
 function moveChoices(v,previous){
  const n=nodes[v.pos],r=retreatActive(v),links=n.links.filter(x=>x!==previous);
  if(!r)return isOutpost(n)&&!n.done?[]:links;
+ if(r.origin==='goal')return links.filter(x=>x!=='goal');
+ // A failed special outpost (Jiameng Pass / Nanman) must be left by the
+ // exact approach road. Never allow the opposite gate as a pass-through,
+ // even when another captured city lies beyond it.
+ if(isSpecial(nodes[r.origin])&&r.back.length)return links.filter(x=>x===r.back[0]);
  // The original road is legal; an alternative must reach a captured site
  // before encountering ANY other uncleared outpost, including at forks.
  // Do not use a loop towards the same secured base as a justification for
@@ -675,6 +688,22 @@ function rememberStep(v,from,to){
  }else v.retreat=null;
  if(to.done)v.approach=[to.id];
 }
+function recoverChoice(){
+ phase='recover';choices=[];render();
+ say(p().name+'：'+nodes[p().pos].name+'に留まって士気を回復しますか？');
+ buttons([['都市に留まって士気回復（+1）',()=>nyAction('recover','-',recoverMorale)],[remaining>0?'移動を続ける':'移動を終える',()=>nyAction('continue','-',continueMove)]]);
+ nyReady(['recover','continue']);
+ if(p().cpu)later(()=>cpuShouldRecover(p())?recoverMorale():continueMove(),650);
+}
+function recoverMorale(){
+ let v=p(),n=nodes[v.pos];if(!canRecover(v,n)||!['declare','recover'].includes(phase))return;
+ v.morale=Math.min(MORALE_MAX,v.morale+1);remaining=0;choices=[];phase='end';
+ say(v.name+'：'+n.name+'に留まり、士気が'+v.morale+'に回復');render();finish();
+}
+function continueMove(){
+ if(phase!=='recover')return;
+ if(remaining>0){phase='move';step()}else finish();
+}
 function turnStart(){
  if(ended)return;phase='declare';choices=[];remaining=0;prev=null;let v=p(),n=nodes[v.pos];
  if(v.retreat&&!retreatActive(v))v.retreat=null;
@@ -683,9 +712,10 @@ function turnStart(){
  render();
  let a=[],k=[];
  if(mayMove(v)){a.push(['移動',()=>nyAction('move','-',nyMoveDeclare)]);k.push('move')}
+ if(canRecover(v,n)){a.push(['都市に留まって士気回復（+1）',()=>nyAction('recover','-',recoverMorale)]);k.push('recover')}
  if(canAttack(n,v)){a.push([mustAttack(n,v)?'攻略に挑戦':'攻略再挑戦',()=>nyAction('retry','-',()=>showCard(n))]);k.push('retry')}
- say(mustAttack(n,v)?v.name+'：'+n.name+'攻略に挑戦':retreatActive(v)?v.name+'：'+(canAttack(n,v)?'攻略再挑戦 または ':'')+'退避（来た道／攻略済みルート）':v.name+'：行動を選択');
- buttons(a);focusPawn();nyReady(k);if(v.cpu)later(()=>mustAttack(n,v)||cpuShouldAttack(n,v)?showCard(n):nyMoveDeclare(),650)
+ say(mustAttack(n,v)?v.name+'：'+n.name+'攻略に挑戦':retreatActive(v)?.origin==='goal'?v.name+'：成都から他都市へ移動できます':retreatActive(v)?v.name+'：'+(canAttack(n,v)?'攻略再挑戦 または ':'')+(isSpecial(nodes[retreatActive(v).origin])?'退避（来た道を戻る）':'退避（来た道／攻略済みルート）'):v.name+'：行動を選択');
+ buttons(a);focusPawn();nyReady(k);if(v.cpu)later(()=>cpuShouldRecover(v)?recoverMorale():mustAttack(n,v)||cpuShouldAttack(n,v)?showCard(n):nyMoveDeclare(),650)
 }
 function later(fn,ms){let t=turn,ph=phase,g=session;(ny?.replaying?queueMicrotask:setTimeout)(()=>{if(g===session&&!ended&&turn===t&&phase===ph){if($('resetConfirm').open){later(fn,100);return}fn()}},ms)}const sleep=ms=>ny?.replaying?Promise.resolve():new Promise(r=>setTimeout(r,ms));const dieFaces=[null,[5],[1,9],[1,5,9],[1,3,7,9],[1,3,5,7,9],[1,3,4,6,7,9]];
 const dieFaceTransform=[null,'translateZ(38px)','rotateX(90deg) translateZ(38px)','rotateY(90deg) translateZ(38px)','rotateY(-90deg) translateZ(38px)','rotateX(-90deg) translateZ(38px)','rotateY(180deg) translateZ(38px)'];
@@ -760,6 +790,8 @@ function cpuGoalAllowed(v){
 function cpuShouldAttack(n,v){return canAttack(n,v)&&(n.kind!=='goal'||cpuGoalAllowed(v))}
 function cpuTargets(v){
  const forts=cpuForts(v),goal=cpuGoalAllowed(v),type=v.cpuType||'shortest';
+ const capturedCities=Object.values(nodes).filter(n=>n.done&&n.kind==='city');
+ if(v.reachedChengdu&&v.morale<5&&capturedCities.length&&(v.morale<=2||!forts.length))return capturedCities.map(n=>n.id);
  const special=forts.find(n=>n.kind===type);
  // If victory/tie is already impossible, end instead of seeking pointless detours.
  if(goal&&v.money+2<cpuLeader(v))return ['goal'];
@@ -792,7 +824,7 @@ function cpuFindPath(v,targets,options,avoidGoal,avoidPlayers){
  return null;
 }
 function cpuDirection(){
- const v=p(),r=retreatActive(v);if(r){v.cpuPath=[];const legal=choices.filter(id=>moveChoices(v,prev).includes(id));if(legal.includes(r.back[0]))return r.back[0];const path=cpuFindPath(v,Object.values(nodes).filter(n=>n.done).map(n=>n.id),legal,true,false);return path?.[1]||legal[0]}const targets=cpuTargets(v),avoid=v.cpuType==='alone',allowGoal=targets.includes('goal');
+ const v=p(),r=retreatActive(v);if(r){v.cpuPath=[];const legal=choices.filter(id=>moveChoices(v,prev).includes(id));if(r.origin==='goal'){const captured=Object.values(nodes).filter(n=>n.done&&n.kind==='city').map(n=>n.id);const targets=v.morale<5&&captured.length?captured:[...cpuForts(v).map(n=>n.id),...captured];const path=cpuFindPath(v,targets,legal,true,false);return path?.[1]||legal[0]}if(legal.includes(r.back[0]))return r.back[0];const path=cpuFindPath(v,Object.values(nodes).filter(n=>n.done).map(n=>n.id),legal,true,false);return path?.[1]||legal[0]}const targets=cpuTargets(v),avoid=v.cpuType==='alone',allowGoal=targets.includes('goal');
  // Retain the chosen path while its destination remains valid. In particular, a
  // moving opponent cannot make an avoidance CPU reverse direction every turn.
  const old=v.cpuPath||[],i=old.indexOf(v.pos),tail=i>=0?old.slice(i):[];
@@ -839,7 +871,9 @@ async function take(id){if(busy||phase!=='move'||!choices.includes(id)||!moveCho
  rememberStep(v,from,n);prev=v.pos;v.pos=id;if(v.cpu||nyPlaying()){v.cpuVisits[id]=(v.cpuVisits[id]||0)+1}remaining--;busy=false;render();
  if(!ptr.size&&performance.now()-lastManualCamera>1600)ensureVisible(n);
  $('rolltext').textContent='残り '+remaining;
- if(!n.done&&n.kind!=='road'&&n.kind!=='start'){if(canAttack(n,v)){remaining=0;phase='arrived';say(`${n.name}に到達！`);showCard(n);return}if(n.kind==='goal'){remaining=0;startRetreat(v,n);say('士気不足：成都攻略不可');revealIneligible(n,'士気不足：成都攻略不可。来た道または攻略済みルートへ移動できます。');return}if(isSpecial(n)){remaining=0;startRetreat(v,n);let reason=v.hero?'武将所持済み：登用不可':'この武将への挑戦は1回限り';say(reason);revealIneligible(n,reason+'。来た道または攻略済みルートへ移動できます。');return}}step()
+ if(n.kind==='goal')v.reachedChengdu=true;
+ if(canRecover(v,n)){recoverChoice();return}
+ if(!n.done&&n.kind!=='road'&&n.kind!=='start'){if(canAttack(n,v)){remaining=0;phase='arrived';say(`${n.name}に到達！`);showCard(n);return}if(n.kind==='goal'){remaining=0;startRetreat(v,n);say('士気不足：成都攻略不可');revealIneligible(n,'士気不足：成都攻略不可。他都市へ移動できます。');return}if(isSpecial(n)){remaining=0;startRetreat(v,n);let reason=v.hero?'武将所持済み：登用不可':'この武将への挑戦は1回限り';say(reason);revealIneligible(n,reason+'。来た道を戻ってください。');return}}step()
 }
 function cardFor(n){if(n.kind==='goal')return [p().hero?'5・6を出す':'6を出す',1,a=>a[0]>=(p().hero?5:6)];if(n.kind==='ma')return ['2回連続で偶数',2,a=>a.every(v=>v%2===0)];if(n.kind==='meng')return ['2回連続で奇数',2,a=>a.every(v=>v%2===1)];if(!n.card)n.card=deck.pop();return n.card}
 
@@ -869,7 +903,7 @@ async function attack(n){
  $('rolltext').textContent=attackDice.join('・');$('conditionDice').textContent=attackDice.map(v=>'⚀⚁⚂⚃⚄⚅'[v-1]).join(' ');
  if(more){busy=false;prepareDiceStage();nyReady(['attackRoll']);if(!nyPlaying()&&p().cpu)later(()=>attack(n),450);return}
  const a=attackDice.slice();attackDice=[];phase='attack';if(isSpecial(n))(p().attempted||={})[n.id]=true;
- let v=p();if(c[2](a)){n.done=true;n.owner=v.color;captureFlash=ny?.replaying?null:n.id;v.retreat=null;v.approach=[n.id];if(n.kind==='goal'){v.money+=2;setBgm('none');playSE('victory');busy=false;render();cardResult('成都陥落！',()=>end(false),{win:true,detail:'成都攻略成功',reward:'金銭 ＋2'});return}v.morale+=2;v.money++;if(n.kind==='ma')v.hero='馬超';if(n.kind==='meng')v.hero='孟獲';playSE(['ma','meng'].includes(n.kind)?'special':'success');say(`${n.name} 攻略成功！ 士気＋2 金銭＋1`)}else{v.morale--;if(v.morale<=0)v.out=true;playSE(v.out?'eliminate':'fail');if(isOutpost(n))startRetreat(v,n);say(`${n.name} 攻略失敗：士気−1${v.out?'／失格':''}`)}busy=false;render();cardResult(c[2](a)?'攻略成功！':v.out?'軍勢脱落！':'攻略失敗',finish,c[2](a)?{win:true,detail:isSpecial(n)?heroName(n)+'が仲間になった！':n.name+'を攻略',reward:'士気 ＋2｜金銭 ＋1'}:{win:false,detail:v.out?v.name+'：士気が0になりました':isSpecial(n)?'今回でこの武将への挑戦は終了':n.kind==='goal'?'次の手番は士気5以上なら再挑戦、または退避':n.kind==='city'?'次の手番は再挑戦または退避':'攻略失敗',reward:'士気 −1'})}function cardResult(text,fn,outcome){let el=$('conditionResult');el.textContent=text;
+ let v=p();if(c[2](a)){n.done=true;n.owner=v.color;captureFlash=ny?.replaying?null:n.id;v.retreat=null;v.approach=[n.id];if(n.kind==='goal'){v.money+=2;setBgm('none');playSE('victory');busy=false;render();cardResult('成都陥落！',()=>end(false),{win:true,detail:'成都攻略成功',reward:'金銭 ＋2'});return}v.morale=Math.min(MORALE_MAX,v.morale+2);v.money++;if(n.kind==='ma')v.hero='馬超';if(n.kind==='meng')v.hero='孟獲';playSE(['ma','meng'].includes(n.kind)?'special':'success');say(`${n.name} 攻略成功！ 士気＋2 金銭＋1`)}else{v.morale--;if(v.morale<=0)v.out=true;playSE(v.out?'eliminate':'fail');if(isOutpost(n))startRetreat(v,n);say(`${n.name} 攻略失敗：士気−1${v.out?'／失格':''}`)}busy=false;render();cardResult(c[2](a)?'攻略成功！':v.out?'軍勢脱落！':'攻略失敗',finish,c[2](a)?{win:true,detail:isSpecial(n)?heroName(n)+'が仲間になった！':n.name+'を攻略',reward:'士気 ＋2｜金銭 ＋1'}:{win:false,detail:v.out?v.name+'：士気が0になりました':isSpecial(n)?'今回でこの武将への挑戦は終了。次の手番は来た道を戻ります':n.kind==='goal'?'次の手番は士気5以上なら再挑戦、または退避':n.kind==='city'?'次の手番は再挑戦または退避':'攻略失敗',reward:'士気 −1'})}function cardResult(text,fn,outcome){let el=$('conditionResult');el.textContent=text;
  if(outcome){el.classList.toggle('result-win',outcome.win);el.classList.toggle('result-loss',!outcome.win);el.classList.toggle('result-quiet',!!ny?.replaying);el.innerHTML=`<strong>${text}</strong><div>${outcome.detail}</div><div class="rewardRow">${outcome.reward.split('｜').map(x=>'<span>'+x+'</span>').join('')}</div>`}
 let b=$('conditionButton');b.textContent='確認';b.disabled=p().cpu;b.onclick=()=>nyAction('confirm','-',()=>closeCard(fn));nyReady(['confirm']);if(p().cpu)later(()=>closeCard(fn),1400)}
 function optimisticReach(v,openSpecial){
@@ -896,14 +930,15 @@ function impossible(){
  const openSpecial=new Set(Object.values(nodes).filter(n=>isSpecial(n)&&!n.done&&alive.some(v=>canAttack(n,v))).map(n=>n.id));
  return alive.every(v=>{let reach=optimisticReach(v,openSpecial);let forts=[...reach].map(id=>nodes[id]).filter(n=>canAttack(n,v));
  const potential=forts.filter(n=>n.kind==='city').length+Math.min(1,forts.filter(isSpecial).length);
- return !reach.has('goal')||v.morale+2*potential<5;
+ const recovery=(v.reachedChengdu||reach.has('goal'))&&[...reach].some(id=>nodes[id].done&&nodes[id].kind==='city');
+ return !reach.has('goal')||(!recovery&&v.morale+2*potential<5);
  })
 }
 function finish(){if(ended||busy)return;choices=[];phase='end';if(impossible()){end(true);return}do{turn=(turn+1)%players.length}while(players[turn].out);turnStart()}
 function showFinal(fail,alive,w){
  const ranks=[...alive].sort((a,b)=>b.money-a.money),out=players.filter(v=>v.out);
  const panel=$('endPanel');panel.classList.toggle('fail',fail);panel.classList.toggle('quiet',!!ny?.replaying);$('map').classList.add('final-view');
- panel.innerHTML=`<h2>${fail?'入蜀失敗':'成都陥落！'}</h2><p>${fail?'GAME OVER':'GAME CLEAR'}</p><h3>${fail?'成都を攻略できる可能性がなくなりました':w.map(v=>v.name).join('・')+(w.length>1?' 同点優勝':' 優勝')}</h3><div class="finalRank">${[...ranks,...out].map(v=>`<div class="${!fail&&w.includes(v)?'win':''}" style="--rankColor:${v.color}"><span>${v.out?'脱落':fail?'—':1+ranks.filter(a=>a.money>v.money).length+'位'}</span><b>${v.name}${v.onlineCpu?'（CPU）':''}</b><span>金銭 ${v.money}</span></div>`).join('')}</div>`;
+ panel.innerHTML=`<h2>${fail?'蜀陥落失敗':'成都陥落！'}</h2><p>${fail?'GAME OVER':'GAME CLEAR'}</p><h3>${fail?'成都を攻略できる可能性がなくなりました':w.map(v=>v.name).join('・')+(w.length>1?' 同点優勝':' 優勝')}</h3><div class="finalRank">${[...ranks,...out].map(v=>`<div class="${!fail&&w.includes(v)?'win':''}" style="--rankColor:${v.color}"><span>${v.out?'脱落':fail?'—':1+ranks.filter(a=>a.money>v.money).length+'位'}</span><b>${v.name}${v.onlineCpu?'（CPU）':''}</b><span>金銭 ${v.money}</span></div>`).join('')}</div>`;
  panel.hidden=false;
 }
 function end(fail){nyClearReady();setBgm('none');if(fail)playSE('gameover');ended=true;phase='end';choices=[];render();let alive=players.filter(v=>!v.out),max=Math.max(...alive.map(v=>v.money)),w=alive.filter(v=>v.money===max);say(fail?'全員ゲームオーバー':`成都陥落！ ${w.map(v=>v.name).join('・')} ${w.length>1?'引き分け':'勝利'}（金銭 ${max}）`);showFinal(fail,alive,w);buttons(nyPlaying()?[['トップに戻る',requestReset]]:[['ニューゲーム',resetGame]]);nyReplayDone();nyRefresh();if(nyPlaying())queueMicrotask(nyPump)}
