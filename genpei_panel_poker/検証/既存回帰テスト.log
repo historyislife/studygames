@@ -1,0 +1,19 @@
+--- final/regression/tests/gesture.test.cjs
+PASS two-pointer pinch and hold cancellation, selected hand unchanged, synthetic click blocked
+PASS pan and both edge bounds
+PASS zoom/location and selected tile retained on turn and pause/reconnect updates
+PASS true long press at enlarged scale remains functional
+PASS in-flight sync and pointercancel reject stale tap
+PASS swipe at 100% never places
+PASS pinch clamped at both extremes
+PASS next ordinary tap still places selected tile
+PASS new match starts at 100%
+PASS pinch anywhere on game screen (score region), board only, hand click suppressed
+PASS PC buttons, wheel without modifiers, ctrl wheel, limits, reset, game and selection unchanged
+--- final/regression/tests/tutorial.test.cjs
+PASS all 8 tutorial stages, full deck ledger, guided input, scoring, WILD/artifact/relationship, detail, complete, retry, exit and CPU transition
+--- final/regression/tests/ui_offline.test.cjs
+PASS 21 full UI event/state games: all board and hand image IDs, CPU turns, local private hand, result, rules/history, restart/rematch; image decoding verified separately; DOM stub, not browser render.
+PASS all 33 details; progress on both axes; non-public hand; selection preservation; pointer cancellation; score progress and dialog close
+--- final/regression/tests/ui_online.test.cjs
+PASS online UI projection stub: own hand only, rival hand count, escaped name, opponent-turn long press, input gating, pause, selected tile retained. Not real browser.

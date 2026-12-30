@@ -1,0 +1,100 @@
+--- previous
++++ final
+@@ -201,8 +200,0 @@
+-.skinChoices{display:grid;grid-template-columns:1fr 1fr;gap:7px;margin:0 0 10px}
+-.skinChoices button{display:flex;align-items:center;justify-content:center;gap:8px;min-height:48px;background:#fff8ec}
+-.skinChoices img{width:42px;height:42px;object-fit:contain;border-radius:4px}
+-.skinChoices button[aria-pressed=true]{outline:2px solid #976e35;outline-offset:-2px;background:#f8e6bf}
+-.skinChoices button:disabled{opacity:.65}
+-#skinStatus{margin:0 0 7px;font-size:11px;color:#6e492f}
+-.skinSwitch{white-space:nowrap}
+-#panelDetail .skinSwitch,#guideDialog .skinSwitch{margin-bottom:6px}
+@@ -229,2 +221 @@
+-.handHeader .skinSwitch{font-size:11px;padding:3px 7px;flex-shrink:0}.handHeader .hint{min-width:0;text-align:right}
+-@media(max-width:420px){.handHeader .skinSwitch{font-size:10px;padding:3px 5px}.skinChoices img{height:34px;width:34px}.skinChoices button{padding:3px 6px}}
++.handHeader .hint{min-width:0;text-align:right}
+@@ -243 +234 @@
+-</style></head><body>
++</style></head><body class="sealSkin">
+@@ -245,2 +236,2 @@
+-<span id="skinLive" role="status" style="position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)"></span><main class="app"><div class="main"><div id="scores" class="scores"></div><div class="statusbar"><b id="status" aria-live="polite"></b><span id="counts"></span></div><div class="onlineStrip" id="onlineStrip" hidden><b id="onlineClock"></b><span id="onlineConnection"></span><button id="onlineResign">投了</button><button id="onlineResultBtn" hidden>結果・再戦</button></div><div class="boardArea"><div class="boardZoom" role="group" aria-label="盤面の拡縮" title="盤面上のマウスホイールでも拡縮できます"><button type="button" id="zoomOut" aria-label="盤面を縮小">− 縮小</button><output id="zoomLevel" aria-label="盤面の倍率" aria-live="off">100%</output><button type="button" id="zoomIn" aria-label="盤面を拡大">＋ 拡大</button><button type="button" id="zoomReset" aria-label="盤面を等倍に戻す">等倍</button></div><div class="boardViewport" id="boardViewport"><div class="board" id="board" aria-label="5×5盤面"></div></div></div><div id="message" class="message" aria-live="polite"></div><section id="tutorialPanel" hidden aria-label="チュートリアル"><div class="tutorialHead"><strong id="tutorialProgress"></strong><button id="tutorialExit" type="button">終了</button></div><div id="tutorialText" aria-live="polite"></div><div class="tutorialActions"><button id="tutorialDetailBtn" type="button" hidden>人物詳細を開く</button><button id="tutorialNext" type="button" hidden>次へ</button></div></section><section class="handSection"><div class="handHeader"><b id="handTitle">手札</b><button type="button" class="util skinSwitch" data-skin-toggle aria-label="絵柄を切り替える">絵柄</button><span id="hint" class="hint"></span></div><div class="hand" id="hand"></div></section></div><aside class="side"><h2>勢力</h2><div class="legend"><span class="genji">源氏</span><span class="heishi">平氏</span><span class="court">朝廷</span><span class="wild">神器</span></div><h2>役の成立履歴</h2><ul class="history" id="history"></ul></aside></main>
+-<dialog id="start"><div class="titleEmaki"><h2>源平パネルポーカー</h2><p class="startSubtitle">治承・寿永の乱　2人対戦 <small>v0.9</small></p><div class="startArt" id="startArt" aria-hidden="true"></div></div><div class="startContent"><p>横列・縦列の担当に分かれ、5枚の列で役を作り得点を競います。CPU対戦ではあなたが横列を担当します。</p><div class="skinChoices" role="group" aria-label="絵柄を選択"><button type="button" data-skin-choice="classic" aria-pressed="true"><img id="skinClassicPreview" alt="">現行</button><button type="button" data-skin-choice="seal" aria-pressed="false"><img src="skins/seal-preview.webp" alt="">シール風</button></div><p id="skinStatus" role="status" hidden></p><div class="onlineEntry"><button class="primary" id="cpu">CPU対戦</button><button id="tutorialStart" class="tutorialEntry">チュートリアル（はじめての方）</button><button id="friendOnline">友達と対戦</button><button id="publicOnline">オンライン対戦</button><button id="guide">遊び方・人物図鑑</button><button class="secondaryLocal" id="local">同一端末で2人対戦</button><button class="secondaryLocal" id="startAudio">音量設定</button></div>
++<main class="app"><div class="main"><div id="scores" class="scores"></div><div class="statusbar"><b id="status" aria-live="polite"></b><span id="counts"></span></div><div class="onlineStrip" id="onlineStrip" hidden><b id="onlineClock"></b><span id="onlineConnection"></span><button id="onlineResign">投了</button><button id="onlineResultBtn" hidden>結果・再戦</button></div><div class="boardArea"><div class="boardZoom" role="group" aria-label="盤面の拡縮" title="盤面上のマウスホイールでも拡縮できます"><button type="button" id="zoomOut" aria-label="盤面を縮小">− 縮小</button><output id="zoomLevel" aria-label="盤面の倍率" aria-live="off">100%</output><button type="button" id="zoomIn" aria-label="盤面を拡大">＋ 拡大</button><button type="button" id="zoomReset" aria-label="盤面を等倍に戻す">等倍</button></div><div class="boardViewport" id="boardViewport"><div class="board" id="board" aria-label="5×5盤面"></div></div></div><div id="message" class="message" aria-live="polite"></div><section id="tutorialPanel" hidden aria-label="チュートリアル"><div class="tutorialHead"><strong id="tutorialProgress"></strong><button id="tutorialExit" type="button">終了</button></div><div id="tutorialText" aria-live="polite"></div><div class="tutorialActions"><button id="tutorialDetailBtn" type="button" hidden>人物詳細を開く</button><button id="tutorialNext" type="button" hidden>次へ</button></div></section><section class="handSection"><div class="handHeader"><b id="handTitle">手札</b><span id="hint" class="hint"></span></div><div class="hand" id="hand"></div></section></div><aside class="side"><h2>勢力</h2><div class="legend"><span class="genji">源氏</span><span class="heishi">平氏</span><span class="court">朝廷</span><span class="wild">神器</span></div><h2>役の成立履歴</h2><ul class="history" id="history"></ul></aside></main>
++<dialog id="start"><div class="titleEmaki"><h2>源平パネルポーカー</h2><p class="startSubtitle">治承・寿永の乱　2人対戦 <small>v0.9</small></p><div class="startArt" id="startArt" aria-hidden="true"></div></div><div class="startContent"><p>横列・縦列の担当に分かれ、5枚の列で役を作り得点を競います。CPU対戦ではあなたが横列を担当します。</p><div class="onlineEntry"><button class="primary" id="cpu">CPU対戦</button><button id="tutorialStart" class="tutorialEntry">チュートリアル（はじめての方）</button><button id="friendOnline">友達と対戦</button><button id="publicOnline">オンライン対戦</button><button id="guide">遊び方・人物図鑑</button><button class="secondaryLocal" id="local">同一端末で2人対戦</button><button class="secondaryLocal" id="startAudio">音量設定</button></div>
+@@ -255 +246 @@
+-<h2 id="detailName" tabindex="-1" autofocus></h2><p id="detailMeta"></p><button type="button" class="skinSwitch" data-skin-toggle>絵柄</button><div id="detailCardArt"><img id="detailArt" alt="" width="384" height="384" draggable="false"><span id="detailSkinLabels"></span></div>
++<h2 id="detailName" tabindex="-1" autofocus></h2><p id="detailMeta"></p><div id="detailCardArt"><img id="detailArt" alt="" width="384" height="384" draggable="false"><span id="detailSkinLabels"></span></div>
+@@ -264 +255 @@
+-<dialog id="guideDialog"><h2>遊び方・人物図鑑</h2><button type="button" class="skinSwitch" data-skin-toggle>絵柄</button> <button id="guideRules">遊び方・役一覧</button><p>全33点のパネルを選ぶと詳細を確認できます。</p><div id="encyclopedia" class="encyGrid"></div><button id="closeGuide">閉じる</button></dialog>
++<dialog id="guideDialog"><h2>遊び方・人物図鑑</h2> <button id="guideRules">遊び方・役一覧</button><p>全33点のパネルを選ぶと詳細を確認できます。</p><div id="encyclopedia" class="encyGrid"></div><button id="closeGuide">閉じる</button></dialog>
+@@ -401,55 +392,3 @@
+-const ART_DATA=[...];
+-const ART_URL=ART_DATA.map(s=>URL.createObjectURL(new Blob([Uint8Array.from(atob(s),c=>c.charCodeAt(0))],{type:"image/webp"})));
+-// v0.9 skin state is local presentation only; never used by rules or transport.
+-const SKIN_KEY='genpei09-skin';
+-let activeSkin='classic',requestedSkin='classic',sealArt=null,sealLoading=null,skinRequest=0;
+-const skinArtURL=id=>activeSkin==='seal'&&id<30&&sealArt?sealArt[id]:ART_URL[id];
+-function skinStore(value){try{localStorage.setItem(SKIN_KEY,value)}catch{}}
+-function skinRead(){try{return localStorage.getItem(SKIN_KEY)==='seal'?'seal':'classic'}catch{return 'classic'}}
+-function skinPaint(note=''){
+- document.body.classList.toggle('sealSkin',activeSkin==='seal');
+- document.querySelectorAll('[data-skin-card]').forEach(img=>{
+-  const url=skinArtURL(Number(img.dataset.skinCard));
+-  if(img.getAttribute('src')!==url){img.classList.remove('failed');img.src=url;}
+- });
+- document.querySelectorAll('[data-skin-choice]').forEach(b=>{b.setAttribute('aria-pressed',String(b.dataset.skinChoice===activeSkin));});
+- document.querySelectorAll('[data-skin-toggle]').forEach(b=>{
+-  b.textContent='絵柄：'+(activeSkin==='seal'?'シール風':'現行');
+-  b.setAttribute('aria-label','絵柄切替（現在：'+(activeSkin==='seal'?'シール風':'現行')+'）');
+-  b.setAttribute('aria-busy',String(requestedSkin!==activeSkin));
+-  b.title=note||'絵柄を切り替える';
+- });
+- const status=document.getElementById('skinStatus');status.textContent=note;status.hidden=!note;
+- const live=document.getElementById('skinLive');live.textContent=note;
+-}
+-function loadSeal(){
+- if(sealArt)return Promise.resolve(sealArt);
+- if(sealLoading)return sealLoading;
+- sealLoading=new Promise((resolve,reject)=>{
+-  const script=document.createElement('script');
+-  const timeout=setTimeout(()=>{script.remove();reject(Error('skin timeout'))},15000);
+-  script.src='skins/seal.js';script.async=true;
+-  script.onerror=()=>{clearTimeout(timeout);script.remove();reject(Error('skin script unavailable'))};
+-  script.onload=()=>{
+-   clearTimeout(timeout);
+-   const urls=window.GENPEI_SEAL_ART;
+-   if(!Array.isArray(urls)||urls.length!==30||urls.some(x=>typeof x!=='string')){script.remove();reject(Error('invalid skin manifest'));return}
+-   // Preload & decode before committing; one missing image triggers classic fallback.
+-   let timeoutId;
+-   const timeoutPromise=new Promise((_,fail)=>{timeoutId=setTimeout(()=>fail(Error('skin image timeout')),15000)});
+-   Promise.race([Promise.all(urls.map(url=>new Promise((ok,fail)=>{
+-    const image=new Image();image.onload=()=>ok(url);image.onerror=fail;image.src=url;
+-   }))),timeoutPromise]).then(resolve,reject).finally(()=>clearTimeout(timeoutId));
+-  };
+-  document.head.append(script);
+- }).then(urls=>{sealArt=urls;return urls}).catch(error=>{sealLoading=null;throw error});
+- return sealLoading;
+-}
+-async function setSkin(value){
+- const token=++skinRequest;requestedSkin=value==='seal'?'seal':'classic';
+- if(requestedSkin==='classic'){activeSkin='classic';skinStore(activeSkin);skinPaint();return}
+- skinPaint('シール風を読み込み中…');
+- try{await loadSeal();if(token!==skinRequest)return;activeSkin='seal';skinStore(activeSkin);skinPaint()}
+- catch{if(token!==skinRequest)return;activeSkin=requestedSkin='classic';skinStore(activeSkin);skinPaint('シール風を読み込めませんでした。現行の絵柄を使用します。')}
+-}
+-
++const ARTIFACT_DATA=[...];
++const ART_URL=[...Array.from({length:30},(_,i)=>"skins/seal/"+String(i).padStart(2,"0")+".webp"),...ARTIFACT_DATA.map(s=>URL.createObjectURL(new Blob([Uint8Array.from(atob(s),c=>c.charCodeAt(0))],{type:"image/webp"})))];
++const skinArtURL=id=>ART_URL[id];
+@@ -837 +775,0 @@
+-$('skinClassicPreview').src=ART_URL[0];
+@@ -1081,9 +1018,0 @@
+-document.querySelectorAll('[data-skin-choice]').forEach(button=>button.addEventListener('click',()=>setSkin(button.dataset.skinChoice)));
+-document.querySelectorAll('[data-skin-toggle]').forEach(button=>button.addEventListener('click',()=>setSkin(requestedSkin==='seal'?'classic':'seal')));
+-document.addEventListener('error',event=>{
+- const image=event.target;
+- if(activeSkin==='seal'&&image instanceof HTMLImageElement&&image.dataset.skinCard!==undefined&&Number(image.dataset.skinCard)<30&&image.getAttribute('src')===sealArt?.[Number(image.dataset.skinCard)]){
+-  ++skinRequest;sealArt=null;sealLoading=null;activeSkin=requestedSkin='classic';skinStore(activeSkin);skinPaint('シール風を読み込めませんでした。現行の絵柄を使用します。');
+- }
+-},true);
+-setSkin(skinRead());

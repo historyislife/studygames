@@ -1,0 +1,161 @@
+{
+  "original_sha256": "b59003a0c61dbd16e80083967890a9046129a09943ef7e80f8a97d82632f4a86",
+  "new_sha256": "7f2d8920b2921a0abb4248d4badd3fde7e650ca1cbe5d6a4c1cefc0c87f0461a",
+  "changes": [
+    {
+      "kind": "insert",
+      "original_start": 137,
+      "original_end": 136,
+      "new_start": 137,
+      "new_end": 189,
+      "original": "const HISTORY_MEMOS=Object.freeze([\"伊豆で挙兵して鎌倉を本拠とし、武士の政権を築いた。のちに征夷大将軍に任じられた。\", \"下野国の武士。『平家物語』では屋島の戦い"
+    },
+    {
+      "kind": "replace",
+      "original_start": 233,
+      "original_end": 233,
+      "new_start": 286,
+      "new_end": 286,
+      "original": "const tileText=c=>'<img class=\"tileArt\" src=\"'+ART_URL[c.id]+'\" alt=\"\" draggable=\"false\" width=\"384\""
+    },
+    {
+      "kind": "replace",
+      "original_start": 432,
+      "original_end": 432,
+      "new_start": 485,
+      "new_end": 485,
+      "original": " $('detailArt').src=ART_URL[c.id];$('detailArt').alt=c.name+'のパネル';"
+    },
+    {
+      "kind": "replace",
+      "original_start": 500,
+      "original_end": 500,
+      "new_start": 553,
+      "new_end": 554,
+      "original": "$('startArt').innerHTML=[0,10,20].map(i=>'<img src=\"'+ART_URL[i]+'\" alt=\"\" draggable=\"false\">').join"
+    },
+    {
+      "kind": "insert",
+      "original_start": 744,
+      "original_end": 743,
+      "new_start": 798,
+      "new_end": 807,
+      "original": "if(readLocal('genpei05-resume')){onlineOpen('private').catch(()=>{})}"
+    }
+  ],
+  "protected": "All original script lines except three visual-only lines are byte-equivalent; original ART_DATA, DECK, HISTORY_MEMOS, BONUSES, online config, tutorial same.",
+  "revision_20261230": {
+    "previous_html_sha256": "7f2d8920b2921a0abb4248d4badd3fde7e650ca1cbe5d6a4c1cefc0c87f0461a",
+    "new_html_sha256": "216ccde02edb4eef8521701568721b65ca5291111d80c43f5f7f3ab474f61c75",
+    "unchanged_game_assets": 34,
+    "js_changes": [
+      {
+        "change": "replace",
+        "old_line": 286,
+        "new_line": 286,
+        "old": [
+          "const tileText=c=>'<img class=\"tileArt\" data-skin-card=\"'+c.id+'\" src=\"'+skinArtURL(c.id)+'\" alt=\"\" draggable=\"false\" width=\"384\" height=\"384\"><span class=\"tileFallback\" aria-hidden=\"true\"><span class=\"rank\">'+(c.rank||'WILD')+'</span><span class=\"name\">'+c.name+'</span></span>'+ (c.id<30?'<span class=\"skinRank\" aria-hidden=\"true\">'+c.rank+'</span><span class=\"skinName\" aria-hidden=\"true\">'+c.name+'</span>':'');"
+        ],
+        "new": [
+          "const skinLabels=c=>c.id<30?'<span class=\"skinLabels\" data-suit=\"'+c.suit+'\" aria-hidden=\"true\"><span class=\"skinRank\">'+c.rank+'</span><span class=\"skinBonuses\">'+BY_CARD[c.id].map(b=>'<span class=\"skinBonus\">'+b.name+'：'+b.required+'枚</span>').join('')+'</span><span class=\"skinName\">'+c.name+'</span></span>':'';",
+          "const tileText=c=>'<img class=\"tileArt\" data-skin-card=\"'+c.id+'\" src=\"'+skinArtURL(c.id)+'\" alt=\"\" draggable=\"false\" width=\"384\" height=\"384\"><span class=\"tileFallback\" aria-hidden=\"true\"><span class=\"rank\">'+(c.rank||'WILD')+'</span><span class=\"name\">'+c.name+'</span></span>'+skinLabels(c);"
+        ]
+      },
+      {
+        "change": "insert",
+        "old_line": 486,
+        "new_line": 487,
+        "old": [
+          " $('detailMemo').textContent=HISTORY_MEMOS[c.id];"
+        ],
+        "new": [
+          " $('detailSkinLabels').innerHTML=skinLabels(c);"
+        ]
+      },
+      {
+        "change": "replace",
+        "old_line": 488,
+        "new_line": 490,
+        "old": [
+          " d.showModal();tutorialDetailOpened(c,cell);"
+        ],
+        "new": [
+          " d.showModal();$('detailName').focus?.({preventScroll:true});d.scrollTop=0;tutorialDetailOpened(c,cell);"
+        ]
+      },
+      {
+        "change": "replace",
+        "old_line": 553,
+        "new_line": 555,
+        "old": [
+          "$('startArt').innerHTML=[0,10,20].map(i=>'<img data-skin-card=\"'+i+'\" src=\"'+skinArtURL(i)+'\" alt=\"\" draggable=\"false\">').join('');"
+        ],
+        "new": [
+          "$('startArt').innerHTML=[0,10,20].map(i=>'<span class=\"startCardArt\"><img data-skin-card=\"'+i+'\" src=\"'+skinArtURL(i)+'\" alt=\"\" draggable=\"false\">'+skinLabels(DECK[i])+'</span>').join('');"
+        ]
+      }
+    ],
+    "protected": "All JS outside listed 4 visual-only edits identical to prior v0.9; existing ART_DATA, DECK, BY_CARD, BONUSES, scoring, BOT, networking, history, tutorial unchanged."
+  },
+  "pc_zoom_revision": {
+    "previous_html_sha256": "216ccde02edb4eef8521701568721b65ca5291111d80c43f5f7f3ab474f61c75",
+    "new_html_sha256": "2c7ed523e549fdb3b126059abc38cf6e86af66421dcbae2b8a0a9adda6f9fb31",
+    "unchanged_game_assets": 34,
+    "js_changes": [
+      {
+        "change": "insert",
+        "old_line": 365,
+        "new_line": 365,
+        "old": [],
+        "new": [
+          " $('zoomLevel').textContent=Math.round(b.scale*100)+'%';",
+          " $('zoomOut').disabled=b.scale<=1;",
+          " $('zoomIn').disabled=b.scale>=3;",
+          " $('zoomReset').disabled=b.scale===1&&b.x===0&&b.y===0;"
+        ]
+      },
+      {
+        "change": "insert",
+        "old_line": 436,
+        "new_line": 440,
+        "old": [],
+        "new": [
+          "// PC controls share the same bounded zoom and pan as touch gestures.",
+          "function boardButtonZoom(delta){",
+          " if(!state||document.querySelector('dialog[open]'))return;",
+          " boardAbort();cancelPress(true);boardMeasure();",
+          " if(delta===0){boardReset();return;}",
+          " boardZoomAt(boardView.scale+delta,boardView.w/2,boardView.h/2);",
+          "}",
+          "$('zoomIn').addEventListener('click',()=>boardButtonZoom(.25));",
+          "$('zoomOut').addEventListener('click',()=>boardButtonZoom(-.25));",
+          "$('zoomReset').addEventListener('click',()=>boardButtonZoom(0));"
+        ]
+      },
+      {
+        "change": "replace",
+        "old_line": 437,
+        "new_line": 451,
+        "old": [
+          " if(!e.ctrlKey&&!e.metaKey)return; // ordinary page scrolling remains available"
+        ],
+        "new": [
+          " if(!state||document.querySelector('dialog[open]')||!e.deltaY)return;"
+        ]
+      },
+      {
+        "change": "replace",
+        "old_line": 439,
+        "new_line": 453,
+        "old": [
+          " boardZoomAt(boardView.scale*Math.exp(-e.deltaY*.003),p.x,p.y);"
+        ],
+        "new": [
+          " const unit=e.deltaMode===1?16:e.deltaMode===2?Math.max(1,boardView.h):1;",
+          " boardZoomAt(boardView.scale*Math.exp(-e.deltaY*unit*.003),p.x,p.y);"
+        ]
+      }
+    ],
+    "protected": "All JS outside board zoom display, added button handlers, and wheel handler is identical. Pinch/pan logic, game, BOT, online, history, bonus, tutorial, deck unchanged."
+  }
+}

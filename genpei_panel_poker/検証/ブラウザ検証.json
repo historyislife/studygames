@@ -1,0 +1,1133 @@
+{
+  "desktop": {
+    "viewport": [
+      1280,
+      800
+    ],
+    "wheelScale": 2.277648500488136,
+    "smaller": 1.6873235094700036,
+    "pan": [
+      -180.58440717810078,
+      -195.58440717810078
+    ],
+    "gameUnchanged": true,
+    "layout": {
+      "handBottom": 785.875,
+      "viewportHeight": 800,
+      "docWidth": 1280,
+      "boardWidth": 460
+    }
+  },
+  "pinch": {
+    "scale": 2.5714285714285716,
+    "readout": "257%",
+    "selectedUnchanged": true,
+    "gameUnchanged": true
+  },
+  "labels": [
+    {
+      "id": 0,
+      "rank": "1",
+      "expected": "1",
+      "bonus": [
+        "鎌倉殿：3枚",
+        "源氏の兄弟：2枚",
+        "髑髏の勧進：2枚"
+      ],
+      "expectedBonus": [
+        "鎌倉殿：3枚",
+        "源氏の兄弟：2枚",
+        "髑髏の勧進：2枚"
+      ],
+      "visible": true,
+      "round": "0px",
+      "background": "rgba(0, 0, 0, 0)",
+      "stroke": "0.7px"
+    },
+    {
+      "id": 1,
+      "rank": "2",
+      "expected": "2",
+      "bonus": [
+        "弓の名手：2枚"
+      ],
+      "expectedBonus": [
+        "弓の名手：2枚"
+      ],
+      "visible": true,
+      "round": "0px",
+      "background": "rgba(0, 0, 0, 0)",
+      "stroke": "0.7px"
+    },
+    {
+      "id": 2,
+      "rank": "3",
+      "expected": "3",
+      "bonus": [
+        "源氏の兄弟：2枚",
+        "終生の主従：2枚"
+      ],
+      "expectedBonus": [
+        "源氏の兄弟：2枚",
+        "終生の主従：2枚"
+      ],
+      "visible": true,
+      "round": "0px",
+      "background": "rgba(0, 0, 0, 0)",
+      "stroke": "0.7px"
+    },
+    {
+      "id": 3,
+      "rank": "4",
+      "expected": "4",
+      "bonus": [
+        "木曽の主従：2枚"
+      ],
+      "expectedBonus": [
+        "木曽の主従：2枚"
+      ],
+      "visible": true,
+      "round": "0px",
+      "background": "rgba(0, 0, 0, 0)",
+      "stroke": "0.7px"
+    },
+    {
+      "id": 4,
+      "rank": "5",
+      "expected": "5",
+      "bonus": [
+        "以仁王の挙兵：2枚",
+        "文武両道：2枚"
+      ],
+      "expectedBonus": [
+        "以仁王の挙兵：2枚",
+        "文武両道：2枚"
+      ],
+      "visible": true,
+      "round": "0px",
+      "background": "rgba(0, 0, 0, 0)",
+      "stroke": "0.7px"
+    },
+    {
+      "id": 5,
+      "rank": "6",
+      "expected": "6",
+      "bonus": [
+        "鎌倉殿：3枚",
+        "北条の縁：2枚"
+      ],
+      "expectedBonus": [
+        "鎌倉殿：3枚",
+        "北条の縁：2枚"
+      ],
+      "visible": true,
+      "round": "0px",
+      "background": "rgba(0, 0, 0, 0)",
+      "stroke": "0.7px"
+    },
+    {
+      "id": 6,
+      "rank": "7",
+      "expected": "7",
+      "bonus": [
+        "北条の縁：2枚"
+      ],
+      "expectedBonus": [
+        "北条の縁：2枚"
+      ],
+      "visible": true,
+      "round": "0px",
+      "background": "rgba(0, 0, 0, 0)",
+      "stroke": "0.7px"
+    },
+    {
+      "id": 7,
+      "rank": "8",
+      "expected": "8",
+      "bonus": [
+        "木曽の主従：2枚"
+      ],
+      "expectedBonus": [
+        "木曽の主従：2枚"
+      ],
+      "visible": true,
+      "round": "0px",
+      "background": "rgba(0, 0, 0, 0)",
+      "stroke": "0.7px"
+    },
+    {
+      "id": 8,
+      "rank": "9",
+      "expected": "9",
+      "bonus": [
+        "終生の主従：2枚"
+      ],
+      "expectedBonus": [
+        "終生の主従：2枚"
+      ],
+      "visible": true,
+      "round": "0px",
+      "background": "rgba(0, 0, 0, 0)",
+      "stroke": "0.7px"
+    },
+    {
+      "id": 9,
+      "rank": "10",
+      "expected": "10",
+      "bonus": [
+        "鎌倉殿：3枚"
+      ],
+      "expectedBonus": [
+        "鎌倉殿：3枚"
+      ],
+      "visible": true,
+      "round": "0px",
+      "background": "rgba(0, 0, 0, 0)",
+      "stroke": "0.7px"
+    },
+    {
+      "id": 10,
+      "rank": "1",
+      "expected": "1",
+      "bonus": [
+        "平家の棟梁：2枚",
+        "治承の政変：3枚"
+      ],
+      "expectedBonus": [
+        "平家の棟梁：2枚",
+        "治承の政変：3枚"
+      ],
+      "visible": true,
+      "round": "0px",
+      "background": "rgba(0, 0, 0, 0)",
+      "stroke": "0.7px"
+    },
+    {
+      "id": 11,
+      "rank": "2",
+      "expected": "2",
+      "bonus": [
+        "平家の棟梁：2枚",
+        "都落ち：3枚"
+      ],
+      "expectedBonus": [
+        "平家の棟梁：2枚",
+        "都落ち：3枚"
+      ],
+      "visible": true,
+      "round": "0px",
+      "background": "rgba(0, 0, 0, 0)",
+      "stroke": "0.7px"
+    },
+    {
+      "id": 12,
+      "rank": "3",
+      "expected": "3",
+      "bonus": [
+        "壇ノ浦の最期：4枚"
+      ],
+      "expectedBonus": [
+        "壇ノ浦の最期：4枚"
+      ],
+      "visible": true,
+      "round": "0px",
+      "background": "rgba(0, 0, 0, 0)",
+      "stroke": "0.7px"
+    },
+    {
+      "id": 13,
+      "rank": "4",
+      "expected": "4",
+      "bonus": [
+        "平家の公達：3枚"
+      ],
+      "expectedBonus": [
+        "平家の公達：3枚"
+      ],
+      "visible": true,
+      "round": "0px",
+      "background": "rgba(0, 0, 0, 0)",
+      "stroke": "0.7px"
+    },
+    {
+      "id": 14,
+      "rank": "5",
+      "expected": "5",
+      "bonus": [
+        "平家の公達：3枚",
+        "都落ち：3枚"
+      ],
+      "expectedBonus": [
+        "平家の公達：3枚",
+        "都落ち：3枚"
+      ],
+      "visible": true,
+      "round": "0px",
+      "background": "rgba(0, 0, 0, 0)",
+      "stroke": "0.7px"
+    },
+    {
+      "id": 15,
+      "rank": "6",
+      "expected": "6",
+      "bonus": [
+        "平家の姉弟：2枚",
+        "都落ち：3枚"
+      ],
+      "expectedBonus": [
+        "平家の姉弟：2枚",
+        "都落ち：3枚"
+      ],
+      "visible": true,
+      "round": "0px",
+      "background": "rgba(0, 0, 0, 0)",
+      "stroke": "0.7px"
+    },
+    {
+      "id": 16,
+      "rank": "7",
+      "expected": "7",
+      "bonus": [
+        "壇ノ浦の最期：4枚",
+        "弓の名手：2枚"
+      ],
+      "expectedBonus": [
+        "壇ノ浦の最期：4枚",
+        "弓の名手：2枚"
+      ],
+      "visible": true,
+      "round": "0px",
+      "background": "rgba(0, 0, 0, 0)",
+      "stroke": "0.7px"
+    },
+    {
+      "id": 17,
+      "rank": "8",
+      "expected": "8",
+      "bonus": [
+        "文武両道：2枚",
+        "一ノ谷：2枚"
+      ],
+      "expectedBonus": [
+        "文武両道：2枚",
+        "一ノ谷：2枚"
+      ],
+      "visible": true,
+      "round": "0px",
+      "background": "rgba(0, 0, 0, 0)",
+      "stroke": "0.7px"
+    },
+    {
+      "id": 18,
+      "rank": "9",
+      "expected": "9",
+      "bonus": [
+        "平家の公達：3枚",
+        "一ノ谷：2枚"
+      ],
+      "expectedBonus": [
+        "平家の公達：3枚",
+        "一ノ谷：2枚"
+      ],
+      "visible": true,
+      "round": "0px",
+      "background": "rgba(0, 0, 0, 0)",
+      "stroke": "0.7px"
+    },
+    {
+      "id": 19,
+      "rank": "10",
+      "expected": "10",
+      "bonus": [
+        "壇ノ浦の最期：4枚",
+        "平家の姉弟：2枚"
+      ],
+      "expectedBonus": [
+        "壇ノ浦の最期：4枚",
+        "平家の姉弟：2枚"
+      ],
+      "visible": true,
+      "round": "0px",
+      "background": "rgba(0, 0, 0, 0)",
+      "stroke": "0.7px"
+    },
+    {
+      "id": 20,
+      "rank": "1",
+      "expected": "1",
+      "bonus": [
+        "院政：2枚",
+        "治承の政変：3枚"
+      ],
+      "expectedBonus": [
+        "院政：2枚",
+        "治承の政変：3枚"
+      ],
+      "visible": true,
+      "round": "0px",
+      "background": "rgba(0, 0, 0, 0)",
+      "stroke": "0.7px"
+    },
+    {
+      "id": 21,
+      "rank": "2",
+      "expected": "2",
+      "bonus": [
+        "高倉の后：2枚",
+        "院政：2枚"
+      ],
+      "expectedBonus": [
+        "高倉の后：2枚",
+        "院政：2枚"
+      ],
+      "visible": true,
+      "round": "0px",
+      "background": "rgba(0, 0, 0, 0)",
+      "stroke": "0.7px"
+    },
+    {
+      "id": 22,
+      "rank": "3",
+      "expected": "3",
+      "bonus": [
+        "壇ノ浦の最期：4枚",
+        "二人の天皇：2枚"
+      ],
+      "expectedBonus": [
+        "壇ノ浦の最期：4枚",
+        "二人の天皇：2枚"
+      ],
+      "visible": true,
+      "round": "0px",
+      "background": "rgba(0, 0, 0, 0)",
+      "stroke": "0.7px"
+    },
+    {
+      "id": 23,
+      "rank": "4",
+      "expected": "4",
+      "bonus": [
+        "二人の天皇：2枚"
+      ],
+      "expectedBonus": [
+        "二人の天皇：2枚"
+      ],
+      "visible": true,
+      "round": "0px",
+      "background": "rgba(0, 0, 0, 0)",
+      "stroke": "0.7px"
+    },
+    {
+      "id": 24,
+      "rank": "5",
+      "expected": "5",
+      "bonus": [
+        "以仁王の挙兵：2枚"
+      ],
+      "expectedBonus": [
+        "以仁王の挙兵：2枚"
+      ],
+      "visible": true,
+      "round": "0px",
+      "background": "rgba(0, 0, 0, 0)",
+      "stroke": "0.7px"
+    },
+    {
+      "id": 25,
+      "rank": "6",
+      "expected": "6",
+      "bonus": [
+        "摂関家：3枚"
+      ],
+      "expectedBonus": [
+        "摂関家：3枚"
+      ],
+      "visible": true,
+      "round": "0px",
+      "background": "rgba(0, 0, 0, 0)",
+      "stroke": "0.7px"
+    },
+    {
+      "id": 26,
+      "rank": "7",
+      "expected": "7",
+      "bonus": [
+        "治承の政変：3枚",
+        "摂関家：3枚"
+      ],
+      "expectedBonus": [
+        "治承の政変：3枚",
+        "摂関家：3枚"
+      ],
+      "visible": true,
+      "round": "0px",
+      "background": "rgba(0, 0, 0, 0)",
+      "stroke": "0.7px"
+    },
+    {
+      "id": 27,
+      "rank": "8",
+      "expected": "8",
+      "bonus": [
+        "摂関家：3枚"
+      ],
+      "expectedBonus": [
+        "摂関家：3枚"
+      ],
+      "visible": true,
+      "round": "0px",
+      "background": "rgba(0, 0, 0, 0)",
+      "stroke": "0.7px"
+    },
+    {
+      "id": 28,
+      "rank": "9",
+      "expected": "9",
+      "bonus": [
+        "髑髏の勧進：2枚"
+      ],
+      "expectedBonus": [
+        "髑髏の勧進：2枚"
+      ],
+      "visible": true,
+      "round": "0px",
+      "background": "rgba(0, 0, 0, 0)",
+      "stroke": "0.7px"
+    },
+    {
+      "id": 29,
+      "rank": "10",
+      "expected": "10",
+      "bonus": [
+        "高倉の后：2枚"
+      ],
+      "expectedBonus": [
+        "高倉の后：2枚"
+      ],
+      "visible": true,
+      "round": "0px",
+      "background": "rgba(0, 0, 0, 0)",
+      "stroke": "0.7px"
+    },
+    {
+      "id": 30,
+      "expected": "0",
+      "bonus": [],
+      "expectedBonus": [
+        "三種の神器：3枚"
+      ],
+      "visible": false,
+      "round": null,
+      "background": null,
+      "stroke": null
+    },
+    {
+      "id": 31,
+      "expected": "0",
+      "bonus": [],
+      "expectedBonus": [
+        "三種の神器：3枚"
+      ],
+      "visible": false,
+      "round": null,
+      "background": null,
+      "stroke": null
+    },
+    {
+      "id": 32,
+      "expected": "0",
+      "bonus": [],
+      "expectedBonus": [
+        "三種の神器：3枚"
+      ],
+      "visible": false,
+      "round": null,
+      "background": null,
+      "stroke": null
+    }
+  ],
+  "detail": {
+    "scrollTop": 0,
+    "max": 0,
+    "focus": "detailName",
+    "bonus": [
+      "鎌倉殿：3枚",
+      "源氏の兄弟：2枚",
+      "髑髏の勧進：2枚"
+    ]
+  },
+  "initial": [
+    {
+      "url": "",
+      "transfer": 186272,
+      "body": 185972
+    },
+    {
+      "url": "title_emaki.webp",
+      "transfer": 0,
+      "body": 0
+    },
+    {
+      "url": "00.webp",
+      "transfer": 0,
+      "body": 0
+    },
+    {
+      "url": "10.webp",
+      "transfer": 0,
+      "body": 0
+    },
+    {
+      "url": "20.webp",
+      "transfer": 0,
+      "body": 0
+    },
+    {
+      "url": "01.webp",
+      "transfer": 0,
+      "body": 0
+    },
+    {
+      "url": "02.webp",
+      "transfer": 0,
+      "body": 0
+    },
+    {
+      "url": "05.webp",
+      "transfer": 0,
+      "body": 0
+    },
+    {
+      "url": "06.webp",
+      "transfer": 0,
+      "body": 0
+    },
+    {
+      "url": "04.webp",
+      "transfer": 0,
+      "body": 0
+    },
+    {
+      "url": "03.webp",
+      "transfer": 0,
+      "body": 0
+    },
+    {
+      "url": "07.webp",
+      "transfer": 0,
+      "body": 0
+    },
+    {
+      "url": "09.webp",
+      "transfer": 0,
+      "body": 0
+    },
+    {
+      "url": "08.webp",
+      "transfer": 0,
+      "body": 0
+    },
+    {
+      "url": "11.webp",
+      "transfer": 0,
+      "body": 0
+    },
+    {
+      "url": "12.webp",
+      "transfer": 0,
+      "body": 0
+    },
+    {
+      "url": "13.webp",
+      "transfer": 0,
+      "body": 0
+    },
+    {
+      "url": "14.webp",
+      "transfer": 0,
+      "body": 0
+    },
+    {
+      "url": "15.webp",
+      "transfer": 0,
+      "body": 0
+    },
+    {
+      "url": "16.webp",
+      "transfer": 0,
+      "body": 0
+    },
+    {
+      "url": "17.webp",
+      "transfer": 0,
+      "body": 0
+    },
+    {
+      "url": "18.webp",
+      "transfer": 0,
+      "body": 0
+    },
+    {
+      "url": "19.webp",
+      "transfer": 0,
+      "body": 0
+    },
+    {
+      "url": "21.webp",
+      "transfer": 0,
+      "body": 0
+    },
+    {
+      "url": "23.webp",
+      "transfer": 0,
+      "body": 0
+    },
+    {
+      "url": "22.webp",
+      "transfer": 0,
+      "body": 0
+    },
+    {
+      "url": "24.webp",
+      "transfer": 0,
+      "body": 0
+    },
+    {
+      "url": "25.webp",
+      "transfer": 0,
+      "body": 0
+    },
+    {
+      "url": "26.webp",
+      "transfer": 0,
+      "body": 0
+    },
+    {
+      "url": "28.webp",
+      "transfer": 0,
+      "body": 0
+    },
+    {
+      "url": "27.webp",
+      "transfer": 0,
+      "body": 0
+    },
+    {
+      "url": "29.webp",
+      "transfer": 0,
+      "body": 0
+    }
+  ],
+  "initialBodies": [
+    {
+      "url": "",
+      "bytes": 185972,
+      "status": 200
+    },
+    {
+      "url": "title_emaki.webp",
+      "bytes": 341368,
+      "status": 200
+    },
+    {
+      "url": "skins/seal/00.webp",
+      "bytes": 26540,
+      "status": 200
+    },
+    {
+      "url": "skins/seal/10.webp",
+      "bytes": 29932,
+      "status": 200
+    },
+    {
+      "url": "skins/seal/20.webp",
+      "bytes": 29152,
+      "status": 200
+    },
+    {
+      "url": "skins/seal/01.webp",
+      "bytes": 29070,
+      "status": 200
+    },
+    {
+      "url": "skins/seal/02.webp",
+      "bytes": 27180,
+      "status": 200
+    },
+    {
+      "url": "skins/seal/05.webp",
+      "bytes": 27240,
+      "status": 200
+    },
+    {
+      "url": "skins/seal/06.webp",
+      "bytes": 29398,
+      "status": 200
+    },
+    {
+      "url": "skins/seal/04.webp",
+      "bytes": 27016,
+      "status": 200
+    },
+    {
+      "url": "skins/seal/03.webp",
+      "bytes": 29358,
+      "status": 200
+    },
+    {
+      "url": "skins/seal/11.webp",
+      "bytes": 28676,
+      "status": 200
+    },
+    {
+      "url": "skins/seal/09.webp",
+      "bytes": 28410,
+      "status": 200
+    },
+    {
+      "url": "skins/seal/12.webp",
+      "bytes": 29572,
+      "status": 200
+    },
+    {
+      "url": "skins/seal/13.webp",
+      "bytes": 27254,
+      "status": 200
+    },
+    {
+      "url": "skins/seal/07.webp",
+      "bytes": 28500,
+      "status": 200
+    },
+    {
+      "url": "skins/seal/08.webp",
+      "bytes": 27022,
+      "status": 200
+    },
+    {
+      "url": "skins/seal/14.webp",
+      "bytes": 29506,
+      "status": 200
+    },
+    {
+      "url": "skins/seal/15.webp",
+      "bytes": 28658,
+      "status": 200
+    },
+    {
+      "url": "skins/seal/16.webp",
+      "bytes": 29832,
+      "status": 200
+    },
+    {
+      "url": "skins/seal/17.webp",
+      "bytes": 29012,
+      "status": 200
+    },
+    {
+      "url": "skins/seal/18.webp",
+      "bytes": 28194,
+      "status": 200
+    },
+    {
+      "url": "skins/seal/19.webp",
+      "bytes": 27822,
+      "status": 200
+    },
+    {
+      "url": "skins/seal/21.webp",
+      "bytes": 29546,
+      "status": 200
+    },
+    {
+      "url": "skins/seal/23.webp",
+      "bytes": 28208,
+      "status": 200
+    },
+    {
+      "url": "skins/seal/22.webp",
+      "bytes": 28040,
+      "status": 200
+    },
+    {
+      "url": "skins/seal/24.webp",
+      "bytes": 29878,
+      "status": 200
+    },
+    {
+      "url": "skins/seal/28.webp",
+      "bytes": 29522,
+      "status": 200
+    },
+    {
+      "url": "skins/seal/25.webp",
+      "bytes": 27406,
+      "status": 200
+    },
+    {
+      "url": "skins/seal/26.webp",
+      "bytes": 28538,
+      "status": 200
+    },
+    {
+      "url": "skins/seal/27.webp",
+      "bytes": 29648,
+      "status": 200
+    },
+    {
+      "url": "skins/seal/29.webp",
+      "bytes": 29540,
+      "status": 200
+    }
+  ],
+  "sealBodies": [
+    {
+      "url": "",
+      "bytes": 185972,
+      "status": 200
+    },
+    {
+      "url": "title_emaki.webp",
+      "bytes": 341368,
+      "status": 200
+    },
+    {
+      "url": "skins/seal/00.webp",
+      "bytes": 26540,
+      "status": 200
+    },
+    {
+      "url": "skins/seal/10.webp",
+      "bytes": 29932,
+      "status": 200
+    },
+    {
+      "url": "skins/seal/20.webp",
+      "bytes": 29152,
+      "status": 200
+    },
+    {
+      "url": "skins/seal/01.webp",
+      "bytes": 29070,
+      "status": 200
+    },
+    {
+      "url": "skins/seal/02.webp",
+      "bytes": 27180,
+      "status": 200
+    },
+    {
+      "url": "skins/seal/05.webp",
+      "bytes": 27240,
+      "status": 200
+    },
+    {
+      "url": "skins/seal/06.webp",
+      "bytes": 29398,
+      "status": 200
+    },
+    {
+      "url": "skins/seal/04.webp",
+      "bytes": 27016,
+      "status": 200
+    },
+    {
+      "url": "skins/seal/03.webp",
+      "bytes": 29358,
+      "status": 200
+    },
+    {
+      "url": "skins/seal/11.webp",
+      "bytes": 28676,
+      "status": 200
+    },
+    {
+      "url": "skins/seal/09.webp",
+      "bytes": 28410,
+      "status": 200
+    },
+    {
+      "url": "skins/seal/12.webp",
+      "bytes": 29572,
+      "status": 200
+    },
+    {
+      "url": "skins/seal/13.webp",
+      "bytes": 27254,
+      "status": 200
+    },
+    {
+      "url": "skins/seal/07.webp",
+      "bytes": 28500,
+      "status": 200
+    },
+    {
+      "url": "skins/seal/08.webp",
+      "bytes": 27022,
+      "status": 200
+    },
+    {
+      "url": "skins/seal/14.webp",
+      "bytes": 29506,
+      "status": 200
+    },
+    {
+      "url": "skins/seal/15.webp",
+      "bytes": 28658,
+      "status": 200
+    },
+    {
+      "url": "skins/seal/16.webp",
+      "bytes": 29832,
+      "status": 200
+    },
+    {
+      "url": "skins/seal/17.webp",
+      "bytes": 29012,
+      "status": 200
+    },
+    {
+      "url": "skins/seal/18.webp",
+      "bytes": 28194,
+      "status": 200
+    },
+    {
+      "url": "skins/seal/19.webp",
+      "bytes": 27822,
+      "status": 200
+    },
+    {
+      "url": "skins/seal/21.webp",
+      "bytes": 29546,
+      "status": 200
+    },
+    {
+      "url": "skins/seal/23.webp",
+      "bytes": 28208,
+      "status": 200
+    },
+    {
+      "url": "skins/seal/22.webp",
+      "bytes": 28040,
+      "status": 200
+    },
+    {
+      "url": "skins/seal/24.webp",
+      "bytes": 29878,
+      "status": 200
+    },
+    {
+      "url": "skins/seal/28.webp",
+      "bytes": 29522,
+      "status": 200
+    },
+    {
+      "url": "skins/seal/25.webp",
+      "bytes": 27406,
+      "status": 200
+    },
+    {
+      "url": "skins/seal/26.webp",
+      "bytes": 28538,
+      "status": 200
+    },
+    {
+      "url": "skins/seal/27.webp",
+      "bytes": 29648,
+      "status": 200
+    },
+    {
+      "url": "skins/seal/29.webp",
+      "bytes": 29540,
+      "status": 200
+    }
+  ],
+  "mobile": {
+    "innerWidth": 375,
+    "documentWidth": 375,
+    "header": 375,
+    "nav": 370,
+    "board": 363,
+    "hand": 282
+  },
+  "result": {
+    "placed": [
+      12,
+      12
+    ],
+    "scores": [
+      10,
+      28
+    ],
+    "filled": 25,
+    "history": 10
+  },
+  "onlineOps": [
+    "auth",
+    "create",
+    "leave"
+  ],
+  "errors": [],
+  "requests": [
+    "seal/00.webp",
+    "seal/10.webp",
+    "seal/20.webp",
+    "seal/01.webp",
+    "seal/02.webp",
+    "seal/03.webp",
+    "seal/04.webp",
+    "seal/05.webp",
+    "seal/06.webp",
+    "seal/07.webp",
+    "seal/08.webp",
+    "seal/09.webp",
+    "seal/11.webp",
+    "seal/12.webp",
+    "seal/13.webp",
+    "seal/14.webp",
+    "seal/15.webp",
+    "seal/16.webp",
+    "seal/17.webp",
+    "seal/18.webp",
+    "seal/19.webp",
+    "seal/21.webp",
+    "seal/22.webp",
+    "seal/23.webp",
+    "seal/24.webp",
+    "seal/25.webp",
+    "seal/26.webp",
+    "seal/27.webp",
+    "seal/28.webp",
+    "seal/29.webp",
+    "seal/00.webp",
+    "seal/10.webp",
+    "seal/20.webp",
+    "seal/01.webp",
+    "seal/02.webp",
+    "seal/03.webp",
+    "seal/04.webp",
+    "seal/05.webp",
+    "seal/06.webp",
+    "seal/07.webp",
+    "seal/08.webp",
+    "seal/09.webp",
+    "seal/11.webp",
+    "seal/12.webp",
+    "seal/13.webp",
+    "seal/14.webp",
+    "seal/15.webp",
+    "seal/16.webp",
+    "seal/17.webp",
+    "seal/18.webp",
+    "seal/19.webp",
+    "seal/21.webp",
+    "seal/22.webp",
+    "seal/23.webp",
+    "seal/24.webp",
+    "seal/25.webp",
+    "seal/26.webp",
+    "seal/27.webp",
+    "seal/28.webp",
+    "seal/29.webp"
+  ]
+}
